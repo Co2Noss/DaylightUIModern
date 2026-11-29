@@ -577,6 +577,8 @@ end
 -- Class icons: Daylight UI's own set, or a style from the Jiberish Fabled Icons
 -- pack when that addon is installed. Its sheets are read in place from its own
 -- folder, never copied, since its license forbids redistribution.
+-- Daylight's own sheets (Media/class). Newer retail classes fall back to the
+-- game's classicon-* atlas until matching art ships.
 UF.CLASS_ICONS = {
     WARRIOR = "class\\warrior.tga", PALADIN = "class\\paladin.tga", HUNTER = "class\\hunter.tga",
     ROGUE = "class\\rogue.tga", PRIEST = "class\\priest.tga", SHAMAN = "class\\shaman.tga",
@@ -595,21 +597,29 @@ UF.ICON_STYLE_ORDER = { "daylight", "game", "fabled", "fabledclass", "fabledcore
 -- Sheets only the new folder has (the old one has no spec sheet either). The
 -- old folder is never asked for them, since a missing file draws nothing.
 UF.ICON_NEW_PACK_ONLY = { fabledclass = true, fabledregalia = true }
--- The classes in this game, for the per-class picks.
-UF.ICON_CLASSES = { "WARRIOR", "PALADIN", "HUNTER", "ROGUE", "PRIEST", "SHAMAN", "MAGE", "WARLOCK", "DRUID" }
--- The pack's spec sheet (8 x 8, filled row by row): this game's classes' specs,
--- keyed by spec ID, with their square on the sheet.
+-- All retail classes, for the per-class picks. Sheet cells match JiberishIcons.
+UF.ICON_CLASSES = {
+    "WARRIOR", "PALADIN", "HUNTER", "ROGUE", "PRIEST", "DEATHKNIGHT", "SHAMAN",
+    "MAGE", "WARLOCK", "MONK", "DRUID", "DEMONHUNTER", "EVOKER",
+}
+-- The pack's spec sheet (8 x 8, filled row by row): Jiberish Fabled Specializations
+-- order, keyed by spec ID, with their 1-based square on the sheet.
 UF.ICON_SPECS = {
+    [250] = { 1, DUI.L["Blood"], "DEATHKNIGHT" }, [251] = { 2, DUI.L["Frost"], "DEATHKNIGHT" }, [252] = { 3, DUI.L["Unholy"], "DEATHKNIGHT" },
     [102] = { 4, DUI.L["Balance"], "DRUID" }, [103] = { 5, DUI.L["Feral"], "DRUID" },
     [104] = { 6, DUI.L["Guardian"], "DRUID" }, [105] = { 7, DUI.L["Restoration"], "DRUID" },
     [253] = { 8, DUI.L["Beast Mastery"], "HUNTER" }, [254] = { 9, DUI.L["Marksmanship"], "HUNTER" }, [255] = { 10, DUI.L["Survival"], "HUNTER" },
     [62] = { 11, DUI.L["Arcane"], "MAGE" }, [63] = { 12, DUI.L["Fire"], "MAGE" }, [64] = { 13, DUI.L["Frost"], "MAGE" },
+    [268] = { 14, DUI.L["Brewmaster"], "MONK" }, [270] = { 15, DUI.L["Mistweaver"], "MONK" }, [269] = { 16, DUI.L["Windwalker"], "MONK" },
     [65] = { 17, DUI.L["Holy"], "PALADIN" }, [66] = { 18, DUI.L["Protection"], "PALADIN" }, [70] = { 19, DUI.L["Retribution"], "PALADIN" },
     [256] = { 20, DUI.L["Discipline"], "PRIEST" }, [257] = { 21, DUI.L["Holy"], "PRIEST" }, [258] = { 22, DUI.L["Shadow"], "PRIEST" },
     [259] = { 23, DUI.L["Assassination"], "ROGUE" }, [260] = { 24, DUI.L["Outlaw"], "ROGUE" }, [261] = { 25, DUI.L["Subtlety"], "ROGUE" },
     [262] = { 26, DUI.L["Elemental"], "SHAMAN" }, [263] = { 27, DUI.L["Enhancement"], "SHAMAN" }, [264] = { 28, DUI.L["Restoration"], "SHAMAN" },
     [265] = { 29, DUI.L["Affliction"], "WARLOCK" }, [266] = { 30, DUI.L["Demonology"], "WARLOCK" }, [267] = { 31, DUI.L["Destruction"], "WARLOCK" },
     [71] = { 32, DUI.L["Arms"], "WARRIOR" }, [72] = { 33, DUI.L["Fury"], "WARRIOR" }, [73] = { 34, DUI.L["Protection"], "WARRIOR" },
+    [577] = { 35, DUI.L["Havoc"], "DEMONHUNTER" }, [581] = { 36, DUI.L["Vengeance"], "DEMONHUNTER" },
+    [1467] = { 37, DUI.L["Devastation"], "EVOKER" }, [1468] = { 38, DUI.L["Preservation"], "EVOKER" }, [1473] = { 39, DUI.L["Augmentation"], "EVOKER" },
+    [1480] = { 40, DUI.L["Devourer"], "DEMONHUNTER" },
 }
 -- Where each class sits on the pack's sheets: an 8 x 8 grid, column and row.
 UF.ICON_PACK_CELLS = {
@@ -709,6 +719,9 @@ function UF.ClassIcon(token, style, picks)
     end
     local own = UF.CLASS_ICONS[token]
     if own then return DUI.MEDIA .. own, 0, 1, 0, 1 end
+    -- Death Knight / Monk / Demon Hunter / Evoker (and any future class) with
+    -- no Daylight sheet yet: the game's classicon atlas, same cells Jiberish uses.
+    return UF.GameClassIcon(token)
 end
 
 -- For other areas (chat whisper portraits): a class's icon as the unit frames'

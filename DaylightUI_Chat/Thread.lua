@@ -227,15 +227,27 @@ end
 -- ---------------------------------------------------------------------
 
 -- Class icon from the unit frames' icon set (DUI.ClassIcon, if that module is on),
--- else Daylight UI's own. Battle.net friends and unknown classes get the chat bubble.
+-- else Daylight UI's own sheet or the game's classicon atlas. Battle.net friends
+-- and unknown classes get the chat bubble.
 function Thread.ClassIcon(token)
-    if type(token) == "string" then
-        if DUI.ClassIcon then
-            local file, l, r, top, b = DUI.ClassIcon(token)
-            if file then return file, l, r, top, b end
-        end
-        return DUI.MEDIA .. "class\\" .. string.lower(token) .. ".tga", 0, 1, 0, 1
+    if type(token) ~= "string" then return end
+    if DUI.ClassIcon then
+        local file, l, r, top, b = DUI.ClassIcon(token)
+        if file then return file, l, r, top, b end
     end
+    local CT = C_Texture
+    if type(CT) == "table" and type(CT.GetAtlasInfo) == "function" then
+        local info = CT.GetAtlasInfo("classicon-" .. string.lower(token))
+        if type(info) == "table" and info.file ~= nil then
+            return info.file, info.leftTexCoord, info.rightTexCoord, info.topTexCoord, info.bottomTexCoord
+        end
+    end
+    -- Classic nine only ship as Daylight sheets; don't invent paths for DK+.
+    local own = {
+        WARRIOR = true, PALADIN = true, HUNTER = true, ROGUE = true, PRIEST = true,
+        SHAMAN = true, MAGE = true, WARLOCK = true, DRUID = true,
+    }
+    if own[token] then return DUI.MEDIA .. "class\\" .. string.lower(token) .. ".tga", 0, 1, 0, 1 end
 end
 
 function Thread.Head(t)

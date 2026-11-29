@@ -28,13 +28,26 @@ end
 function Players.Is(unit) return plain(UnitIsPlayer(unit)) == true end
 
 -- The class's icon: the unit frames' pick when that module is on, else
--- Daylight UI's own.
+-- Daylight UI's own sheet, else the game's classicon atlas (DK/Monk/DH/Evoker).
 function Players.Icon(token)
+    if type(token) ~= "string" then return nil end
     if type(DUI.ClassIcon) == "function" then
         local file, l, r, t, b = DUI.ClassIcon(token)
         if file then return file, { l or 0, r or 1, t or 0, b or 1 } end
     end
-    return DUI.MEDIA .. "class\\" .. string.lower(token) .. ".tga", { 0, 1, 0, 1 }
+    local CT = C_Texture
+    if type(CT) == "table" and type(CT.GetAtlasInfo) == "function" then
+        local info = CT.GetAtlasInfo("classicon-" .. string.lower(token))
+        if type(info) == "table" and info.file ~= nil then
+            return info.file, { info.leftTexCoord, info.rightTexCoord, info.topTexCoord, info.bottomTexCoord }
+        end
+    end
+    -- Classic nine only; inventing deathknight.tga etc. drew a red square.
+    local own = {
+        WARRIOR = true, PALADIN = true, HUNTER = true, ROGUE = true, PRIEST = true,
+        SHAMAN = true, MAGE = true, WARLOCK = true, DRUID = true,
+    }
+    if own[token] then return DUI.MEDIA .. "class\\" .. string.lower(token) .. ".tga", { 0, 1, 0, 1 } end
 end
 
 -- Their spec's name when the client knows it (only after an inspect, never

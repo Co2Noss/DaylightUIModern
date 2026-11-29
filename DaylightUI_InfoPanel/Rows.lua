@@ -26,8 +26,8 @@ for _, c in ipairs({ "WARRIOR", "PALADIN", "HUNTER", "ROGUE", "PRIEST", "SHAMAN"
 end
 
 -- A class's icon in the set picked in the unit frame settings (a Jiberish
--- style or a per-class pick too), else Daylight UI's own. File and texture
--- coordinates, or nil for anything that isn't a plain class token.
+-- style or a per-class pick too), else Daylight UI's own or the game atlas.
+-- File and texture coordinates, or nil for anything that isn't a plain class token.
 function Rows.ClassIcon(token)
     if type(token) ~= "string" or isSecret(token) then return nil end
     if DUI.ClassIcon then
@@ -35,6 +35,13 @@ function Rows.ClassIcon(token)
         if file then return file, l, r, t, b end
     end
     if CLASS_ICON[token] then return CLASS_ICON[token], 0, 1, 0, 1 end
+    local CT = C_Texture
+    if type(CT) == "table" and type(CT.GetAtlasInfo) == "function" then
+        local info = CT.GetAtlasInfo("classicon-" .. string.lower(token))
+        if type(info) == "table" and info.file ~= nil then
+            return info.file, info.leftTexCoord, info.rightTexCoord, info.topTexCoord, info.bottomTexCoord
+        end
+    end
 end
 
 -- Puts a class's icon on a texture; false when there is none.

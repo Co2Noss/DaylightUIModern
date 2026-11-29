@@ -40,10 +40,11 @@ Book.TOP = -104   -- fallback when there's no game frame to read: the game's cen
 
 -- Fallback class icons from the core media, used when the UnitFrames module
 -- isn't loaded to report the chosen icon style.
+-- Daylight sheets for the classic nine; newer classes use DUI.ClassIcon / the
+-- game's classicon atlas (Book.Build falls through when the file is missing).
 Book.ICONS = { WARRIOR = "warrior.tga", PALADIN = "paladin.tga", HUNTER = "hunter.tga", ROGUE = "rogue.tga",
-    PRIEST = "priest.tga", DEATHKNIGHT = "deathknight.tga", SHAMAN = "shaman.tga", MAGE = "mage.tga",
-    WARLOCK = "warlock.tga", MONK = "monk.tga", DRUID = "druid.tga", DEMONHUNTER = "demonhunter.tga",
-    EVOKER = "evoker.tga" }
+    PRIEST = "priest.tga", SHAMAN = "shaman.tga", MAGE = "mage.tga",
+    WARLOCK = "warlock.tga", DRUID = "druid.tga" }
 
 function ns.Setting(key) return ns.module and ns.module.db and ns.module.db[key] end
 
@@ -91,10 +92,16 @@ local function classIcon(f)
         if not file and Book.ICONS[token] then
             file, l, r, t, b = DUI.MEDIA .. "class\\" .. Book.ICONS[token], 0, 1, 0, 1
         end
+        if not file and C_Texture and C_Texture.GetAtlasInfo then
+            local info = C_Texture.GetAtlasInfo("classicon-" .. string.lower(token))
+            if type(info) == "table" and info.file ~= nil then
+                file, l, r, t, b = info.file, info.leftTexCoord, info.rightTexCoord, info.topTexCoord, info.bottomTexCoord
+            end
+        end
     end
     if file then
         f.portrait:SetTexture(file)
-        f.portrait:SetTexCoord(l, r, t, b)
+        f.portrait:SetTexCoord(l or 0, r or 1, t or 0, b or 1)
     end
     f.portrait:SetShown(file and true or false)
     f.portraitRim:SetShown(file and true or false)

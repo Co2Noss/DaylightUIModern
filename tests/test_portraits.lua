@@ -259,7 +259,7 @@ end)
 T.test("every class in the game has a row of choices", function()
     local _, ns = login()
     local UF = ns.UF
-    T.eq(#UF.ICON_CLASSES, 9)
+    T.eq(#UF.ICON_CLASSES, 13)
     local keys = UF.ClassIconChoices("DRUID")
     T.eq(keys[1], "daylight")
     local specs = 0

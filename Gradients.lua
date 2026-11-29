@@ -363,8 +363,10 @@ end
 -- SetSpriteSheetCell accepts the secret class id, so only the unit's own
 -- class shows (sheets from make_class_cells.py). Text uses the client's class
 -- color as secret numbers.
+-- Blizzard class file IDs (Monk = 10; Demon Hunter = 12; Evoker = 13).
 Gradients.CLASS_IDS = { WARRIOR = 1, PALADIN = 2, HUNTER = 3, ROGUE = 4, PRIEST = 5,
-    DEATHKNIGHT = 6, SHAMAN = 7, MAGE = 8, WARLOCK = 9, DRUID = 11 }
+    DEATHKNIGHT = 6, SHAMAN = 7, MAGE = 8, WARLOCK = 9, MONK = 10, DRUID = 11,
+    DEMONHUNTER = 12, EVOKER = 13 }
 Gradients.CLASS_SHEET = DUI.MEDIA .. "classcell-" -- .. id .. ".png", a 4 x 4 sheet
 
 -- A player whose class the game hides: returns its (secret) class id, else
