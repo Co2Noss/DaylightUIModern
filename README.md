@@ -3,7 +3,7 @@
 ![Daylight UI](https://raw.githubusercontent.com/dayightt/DaylightUI/main/screenshots/logo-banner.png)
 
 [![Latest release](https://img.shields.io/github/v/release/dayightt/DaylightUI?include_prereleases&style=flat-square&label=release&color=766ee0)](https://github.com/dayightt/DaylightUI/releases/latest)
-![Built for Midnight](https://img.shields.io/badge/built%20for-Midnight%2012.1.7-f67a44?style=flat-square)
+![Built for Midnight](https://img.shields.io/badge/built%20for-Midnight%2012.1.5%20%2F%2012.1.7-f67a44?style=flat-square)
 [![Discord](https://img.shields.io/badge/discord-join-5865f2?style=flat-square&logo=discord&logoColor=white)](https://discord.gg/eeSYZDd6ar)
 
 **A complete UI suite for WoW: Midnight (retail).** Soft, modern, and one look across everything.
@@ -16,7 +16,7 @@
 
 Daylight UI replaces the unit frames, action bars, nameplates, buffs, chat, bags, tooltips, quest tracker and most of the game's windows with one calm, consistent look. Every part is its own addon, so you can switch off any module and keep the rest. Install it from CurseForge, log in, and click **Install Daylight UI** on the popup. `/dui` opens the options.
 
-This tree is the **Midnight 12.1.7** port (Interface `120107`): bags/bank, character sheet, spellbook/talents, and action bars/Cooldown Manager are retargeted for retail. The game's own Cooldown Viewer rows work; Forever-era custom CDM spell lists (ranked seals, classic totems, missing hero classes) still need a retail data regen before those hand-made pieces match modern spells.
+This tree is the **Midnight retail** port (Interface `120105, 120107` — live 12.1.5 and Tuesday's 12.1.7): bags/bank, character sheet, spellbook/talents, and action bars/Cooldown Manager are retargeted for retail. The game's own Cooldown Viewer rows work; Forever-era custom CDM spell lists (ranked seals, classic totems, missing hero classes) still need a retail data regen before those hand-made pieces match modern spells.
 
 | Addon | What it is |
 |---|---|
@@ -77,7 +77,7 @@ Plugins need no permission, aren't held up by review, and keep working across up
 3. **No cost when idle.** Nothing new runs every frame while nothing is happening. Use events, throttles, or hide the frame. `tests/test_lag.lua` checks this.
 4. **Safe in combat.** No taint, no hooks on the game's own frames, protected frames only touched out of combat, and secret values never compared, added up or tested in an `if`. `tests/test_guards.lua` and `tests/test_secrets.lua` catch most mistakes.
 5. **Good defaults.** A new option's default has to suit every class, role, group size and screen size. Plenty of players never open the options.
-6. **WoW: Midnight (retail) only.** Interface 120107. Code written for Forever or older Classic clients usually doesn't apply.
+6. **WoW: Midnight (retail) only.** Interface `120105, 120107`. Code written for Forever or older Classic clients usually doesn't apply.
 
 ## Look and code style
 

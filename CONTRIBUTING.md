@@ -6,7 +6,7 @@ pull request etiquette, and whether your idea fits better as a plugin are in the
 
 ## Setup
 
-DaylightUI is built for WoW: Midnight retail only (Interface 120107). The modern addon rules
+DaylightUI is built for WoW: Midnight retail only (Interface `120105, 120107`). The modern addon rules
 apply: secret values, Edit Mode, `C_*` APIs. Code written for Forever or older Classic clients
 usually won't work.
 
@@ -20,7 +20,8 @@ usually won't work.
 
    This makes junctions in `Interface\AddOns` for the core and every module. Pass
    `-Game "D:\path\to\_retail_"` if the game isn't in the default place, or
-   `-Game "...\_ptr_"` for the 12.1.7 PTR.
+   `-Game "...\_ptr_"` for PTR. The AddOns folder must be named `DaylightUI`
+   (matching `DaylightUI.toc`); a rename like `DaylightUI Modern` will not load.
 3. `/reload` in game picks up every change, new files included.
 
 ## Tests

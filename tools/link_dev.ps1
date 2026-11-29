@@ -9,9 +9,9 @@
 #     powershell -ExecutionPolicy Bypass -File tools\link_dev.ps1
 #
 # The game folder: -Game, else $env:WOW_RETAIL, else the usual retail install.
-# For the 12.1.7 PTR, pass -Game '...\_ptr_'. Safe to run again: a right
-# junction is left alone, a stale one is remade. The junctions are outside the
-# repo, so git never sees them.
+# For PTR, pass -Game '...\_ptr_'. Safe to run again: a right junction is left
+# alone, a stale one is remade. The junctions are outside the repo, so git
+# never sees them. Folder names must match the .toc (DaylightUI, not a rename).
 
 param([string]$Game = $(if ($env:WOW_RETAIL) { $env:WOW_RETAIL } else { "C:\Program Files (x86)\World of Warcraft\_retail_" }))
 
