@@ -51,6 +51,15 @@ end
 
 Bank.set = ns.Bags.NewSet(Bank.List)
 
+-- Label for a bank type tab / title. Above paintTabs: a later local would
+-- make the call inside paintTabs look up a nil global.
+local function typeLabel(bankType)
+    if bankType ~= nil and bankType == enum("Account") then
+        return ACCOUNT_BANK_PANEL_TITLE or L["Account bank"]
+    end
+    return BANK or L["Bank"]
+end
+
 -- Character and Account tabs
 
 local function paintTabs(f)
@@ -123,14 +132,6 @@ function Bank.Select(bankType)
         if Bank.strip then Bank.RefreshStrip() end
     end
     rematchBags()
-end
-
--- Label for a bank type tab / title.
-local function typeLabel(bankType)
-    if bankType ~= nil and bankType == enum("Account") then
-        return ACCOUNT_BANK_PANEL_TITLE or L["Account bank"]
-    end
-    return BANK or L["Bank"]
 end
 
 -- Bank types the client can show. Falls back to Character + Account.
