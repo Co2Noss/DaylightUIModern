@@ -3,6 +3,11 @@
 -- CdmSpells-LICENSE.txt. Spell ids and two flags only, no tooltip text.
 -- Don't edit by hand: run the tool again.
 --
+-- Midnight retail still needs a retail spell pipeline: this Forever catalog
+-- leaves custom CDM pieces empty/wrong for modern spells and hero classes
+-- (DK/DH/Monk/Evoker). Game Cooldown Viewer rows (C_CooldownViewer) are fine;
+-- CdmCustom hand lists (seals, classic totems, …) stay Forever-shaped until regen.
+--
 -- Per class token: one family per spell, every rank's id (rank 1 first);
 -- cd = a cooldown over the global cooldown, aura = it puts up a buff or a
 -- debuff, passive = a passive whose buff has a spell id of its own.

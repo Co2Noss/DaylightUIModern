@@ -1765,8 +1765,20 @@ Options.RegisterPage(DUI.CombatText.Page(Options))
 
 -- Gradients page: paint options, then a card per group with a row per pair.
 -- Rebuilt when a module registers a pair later. Classes this client doesn't
--- have get no rows.
-local NO_SUCH_CLASS = { DEATHKNIGHT = true, DEMONHUNTER = true, MONK = true, EVOKER = true }
+-- have (older clients without DK/DH/Monk/Evoker) get no rows.
+local NO_SUCH_CLASS = {}
+do
+    local known = {}
+    if type(GetNumClasses) == "function" and type(GetClassInfo) == "function" then
+        for i = 1, GetNumClasses() or 0 do
+            local _, file = GetClassInfo(i)
+            if type(file) == "string" then known[file] = true end
+        end
+    end
+    for _, token in ipairs({ "DEATHKNIGHT", "DEMONHUNTER", "MONK", "EVOKER" }) do
+        if not known[token] then NO_SUCH_CLASS[token] = true end
+    end
+end
 
 local function gradientGroups()
     local G = DUI.Gradients

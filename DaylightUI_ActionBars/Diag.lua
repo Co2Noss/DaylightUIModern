@@ -18,16 +18,33 @@ end
 -- The page the game's own controller gives bar 1, in its order: a vehicle,
 -- an override bar, a temporary shapeshift, then forms (only on page 1), then
 -- the page picked by hand.
+local function barIndex(name, fallback)
+    local AB = type(C_ActionBar) == "table" and C_ActionBar or nil
+    local v = AB and call(AB[name])
+    if type(v) == "number" and v > 0 then return v end
+    v = call(_G[name])
+    if type(v) == "number" and v > 0 then return v end
+    return fallback
+end
+
 function Diag.GamePage()
     local AB = type(C_ActionBar) == "table" and C_ActionBar or {}
-    if call(AB.HasVehicleActionBar) or call(HasVehicleActionBar) then return call(GetVehicleBarIndex) or 31 end
-    if call(AB.HasOverrideActionBar) or call(HasOverrideActionBar) then return call(GetOverrideBarIndex) or 33 end
+    if call(AB.HasVehicleActionBar) or call(HasVehicleActionBar) then
+        return barIndex("GetVehicleBarIndex", 31)
+    end
+    if call(AB.HasOverrideActionBar) or call(HasOverrideActionBar) then
+        return barIndex("GetOverrideBarIndex", 33)
+    end
     if call(AB.HasTempShapeshiftActionBar) or call(HasTempShapeshiftActionBar) then
-        return call(GetTempShapeshiftBarIndex) or 32
+        return barIndex("GetTempShapeshiftBarIndex", 32)
     end
     local page = call(AB.GetActionBarPage) or call(GetActionBarPage) or 1
-    local offset = call(GetBonusBarOffset) or 0
-    if page == 1 and offset > 0 then return call(GetBonusBarIndex) or (6 + offset) end
+    local offset = call(AB.GetBonusBarOffset)
+    if type(offset) ~= "number" then offset = call(GetBonusBarOffset) end
+    if type(offset) ~= "number" then offset = 0 end
+    if page == 1 and offset > 0 then
+        return barIndex("GetBonusBarIndex", 6 + offset)
+    end
     return page
 end
 

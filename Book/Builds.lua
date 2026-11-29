@@ -2,10 +2,11 @@
 -- the game's loadout string.
 --
 -- Loading a build only stages ranks, one at a time through Spend, top row
--- first. Nothing is learned until Apply, and Undo drops it all. Applied points
--- can't be refunded on Forever (only a trainer resets them), so a build that
--- lacks a talent you already learned is refused. Ranks you can't afford yet
--- are left for later, so a leveling build fills in as you level.
+-- first. Nothing is learned until Apply, and Undo drops it all. On Forever,
+-- applied points can't be refunded (only a trainer resets them), so a build
+-- that lacks a talent you already learned is refused. On retail, committed
+-- points refund freely, so that check is skipped when canRefund is true.
+-- Ranks you can't afford yet are left for later.
 --
 -- Saved in DB.Character().talentBuilds[group] = { { name, ranks = { [nodeID] = ranks } } }.
 
@@ -79,7 +80,12 @@ function Builds.Conflict(build, data)
     local ranks = type(build) == "table" and type(build.ranks) == "table" and build.ranks or {}
     for id, node in pairs(data.byID) do
         if node.active > (ranks[id] or 0) then
-            return L["You've already learned talents this build doesn't have. A trainer can reset them."]
+            -- Retail lets you refund committed ranks; Forever does not.
+            if node.canRefund then
+                -- leave it: Spend.Refund will clear the excess while loading
+            else
+                return L["You've already learned talents this build doesn't have. A trainer can reset them."]
+            end
         end
     end
 end
@@ -117,9 +123,25 @@ function Builds.Load(build)
     local data = read()
     local why = Builds.Conflict(build, data)
     if why then return 0, why end
-    -- Clear any staged ranks first. Learned ones stay (Conflict checked them).
+    -- Clear any staged ranks first.
     if ns.Spend.HasChanges() then ns.Spend.Undo(); data = read() end
     local ranks, staged = build.ranks, 0
+    -- Retail: refund committed ranks the build doesn't want, top-down.
+    for _ = 1, Builds.STEPS do
+        local drop
+        for _, t in ipairs(data and data.trees or {}) do
+            for i = #t.nodes, 1, -1 do
+                local node = t.nodes[i]
+                if node.active > (ranks[node.id] or 0) and ns.Spend.CanRefund(node) then
+                    drop = node; break
+                end
+            end
+            if drop then break end
+        end
+        if not (drop and ns.Spend.Refund(drop)) then break end
+        ns.TalentData.Refresh(data, { [drop.id] = true })
+    end
+    data = read()
     -- After each rank, refresh only the build's nodes and the point pool
     -- instead of re-reading the whole tree.
     for _ = 1, Builds.STEPS do

@@ -851,7 +851,8 @@ local function bankWorld()
         CanDepositMoney = function() return true end,
         CanWithdrawMoney = function() return true end,
         AutoDepositItemsIntoBank = function(t) bank.calls.deposit = t end,
-        DoesBankTypeSupportAutoDeposit = function(t) return t == 0 end,
+        DoesBankTypeSupportAutoDeposit = function(t) return t == 0 or t == 2 end,
+        FetchViewableBankTypes = function() return { 0, 2 } end,
     }
     -- The game's purchase button (BankPanelPurchaseTabButtonMixin:OnClick in
     -- BankFrameTemplates.lua). Its own code shows the CONFIRM_BUY_BANK_TAB pop-up

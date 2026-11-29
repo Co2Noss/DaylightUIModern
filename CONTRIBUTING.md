@@ -6,9 +6,9 @@ pull request etiquette, and whether your idea fits better as a plugin are in the
 
 ## Setup
 
-DaylightUI is built for WoW: Forever only (Interface 16001). It's classic content on the modern
-client, so the modern addon rules apply: secret values, Edit Mode, `C_*` APIs. Code written for
-old Classic clients usually won't work.
+DaylightUI is built for WoW: Midnight retail only (Interface 120107). The modern addon rules
+apply: secret values, Edit Mode, `C_*` APIs. Code written for Forever or older Classic clients
+usually won't work.
 
 1. Fork and clone the repo somewhere **outside** the game folder (Battle.net can't update the game
    while an editor has files open inside it).
@@ -19,7 +19,8 @@ old Classic clients usually won't work.
    ```
 
    This makes junctions in `Interface\AddOns` for the core and every module. Pass
-   `-Game "D:\path\to\_forever_"` if the game isn't in the default place.
+   `-Game "D:\path\to\_retail_"` if the game isn't in the default place, or
+   `-Game "...\_ptr_"` for the 12.1.7 PTR.
 3. `/reload` in game picks up every change, new files included.
 
 ## Tests

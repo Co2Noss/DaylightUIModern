@@ -2,13 +2,11 @@
 -- page. Nothing here is class-specific: positions, ranks, arrows and rules
 -- all come from the game.
 --
--- On Forever a config holds one tree, with the class's three trees as
--- display groups (GetGroupDisplayInfoByTreeID). A node lists several
--- groupIDs, and its tree is whichever of them is a display group. Positions
--- sit on a 600-unit grid: rows are shared by all three trees, columns start
--- at each tree's own leftmost x. Tier requirements are trait conditions with
--- spentAmountRequired, and the game's own text is shown for them. Talent
--- data is never secret.
+-- Forever: one treeID, three display groups (GetGroupDisplayInfoByTreeID),
+-- positions on a 600-unit grid. Midnight retail: several treeIDs (class,
+-- spec, hero) with no display groups; each tree is laid out with an auto
+-- step and a wider span so free-form nodes aren't dropped. Tier requirements
+-- are trait conditions with spentAmountRequired. Talent data is never secret.
 
 local _, DUI = ...
 DUI.Book = DUI.Book or {}   -- the book window's own namespace
@@ -28,26 +26,30 @@ end
 
 local function traits() return type(C_Traits) == "table" and C_Traits or nil end
 
--- Active talent set, 1 or 2.
+-- Active talent set, 1 or 2 (Forever dual spec). Retail has one active config
+-- and named loadouts instead; this stays 1 there.
 function TD.ActiveGroup()
     local S = C_SpecializationInfo
     local g = type(S) == "table" and call(S.GetActiveSpecGroup)
     return type(g) == "number" and g or 1
 end
 
--- Use the global GetNumSpecGroups, as the game's IsDualSpecUnlocked does.
--- C_SpecializationInfo has no GetNumSpecGroups on Forever, and relying on it
--- kept the second set grayed out after learning dual spec.
+-- Forever dual-spec slots via GetNumSpecGroups. Retail has no second set here
+-- (loadouts are separate); without GetCombatConfigIDForSpecGroup, report 1.
 function TD.NumGroups()
+    local S = C_SpecializationInfo
+    if not (type(S) == "table" and type(S.GetCombatConfigIDForSpecGroup) == "function") then
+        return 1
+    end
     local n = call(GetNumSpecGroups)
     return type(n) == "number" and n or 1
 end
 
--- Combat config for a set, as in ClassTalentsFrameMixin:SetTab. nil for a
--- second set that was never activated. Defaults to the active set.
+-- Combat config for a Forever dual-spec set, else the retail active config.
+-- nil for a Forever second set that was never activated.
 function TD.ConfigID(group)
     local S = C_SpecializationInfo
-    if type(S) == "table" then
+    if type(S) == "table" and type(S.GetCombatConfigIDForSpecGroup) == "function" then
         local id = call(S.GetCombatConfigIDForSpecGroup, group or TD.ActiveGroup())
         if type(id) == "number" then return id end
         if group then return nil end
@@ -56,6 +58,19 @@ function TD.ConfigID(group)
         local id = call(C_ClassTalents.GetActiveConfigID)
         if type(id) == "number" then return id end
     end
+end
+
+-- True when this config uses Forever-style display groups. Retail trees have none.
+function TD.HasDisplayGroups(configID)
+    local C = traits()
+    configID = configID or TD.ConfigID()
+    local info = C and configID and call(C.GetConfigInfo, configID)
+    if type(info) ~= "table" or type(info.treeIDs) ~= "table" then return false end
+    for _, treeID in ipairs(info.treeIDs) do
+        local groups = call(C.GetGroupDisplayInfoByTreeID, treeID)
+        if type(groups) == "table" and #groups > 0 then return true end
+    end
+    return false
 end
 
 local function spellLook(spellID, def)
@@ -117,12 +132,10 @@ end
 
 local function round(v) return math.floor(v + 0.5) end
 
--- Forever keeps a few retired talents in its trees, parked far off the
--- board (e.g. the hunter's old Lightning Reflexes at x = 102800, the
--- priest's old Holy Specialization at 9280, 21300). The game's frame never
--- shows them. No tree is more than SPAN tiles in either direction, so
--- anything beyond that is skipped.
+-- Forever keeps a few retired talents parked far off the board; SPAN drops
+-- them. Retail free-form trees need a wider board (RETAIL_SPAN).
 TD.SPAN = 10
+TD.RETAIL_SPAN = 40
 
 -- Smallest value within span of the median, so a stray node can't set the edge.
 local function edge(values, o)
@@ -186,8 +199,8 @@ end
 -- nodes = { ... } } }, left, spent, byID = { [nodeID] = node },
 -- currency = { [traitCurrencyID] = points left } }, or nil when there's no
 -- tree (no C_Traits or no config).
--- opts, used by the Legacy trees: treeID limits to one tree, step sets the
--- grid step ("auto" uses TD.Step), plus span and minimum cols/rows.
+-- opts: treeID limits to one tree; step ("auto" uses TD.Step); span; min cols/rows.
+-- Retail (no display groups) defaults to auto step and RETAIL_SPAN.
 function TD.Read(configID, opts)
     local C = traits()
     configID = configID or TD.ConfigID()
@@ -203,6 +216,7 @@ function TD.Read(configID, opts)
     for _, list in ipairs({ buys, swaps }) do
         for _, id in ipairs(type(list) == "table" and list or {}) do pending[id] = true end
     end
+    local grouped = false
     for _, treeID in ipairs(opts.treeID and { opts.treeID } or info.treeIDs) do
         local groups = call(C.GetGroupDisplayInfoByTreeID, treeID)
         local mine, order = {}, {}
@@ -210,27 +224,38 @@ function TD.Read(configID, opts)
             local t = { groupID = g.groupID, name = g.displayName or "", icon = g.icon, order = g.orderIndex or #order, spent = 0, nodes = {} }
             mine[g.groupID] = t
             order[#order + 1] = t
+            grouped = true
         end
         table.sort(order, function(a, b) return a.order < b.order end)
-        local whole   -- used when the tree has no display groups
+        local whole   -- used when the tree has no display groups (retail)
+        if #order == 0 then
+            local title, icon
+            local ti = call(C.GetTreeInfo, configID, treeID)
+            if type(ti) == "table" then title = ti.titleText end
+            whole = { treeID = treeID, name = type(title) == "string" and title or "", icon = icon, spent = 0, nodes = {} }
+        end
         for _, id in ipairs(call(C.GetTreeNodes, treeID) or {}) do
             local n = call(C.GetNodeInfo, configID, id)
             if type(n) == "table" and n.isVisible ~= false and type(n.posX) == "number" and type(n.posY) == "number" then
-                local t
-                for _, g in ipairs(type(n.groupIDs) == "table" and n.groupIDs or {}) do
-                    if mine[g] then t = mine[g] break end
-                end
-                if not t and #order == 0 then
-                    whole = whole or { name = "", spent = 0, nodes = {} }
-                    t = whole
-                end
-                if t then
-                    local node = readNode(C, configID, id, n)
-                    if pending[id] then node.staged = true end
-                    node.tree = t
-                    t.nodes[#t.nodes + 1] = node
-                    t.spent = t.spent + node.rank
-                    out.byID[id] = node
+                -- Hero-talent SubTreeSelection nodes have their own UI on retail;
+                -- skip them so they don't sit as empty tiles on the class tree.
+                local T = Enum and Enum.TraitNodeType
+                local isHeroPick = T and n.type == T.SubTreeSelection
+                    or (not T and n.type == 3)
+                if not isHeroPick then
+                    local t
+                    for _, g in ipairs(type(n.groupIDs) == "table" and n.groupIDs or {}) do
+                        if mine[g] then t = mine[g] break end
+                    end
+                    if not t and whole then t = whole end
+                    if t then
+                        local node = readNode(C, configID, id, n)
+                        if pending[id] then node.staged = true end
+                        node.tree = t
+                        t.nodes[#t.nodes + 1] = node
+                        t.spent = t.spent + node.rank
+                        out.byID[id] = node
+                    end
                 end
             end
         end
@@ -246,7 +271,14 @@ function TD.Read(configID, opts)
             end
         end
     end
-    local o = { step = opts.step or TD.STEP, span = opts.span or TD.SPAN, cols = opts.cols or 4, rows = opts.rows or 7 }
+    -- Forever: fixed 600 step, classic 4x7 board. Retail: auto step, wider span.
+    local retail = not grouped and opts.step == nil
+    local o = {
+        step = opts.step or (retail and "auto" or TD.STEP),
+        span = opts.span or (retail and TD.RETAIL_SPAN or TD.SPAN),
+        cols = opts.cols or (retail and 1 or 4),
+        rows = opts.rows or (retail and 1 or 7),
+    }
     if o.step == "auto" then
         local xs, ys = {}, {}
         for _, node in pairs(out.byID) do xs[#xs + 1] = node.x; ys[#ys + 1] = node.y end

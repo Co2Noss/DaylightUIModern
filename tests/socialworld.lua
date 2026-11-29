@@ -268,7 +268,7 @@ local function install()
     }
     _G.ToggleFriendsFrame = function(tab) SW.Toggle(tab) end
     _G.ToggleRaidFrame = function() SW.Toggle(SW.TAB.RaidList) end
-    _G.WOW_PROJECT_ID = _G.WOW_PROJECT_ID or 18
+    _G.WOW_PROJECT_ID = _G.WOW_PROJECT_ID or 1   -- WOW_PROJECT_MAINLINE (retail Midnight)
 
     -- Battle.net
     _G.BNConnected = function() return true end

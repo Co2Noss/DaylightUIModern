@@ -1,10 +1,11 @@
 """Download the game's own UI code that the tests run, into tests/blizzard/.
 
 It's Blizzard's code, so it's never committed (.gitignore). Pinned to one
-commit of Gethe/wow-ui-source, branch `forever`, which matches the
-WoW: Forever client line for line. After a game patch: set COMMIT to the
-branch's newest commit (api.github.com/repos/Gethe/wow-ui-source/commits/forever),
-run this, then run the whole test suite.
+commit of Gethe/wow-ui-source, branch `ptr`, which matches Midnight 12.1.7
+line for line. After a game patch: set COMMIT to the branch's newest commit
+(api.github.com/repos/Gethe/wow-ui-source/commits/ptr), run this, then run
+the whole test suite. When 12.1.7 is live, switch the pin to the `live`
+branch instead.
 
     py tools/fetch_blizzard.py
 
@@ -14,11 +15,11 @@ data. Blizzard changes it with patches and hotfixes; to take the new data, run
 
     py tools/fetch_blizzard.py --cdm
 
-which downloads wago.tools' tables for WoW: Forever fresh into tools/bin/wago/
-and rewrites that file. Then run the Cooldown Manager tests and commit it.
-wago.tools has no way to ask for one build, and its plain table address can
-hand back a cached copy days old, so each download adds a query that misses
-the cache.
+which downloads wago.tools' tables for retail Midnight (product wow) fresh
+into tools/bin/wago/ and rewrites that file. Then run the Cooldown Manager
+tests and commit it. wago.tools has no way to ask for one build, and its
+plain table address can hand back a cached copy days old, so each download
+adds a query that misses the cache.
 """
 import csv
 import json
@@ -31,7 +32,7 @@ import time
 import urllib.request
 from concurrent.futures import ThreadPoolExecutor
 
-COMMIT = "e3ecc27b64d30fdc735a3f6579b866858f9f9df1"   # the pinned commit on the forever branch
+COMMIT = "fbb18ce126862cedee284308dec404ff93fa27b1"   # 12.1.7 (71087) on the ptr branch
 REPO = "Gethe/wow-ui-source"
 OUT = os.path.join(os.path.dirname(os.path.abspath(__file__)), "..", "tests", "blizzard")
 FILES = [
@@ -56,8 +57,8 @@ FILES += [VIEWER + name for name in (
     "CooldownViewerSettingsConstants.lua", "CooldownViewerUtil.lua", "CooldownViewerSecure.lua",
     "CooldownViewerVisualAlertTarget.lua", "CooldownViewerAlert.lua", "CooldownViewerItemData.lua",
     "CooldownViewer.lua", "CooldownViewer.xml")]
-# wago.tools tables (product wowf) behind tests/cooldown_sets.lua.
-WAGO_URL = "https://wago.tools/db2/%s/csv?product=wowf&fresh=%d"
+# wago.tools tables (product wow) behind tests/cooldown_sets.lua.
+WAGO_URL = "https://wago.tools/db2/%s/csv?product=wow&fresh=%d"
 CATALOGUE = os.path.join(os.path.dirname(os.path.abspath(__file__)), "..", "tests", "cooldown_sets.lua")
 WAGO_DIR = os.path.join(os.path.dirname(os.path.abspath(__file__)), "bin", "wago")
 WAGO = ["CooldownSetSpell", "CooldownSetLinkedSpell", "SpellEffect", "SpellName"]
@@ -150,7 +151,7 @@ def cooldown_sets():
         if int(r["Effect"]) in (36, 64) and int(r["EffectTriggerSpell"]) > 0:
             leads.setdefault(r["SpellID"], []).append(r["EffectTriggerSpell"])
     rows = sorted(wago("CooldownSetSpell"), key=lambda r: int(r["ID"]))
-    lines = ["-- The game's Cooldown Manager catalogue, made by `py tools/fetch_blizzard.py --cdm`", "-- from wago.tools (product wowf). Kept fixed so the tests don't change under you.", "return {"]
+    lines = ["-- The game's Cooldown Manager catalogue, made by `py tools/fetch_blizzard.py --cdm`", "-- from wago.tools (product wow). Kept fixed so the tests don't change under you.", "return {"]
     for r in rows:
         targets = auras.get(r["SpellID"])
         name = names.get(r["SpellID"], "").replace("\\", "\\\\").replace('"', '\\"')

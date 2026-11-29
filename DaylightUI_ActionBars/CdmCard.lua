@@ -677,8 +677,11 @@ Card.ROWS = {
         { show = both(isIcon, isCooldown), item = spell("desat", { type = "dropdown", label = "Gray out",
             values = { game = "Default", grey = "Gray", color = "Stay colored" }, order = { "game", "grey", "color" } }) },
         -- Usable applies to cooldowns only; Buff only has nothing to be usable.
-        -- WoW Forever fires no proc alerts, so there's no proc glow row (its code
-        -- stays idle in CdmEffects). Turned on for Slice and Dice, nothing glowed.
+        { head = L["Proc"], show = isCooldown },
+        { show = isCooldown, item = spell("glow", { type = "toggle", label = "Glow on proc",
+            desc = "Glows when the game fires a spell alert for it: Hot Streak, Clearcasting, Sudden Doom." }) },
+        { show = function(...) return isCooldown(...) and opt("glow") ~= false end,
+          item = spell("glowColor", { type = "color", label = "Proc glow color" }) },
         { head = L["Usable"], show = isCooldown },
         { show = isCooldown, item = spell("onUnusable", { type = "dropdown", label = "Not usable",
             values = { show = "Show", fade = "Fade", hide = "Hide" }, order = { "show", "fade", "hide" },

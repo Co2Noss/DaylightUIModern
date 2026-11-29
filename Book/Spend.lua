@@ -2,7 +2,8 @@
 -- frame uses (Blizzard_SharedTalentFrame.lua, Blizzard_ClassTalentsFrame.lua).
 -- Click stages a rank with PurchaseRank. Right-click refunds a staged rank,
 -- and Shift also clears dependents, like ClassTalentUtil.ShouldRefundClearEdges.
--- Undo calls RollbackConfig. Apply calls C_ClassTalents.CommitConfig(nil).
+-- Undo calls RollbackConfig. Apply calls C_ClassTalents.CommitConfig with the
+-- last selected loadout (or nil for the default / Forever).
 --
 -- All permission checks come from the game, never from tier math done here:
 -- canPurchaseRank / canRefundRank, GetNodeCost against the tree's currency,
@@ -94,6 +95,23 @@ function Spend.CanApply()
     return false, type(err) == "string" and err ~= "" and err or nil
 end
 
+-- Loadout id for CommitConfig: a named loadout's saved config, else nil
+-- (default loadout / Forever). Never the active combat config id.
+function Spend.SavedConfig()
+    local CT = C_ClassTalents
+    if type(CT) ~= "table" or type(CT.GetLastSelectedSavedConfigID) ~= "function" then return nil end
+    local S = C_SpecializationInfo
+    local specIndex = type(S) == "table" and call(S.GetSpecialization)
+    local specID = type(specIndex) == "number" and type(S.GetSpecializationInfo) == "function"
+        and call(S.GetSpecializationInfo, specIndex) or nil
+    if type(specID) ~= "number" and type(GetSpecializationInfo) == "function" then
+        specID = call(GetSpecializationInfo, specIndex or 1)
+    end
+    if type(specID) ~= "number" then return nil end
+    local id = call(CT.GetLastSelectedSavedConfigID, specID)
+    return type(id) == "number" and id or nil
+end
+
 -- staged is kept so the page can highlight those talents once the server confirms.
 function Spend.Apply(staged)
     if not Spend.CanApply() then return false end
@@ -103,7 +121,7 @@ function Spend.Apply(staged)
     Spend.sent = staged or {}
     local token = {}
     Spend.token = token
-    if call(C_ClassTalents.CommitConfig, nil) ~= true then
+    if call(C_ClassTalents.CommitConfig, Spend.SavedConfig()) ~= true then
         if Spend.token == token then Spend.committing, Spend.sent, Spend.token = nil, nil, nil end
         return false
     end

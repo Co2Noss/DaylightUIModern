@@ -29,7 +29,7 @@ local Fight = {}
 ns.Fight = Fight
 
 Fight.NAME = "DaylightUIBookFight"
--- Binding names from Bindings_Camelot.xml and the page each opens.
+-- Binding names (retail and Forever share these) and the page each opens.
 Fight.KEYS = { { "TOGGLESPELLBOOK", "spells" }, { "TOGGLEPETBOOK", "spells" }, { "TOGGLETALENTS", "talents" } }
 Fight.PAGES = { "spells", "talents", "training" }
 Fight.TOGGLES = { spells = Fight.NAME .. "Spells", talents = Fight.NAME .. "Talents" }

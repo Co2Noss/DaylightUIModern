@@ -1,15 +1,13 @@
 -- The bank: the bag window reused for the bank, with its own settings (bank.*)
--- and search. Character and Account tabs in the title bar, plus buying the next
--- tab, depositing reagents, moving gold in and out (Account) and the bank bag
--- slot strip.
+-- and search. Character and Account (Warband) tabs in the title bar, plus buying
+-- the next tab, depositing items/reagents, moving gold in and out (Account) and
+-- the bank bag slot strip.
 --
--- Forever's bank is tabs. Each bank type has purchased tabs, each a container
--- read like a bag (C_Bank.FetchPurchasedBankTabData). On this client a character
--- tab is a bank bag sitting in a slot of the Characterbanktab container; the
--- first tab is the bank's own slots, not a bag. Slots are the game's own bag
--- buttons, so right-click moves an item to the bags, and a right-click in the
--- bags while the bank is open puts it in the bank (the client picks which: the
--- game's panel, which would say, never shows here).
+-- Midnight retail uses tabbed banks (C_Bank.FetchPurchasedBankTabData /
+-- FetchViewableBankTypes). A character tab may be a bag in the Characterbanktab
+-- container; the first tab is the bank's own slots. Slots are the game's bag
+-- buttons, so right-click moves items between bags and bank (the game's panel
+-- stays hidden here).
 
 local _, ns = ...
 local DUI = DaylightUI
@@ -60,8 +58,7 @@ local function paintTabs(f)
         t:SetShown(Bank.CanView(t.bankType))
     end
     -- The bank shown, in the game's own words for its title.
-    local account = Bank.bankType ~= nil and Bank.bankType == enum("Account")
-    f.title:SetText(account and (ACCOUNT_BANK_PANEL_TITLE or L["Account bank"]) or (BANK or L["Bank"]))
+    f.title:SetText(typeLabel(Bank.bankType))
 end
 
 -- The game's bags dim what can't go into the bank shown while its bank panel is
@@ -127,15 +124,40 @@ function Bank.Select(bankType)
     rematchBags()
 end
 
+-- Label for a bank type tab / title.
+local function typeLabel(bankType)
+    if bankType ~= nil and bankType == enum("Account") then
+        return ACCOUNT_BANK_PANEL_TITLE or L["Account bank"]
+    end
+    return BANK or L["Bank"]
+end
+
+-- Bank types the client can show. Falls back to Character + Account.
+local function viewableTypes()
+    local list = call(bankFn("FetchViewableBankTypes"))
+    if type(list) == "table" and #list > 0 then
+        local out = {}
+        for _, t in ipairs(list) do
+            if type(t) == "number" then out[#out + 1] = t end
+        end
+        if #out > 0 then return out end
+    end
+    return { enum("Character"), enum("Account") }
+end
+
 -- In the header, right of the title and left of the X (like the window kit's tabs).
 local function makeTabs(f)
     f.bankTabs = {}
     local right = f.close
-    local defs = { { L["Character"], enum("Character") }, { L["Account"], enum("Account") } }
-    for i = #defs, 1, -1 do
-        local def = defs[i]
-        local t = DUI.Widgets.Tab(f, def[1], { size = ns.Window.TEXT_SIZE })
-        t.bankType = def[2]
+    local types = viewableTypes()
+    -- Build right-to-left so the first type sits left of the later ones.
+    for i = #types, 1, -1 do
+        local bankType = types[i]
+        local label = (bankType == enum("Account")) and (ACCOUNT_BANK_PANEL_TITLE or L["Account"])
+            or (bankType == enum("Character")) and L["Character"]
+            or typeLabel(bankType)
+        local t = DUI.Widgets.Tab(f, label, { size = ns.Window.TEXT_SIZE })
+        t.bankType = bankType
         t:SetHeight(DUI.Widgets.TAB_H)
         t.FitWidth()
         t:SetPoint("RIGHT", right, "LEFT", -DUI.Win.TAB_GAP, 0)
@@ -191,6 +213,21 @@ local function placeBuy(f)
     f.buyTab:SetPoint("BOTTOMRIGHT", f, "BOTTOMRIGHT", -W.EDGE, W.EDGE + W.FOOTER_ROW + W.BAR_GAP)
 end
 
+-- Account-bank auto-deposit: include reagents (the game's bankAutoDepositReagents
+-- CVar, BankPanelIncludeReagentsCheckboxMixin).
+local function reagentsOn()
+    local ok, on = pcall(GetCVarBool, "bankAutoDepositReagents")
+    return ok and on == true
+end
+
+local function setReagents(on)
+    if type(SetCVar) == "function" then DUI.SafeCall(SetCVar, "bankAutoDepositReagents", on == true) end
+end
+
+local function reagentsLabel()
+    return BANK_DEPOSIT_INCLUDE_REAGENTS_CHECKBOX_LABEL or L["Include reagents"]
+end
+
 local function footer(f)
     local W = ns.Window
     -- The game's purchase button: never SetScript its OnClick.
@@ -200,6 +237,19 @@ local function footer(f)
         local data = nextTab()
         return data and data.tabCost > 0 and string.format(L["Costs %s."], cost(data)) or nil
     end)
+    -- Include reagents when depositing into the account / warband bank.
+    f.includeReagents = DUI.Widgets.Switch(f)
+    f.includeReagents:Hide()
+    f.includeReagents:SetScript("OnClick", function(self)
+        setReagents(not reagentsOn())
+        self.SetOn(reagentsOn())
+    end)
+    f.includeLabel = DUI.Style.Text(f, DUI.Style.SIZE.tiny, "RIGHT")
+    DUI.Style.InkText(f.includeLabel, "LABEL")
+    f.includeLabel:SetText(reagentsLabel())
+    f.includeLabel:Hide()
+    W.Tip(f.includeReagents, reagentsLabel,
+        L["When depositing into the account bank, also move reagents and trade goods from your bags."])
     f.withdraw = W.TextButton(f, L["Withdraw"])
     f.withdraw:SetPoint("BOTTOMRIGHT", f, "BOTTOMRIGHT", -W.EDGE, W.EDGE - 3)
     f.withdraw:SetScript("OnClick", function() Bank.AskGold("withdraw") end)
@@ -251,6 +301,7 @@ end
 
 local function updateFooter(f)
     local bankType = Bank.bankType
+    local account = bankType ~= nil and bankType == enum("Account")
     local canBuy = bankType ~= nil and call(bankFn("CanPurchaseBankTab"), bankType) == true
     placeBuy(f)
     if canBuy then
@@ -258,8 +309,30 @@ local function updateFooter(f)
         f.buyTab.SetLabel(buyLabel())
     end
     f.buyTab:SetShown(canBuy)
-    -- Deposit reagents only where the bank supports it.
-    f.depositButton:SetShown(bankType ~= nil and call(bankFn("DoesBankTypeSupportAutoDeposit"), bankType) == true)
+    -- Auto-deposit only where the bank supports it; tool tip title follows the
+    -- game's words (tip() reads the tools' title functions on enter).
+    local canDeposit = bankType ~= nil and call(bankFn("DoesBankTypeSupportAutoDeposit"), bankType) == true
+    f.depositButton:SetShown(canDeposit)
+    -- Include-reagents switch: only on the account bank while auto-deposit exists
+    -- (BankPanelAutoDepositFrameMixin:SetEnabled).
+    local showReagents = canDeposit and account and f.includeReagents ~= nil
+    if f.includeReagents then
+        f.includeReagents:SetShown(showReagents)
+        f.includeLabel:SetShown(showReagents)
+        if showReagents then
+            f.includeLabel:SetText(reagentsLabel())
+            f.includeReagents.SetOn(reagentsOn())
+            f.includeReagents:ClearAllPoints()
+            f.includeLabel:ClearAllPoints()
+            if canBuy then
+                f.includeReagents:SetPoint("RIGHT", f.buyTab, "LEFT", -8, 0)
+            else
+                f.includeReagents:SetPoint("BOTTOMRIGHT", f, "BOTTOMRIGHT",
+                    -ns.Window.EDGE, ns.Window.EDGE + ns.Window.FOOTER_ROW + ns.Window.BAR_GAP)
+            end
+            f.includeLabel:SetPoint("RIGHT", f.includeReagents, "LEFT", -6, 0)
+        end
+    end
     -- Gold transfer only for banks that hold gold (the account bank).
     local holdsGold = bankType ~= nil and call(bankFn("DoesBankTypeSupportMoneyTransfer"), bankType) == true
     f.deposit:SetShown(holdsGold)
@@ -386,16 +459,15 @@ end
 local hidden = CreateFrame("Frame")
 hidden:Hide()
 
--- Forever's first bank tab costs 0 and nobody ever clicks to get it. The game's
--- own bank frame buys it when it shows (Camelot/BankFrame.lua, BankFrameMixin:
--- OnShow > SetTab > PurchaseFirstSlot). Without that tab the bank has no slots
--- at all: an empty window and "your bank is full" on right-click.
--- PurchaseBankTab is refused to addon code (see the footer above), and a frame
--- shown by addon code would run that OnShow tainted, so only the game's own
--- ShowUIPanel can do it. Until this character has a tab, the bank frame waits
--- on the kit's aside holder, where the game's show really shows it. After that it's parked
--- for good: its BankPanel stays hidden, the game reads nil, and right-clicks go
--- to the bank being viewed (see the top of this file).
+-- The first bank tab can cost 0 and is bought by the game's own bank frame when
+-- it shows (BankFrameMixin OnShow > SetTab > PurchaseFirstSlot). Without that
+-- tab the bank has no slots: an empty window and "your bank is full" on
+-- right-click. PurchaseBankTab is refused to addon code (see the footer above),
+-- and a frame shown by addon code would run that OnShow tainted, so only the
+-- game's own ShowUIPanel can do it. Until this character has a tab, the bank
+-- frame waits on the kit's aside holder, where the game's show really shows it.
+-- After that it's parked for good: its BankPanel stays hidden, the game reads
+-- nil, and right-clicks go to the bank being viewed (see the top of this file).
 function Bank.HasTab()
     local n = call(bankFn("FetchNumPurchasedBankTabs"), enum("Character"))
     if type(n) == "number" and n > 0 then Bank.tabSeen = true end
@@ -445,7 +517,13 @@ function Bank.Build()
         afterLayout = function() Bank.LayoutStrip() end,
         itemsMin = function(w) return noteRoom(w) end,
         tools = {
-            { key = "sort", icon = W.SORT_ICON, title = L["Clean up the bank"],
+            { key = "sort", icon = W.SORT_ICON,
+              title = function()
+                  if Bank.bankType == enum("Account") then
+                      return BAG_CLEANUP_ACCOUNT_BANK or L["Clean up the bank"]
+                  end
+                  return BAG_CLEANUP_BANK or L["Clean up the bank"]
+              end,
               onClick = function(w)
                   if InCombatLockdown and InCombatLockdown() then return end
                   -- Nothing to sort before a tab is bought (the game's Clean Up skips it too).
@@ -456,11 +534,22 @@ function Bank.Build()
                   end
                   W.BeginSort(w)
                   ns.Keep.TellGame()
-                  if C_Container.SortBank and Bank.bankType then DUI.SafeCall(C_Container.SortBank, Bank.bankType)
-                  elseif C_Container.SortBankBags then DUI.SafeCall(C_Container.SortBankBags) end
+                  if C_Container.SortBank and Bank.bankType then
+                      DUI.SafeCall(C_Container.SortBank, Bank.bankType)
+                  elseif Bank.bankType == enum("Account") and C_Container.SortAccountBankBags then
+                      DUI.SafeCall(C_Container.SortAccountBankBags)
+                  elseif C_Container.SortBankBags then
+                      DUI.SafeCall(C_Container.SortBankBags)
+                  end
               end },
-            { key = "depositButton", icon = Bank.DEPOSIT_ICON, title = L["Deposit reagents"],
-              desc = L["Puts every reagent and trade good from your bags into this bank."],
+            { key = "depositButton", icon = Bank.DEPOSIT_ICON,
+              title = function()
+                  if Bank.bankType == enum("Account") then
+                      return ACCOUNT_BANK_DEPOSIT_BUTTON_LABEL or L["Deposit reagents"]
+                  end
+                  return CHARACTER_BANK_DEPOSIT_BUTTON_LABEL or L["Deposit reagents"]
+              end,
+              desc = L["Puts matching items from your bags into this bank. On the account bank, Include reagents controls whether reagents move too."],
               onClick = function()
                   if Bank.bankType then call(bankFn("AutoDepositItemsIntoBank"), Bank.bankType) end
               end },

@@ -69,7 +69,7 @@ end
 -- The client draws that seal's icon and time. Listed by rank 1 id, Righteousness
 -- last so its rank is the fallback look.
 Custom.SEALS = { 20375, 1311649, 20164, 20165, 20166, 21082, 20154 }
--- A later expansion's seal icon that no Forever spell uses, so the empty slot
+-- A later expansion's seal icon that no listed seal uses, so the empty slot
 -- isn't mistaken for Righteousness.
 Custom.SEAL_ICON = "Interface/Icons/Spell_Holy_SealOfVengeance"
 
@@ -267,6 +267,20 @@ local function withMore(f)
     return out
 end
 
+-- True if the character knows any of these spell ids (skips Forever-only catalogs
+-- on retail when none of the classic ranks exist).
+local function anyKnown(ids)
+    local known = type(C_SpellBook) == "table" and C_SpellBook.IsSpellKnown
+    if type(known) ~= "function" or type(ids) ~= "table" then return false end
+    for _, sid in ipairs(ids) do
+        if type(sid) == "number" then
+            local ok, yes = pcall(known, sid)
+            if ok and plain(yes) == true then return true end
+        end
+    end
+    return false
+end
+
 -- Every rank of the list's families whose rank 1 id is in firsts, as one piece.
 -- merged = each of those spells also has a piece of its own, which wins when a
 -- spell id is looked up.
@@ -279,7 +293,7 @@ local function mergedFamily(list, firsts, name, icon)
     for _, first in ipairs(firsts) do
         for _, s in ipairs(byFirst[first] or {}) do ids[#ids + 1] = s end
     end
-    if #ids == 0 then return nil end
+    if #ids == 0 or not anyKnown(ids) then return nil end
     return { ids = ids, aura = true, self = true, merged = true, name = name, icon = icon }
 end
 
@@ -292,6 +306,7 @@ local function auraFamily()
     for _, f in ipairs(Custom.AURAS) do
         for _, s in ipairs(f) do ids[#ids + 1] = s end
     end
+    if #ids == 0 or not anyKnown(ids) then return nil end
     -- Merged: each aura also has a piece of its own (the game's buff row), which must
     -- watch that one aura and not every paladin aura.
     return { ids = ids, aura = true, self = true, merged = true, name = DUI.L["Aura"], icon = Custom.AURA_ICON }
@@ -347,7 +362,8 @@ local function build()
     if class == "PALADIN" then
         local seal = sealFamily(S.PALADIN or {})
         if seal then index.seal = seal; order[#order + 1] = "seal" end
-        index.aura = auraFamily(); order[#order + 1] = "aura"
+        local aura = auraFamily()
+        if aura then index.aura = aura; order[#order + 1] = "aura" end
         local blessing = mergedFamily(S.PALADIN or {}, Custom.BLESSINGS, DUI.L["Blessing"], Custom.BLESSING_ICON)
         if blessing then
             blessing.iconSpell = Custom.BLESSING_SPELL
@@ -357,10 +373,12 @@ local function build()
     if class == "SHAMAN" then
         for _, key in ipairs(Custom.ELEMENT_ORDER) do
             local f = elementFamily(S.SHAMAN or {}, key)
-            if f then index[key] = f; order[#order + 1] = key end
+            -- Skip Forever totem ranks the character doesn't know (Midnight may
+            -- still use Multicast; only offer elements with a known spell).
+            if f and anyKnown(f.ids) then index[key] = f; order[#order + 1] = key end
         end
     end
-    if type(class) == "string" and Custom.PETS[class] then
+    if type(class) == "string" and Custom.PETS[class] and anyKnown(Custom.PETS[class]) then
         index.pet = { ids = Custom.PETS[class], aura = true, self = true, pet = true, name = DUI.L["Pet"] }
         order[#order + 1] = "pet"
     end
@@ -567,7 +585,7 @@ end
 -- When a cooldown cast now ends, from the spell's base cooldown. nil when the
 -- game won't say.
 local function coolEnd(sid)
-    local get = _G.GetSpellBaseCooldown
+    local get = (C_Spell and C_Spell.GetSpellBaseCooldown) or _G.GetSpellBaseCooldown
     if type(get) ~= "function" then return nil end
     local ok, ms = pcall(get, sid)
     if not ok or type(ms) ~= "number" or isSecret(ms) or ms <= 0 then return nil end

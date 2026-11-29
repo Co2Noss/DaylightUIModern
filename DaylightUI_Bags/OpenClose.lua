@@ -23,7 +23,7 @@ OC.hidden = CreateFrame("Frame")
 OC.hidden:Hide()
 
 -- The game's bag windows: the combined one and one per bag, keyring included.
--- Forever's bank uses tabs, not bag windows, so none of these is the bank.
+-- The bank uses tabs, not bag windows, so none of these is the bank.
 function OC.GameWindows()
     local out = {}
     if _G.ContainerFrameCombinedBags then out[#out + 1] = _G.ContainerFrameCombinedBags end

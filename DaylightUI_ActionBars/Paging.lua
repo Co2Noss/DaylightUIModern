@@ -22,6 +22,14 @@ local function index(fn, fallback)
     return fallback
 end
 
+-- Prefer C_ActionBar.Get*BarIndex (12.0+); fall back to the old globals.
+local function barIndex(name, fallback)
+    local AB = type(C_ActionBar) == "table" and C_ActionBar or nil
+    local fn = AB and AB[name]
+    if type(fn) ~= "function" then fn = _G[name] end
+    return index(fn, fallback)
+end
+
 -- A druid's forms by spell, and the bonus bar each one is (Bear and Dire Bear are
 -- one form). The client's bonus bar goes stale on a powershift ("/cast !Cat Form"
 -- left the caster bar up in Cat Form; the FormBars addon pages by form for the same
@@ -101,10 +109,10 @@ end
 -- The rule's clauses, in order; each returns a clause or nil. Form N is page 6 + N
 -- for every class (confirmed in game). Custom paging can add clauses.
 Paging.CLAUSES = {
-    function() return "[overridebar] " .. index(GetOverrideBarIndex, Paging.FALLBACK.override) end,
-    function() return "[vehicleui] " .. index(GetVehicleBarIndex, Paging.FALLBACK.vehicle) end,
-    function() return "[possessbar] " .. index(GetVehicleBarIndex, Paging.FALLBACK.vehicle) end,
-    function() return "[shapeshift] " .. index(GetTempShapeshiftBarIndex, Paging.FALLBACK.temp) end,
+    function() return "[overridebar] " .. barIndex("GetOverrideBarIndex", Paging.FALLBACK.override) end,
+    function() return "[vehicleui] " .. barIndex("GetVehicleBarIndex", Paging.FALLBACK.vehicle) end,
+    function() return "[possessbar] " .. barIndex("GetVehicleBarIndex", Paging.FALLBACK.vehicle) end,
+    function() return "[shapeshift] " .. barIndex("GetTempShapeshiftBarIndex", Paging.FALLBACK.temp) end,
     function() return Paging.HeldRule() end,
     function() return Paging.PageRule("[bar:2] 2; [bar:3] 3; [bar:4] 4; [bar:5] 5; [bar:6] 6", "p") end,
     function()
@@ -329,7 +337,7 @@ end
 -- ---------------------------------------------------------------------
 
 -- In the order they're checked: a held modifier beats a form, Prowl comes before Cat
--- Form. On Forever every class's form N is bonus bar N (bar 1's rule).
+-- Form. Every class's form N is bonus bar N (bar 1's rule).
 -- class = only that class has it. held = bar 1 has it too (Paging.HeldRule): the
 -- modifiers, and your target being friendly or one you can attack. ownPage = the
 -- page bar 1 shows in it when that isn't 6 + its bonus bar.

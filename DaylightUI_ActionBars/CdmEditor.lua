@@ -29,7 +29,11 @@ Ed.TRAY_EDGE = 16       -- the tray's default distance above the screen's bottom
 Ed.FADED = 0.35         -- alpha of the tray, title and banner while a piece moves
 Ed.TICK = 0.1           -- sample timer step
 local QUESTION = 134400
-local AURA = { TrackedBuff = true, TrackedBar = true }
+-- Buff-side categories; keep in sync with CdmOwn.lua.
+local AURA = {
+    TrackedBuff = true, TrackedBar = true,
+    GroupBuff = true, SpecAgnosticTracked = true, EquipSlotTracked = true,
+}
 
 local ui                -- the frames, made on first open
 local isOpen = false

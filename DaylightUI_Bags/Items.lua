@@ -1316,9 +1316,9 @@ function Items.Fill(btn, tooltipOwner)
     local bag, slot = holder and holder:GetID(), btn:GetID()
     local info = Items.InfoAt(bag, slot)
     local texture = info and info.iconFileID
-    -- A slot can report an item with no icon yet (seen on a freshly looted pattern
-    -- in Forever). Fall back to the item's own icon; with none yet either, the
-    -- slot fills again once the item loads (waitForIcon).
+    -- A slot can report an item with no icon yet (freshly looted pattern). Fall
+    -- back to the item's own icon; with none yet either, the slot fills again
+    -- once the item loads (waitForIcon).
     local shown = Items.IconOf(info)
     if not ns.Saved.Is(bag) then waitForIcon(btn, info, shown) end
     local count = info and info.stackCount

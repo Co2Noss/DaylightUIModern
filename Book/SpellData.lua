@@ -1,11 +1,10 @@
--- Spellbook data, read from C_SpellBook the same way the game's Camelot
--- spellbook does (Blizzard_SpellBookCategory.lua). One section per visible
--- skill line, then Pet if the pet has a spellbook. No spell lists of its own.
+-- Spellbook data, read from C_SpellBook the same way the game's spellbook
+-- does (Blizzard_SpellBookCategory.lua). One section per visible skill line,
+-- then Pet if the pet has a spellbook. No spell lists of its own.
 --
 -- Lower ranks (IsSpellBookItemLowRank) are nested under the top rank with the
--- same name in the same section. The book also holds flyouts (warrior stances,
--- Portal, Summon Demon), but Classic has no pop-out spells: like the game's book
--- here, a flyout is skipped and its spells are listed one by one.
+-- same name in the same section (Forever). Flyout rows (Portal, Summon Demon,
+-- stances) expand into their member spells so retail's book isn't missing them.
 
 local _, DUI = ...
 DUI.Book = DUI.Book or {}   -- the book window's own namespace
@@ -55,16 +54,55 @@ function SD.RankOf(e)
     return e.slot or 0
 end
 
+-- Expand a flyout slot into one entry per member spell (retail Portals, etc.).
+-- GetFlyoutInfo / GetFlyoutSlotInfo: flyoutSpellID, overrideSpellID, isKnown, spellName.
+local function flyoutEntries(slot, bank, info)
+    local out = {}
+    local id = info.actionID or info.flyoutID or info.spellID
+    if type(GetFlyoutInfo) ~= "function" or type(id) ~= "number" then
+        out[1] = entry(slot, bank, info)
+        return out
+    end
+    local _, _, n = call(GetFlyoutInfo, id)
+    if type(n) ~= "number" or n < 1 then
+        out[1] = entry(slot, bank, info)
+        return out
+    end
+    for i = 1, n do
+        local spellID, _, known, name = call(GetFlyoutSlotInfo, id, i)
+        if type(spellID) == "number" and known ~= false then
+            local icon
+            if type(C_Spell) == "table" and type(C_Spell.GetSpellTexture) == "function" then
+                icon = call(C_Spell.GetSpellTexture, spellID)
+            end
+            out[#out + 1] = {
+                slot = slot, bank = bank, spellID = spellID,
+                name = type(name) == "string" and name ~= "" and name or (info.name or ""),
+                rank = nil, icon = icon or info.iconID, passive = false,
+                future = false, pet = bank == SD.PET(), lows = {},
+                flyout = true,
+            }
+        end
+    end
+    if #out == 0 then out[1] = entry(slot, bank, info) end
+    return out
+end
+
 -- Read a range of book slots into section.spells. Lower ranks nest under
 -- their top rank; one with no top rank in the section gets its own row.
+-- Forever already lists flyout members as their own slots, so those flyouts
+-- are skipped. Retail often only has the flyout row: expand it then.
 local function readRange(section, bank, first, count, showLow, data)
-    local tops, lows = {}, {}
+    local tops, lows, flyouts, seen = {}, {}, {}, {}
     for slot = first, first + count - 1 do
         local info = C_SpellBook.GetSpellBookItemInfo(slot, bank)
         if type(info) == "table" then
-            if info.itemType ~= TYPE("Flyout", 4) then
+            if info.itemType == TYPE("Flyout", 4) then
+                flyouts[#flyouts + 1] = { slot = slot, info = info }
+            else
                 local e = entry(slot, bank, info)
                 if e.passive then data.anyPassive = true end
+                if type(e.spellID) == "number" then seen[e.spellID] = true end
                 if call(C_SpellBook.IsSpellBookItemLowRank, slot, bank) then
                     e.low = true
                     lows[#lows + 1] = e
@@ -72,6 +110,20 @@ local function readRange(section, bank, first, count, showLow, data)
                     tops[#tops + 1] = e
                 end
             end
+        end
+    end
+    for _, f in ipairs(flyouts) do
+        local added = false
+        for _, e in ipairs(flyoutEntries(f.slot, bank, f.info)) do
+            if type(e.spellID) == "number" and not seen[e.spellID] then
+                seen[e.spellID] = true
+                tops[#tops + 1] = e
+                added = true
+            end
+        end
+        -- Forever: every member was already a loose row, so the flyout adds nothing.
+        if not added then
+            -- leave it out, matching the game's Forever book
         end
     end
     -- IsSpellBookItemLowRank misses some (seen in game: Blessing of Might

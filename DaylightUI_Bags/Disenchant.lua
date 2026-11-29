@@ -239,7 +239,7 @@ end
 ns.Disenchant = Tool({ spell = 13262, icon = "ui-disenchant.png", keep = disenchantable,
     name = "DaylightUIBagDisenchant", key = "disenchantButton", title = L["Disenchant"] })
 
--- A WoW: Forever spell, learned from a trainer, cast on a scroll in the bags.
+-- Comprehend Scroll (Forever). Hidden on retail via IsPlayerSpell when unlearned.
 ns.Comprehend = Tool({ spell = 1296017, icon = "ui-micro-quests.png",
     name = "DaylightUIBagComprehend", key = "comprehendButton", title = L["Comprehend Scroll"] })
 

@@ -93,7 +93,7 @@ ns.DEFAULTS = {
     cooldowns = true,       -- Cooldown Manager icons in the same look
     cdmKeybinds = false,    -- keybind on every icon (a piece's keyShown overrides it)
     readyPing = true,       -- a button coming off a real cooldown (not the GCD) pops and flashes
-    rankUp = true,          -- a newly learned rank replaces the previous one on your bars (RankUp.lua)
+    rankUp = false,         -- Forever ranked spells; off on retail (no ranks to promote)
     bars = {
         main = held(bar({ icons = 12, visible = "always" })),
         bar2 = paged({ icons = 12, visible = "always" }),

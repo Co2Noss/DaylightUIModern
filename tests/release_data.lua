@@ -2888,7 +2888,7 @@ return {
     ["ActionBars.padBarsFade.opacity"] = 1,
     ["ActionBars.padBarsFade.target"] = false,
     ["ActionBars.padBarsFade.targetEnemy"] = false,
-    ["ActionBars.rankUp"] = true,
+    ["ActionBars.rankUp"] = false,
     ["ActionBars.readyPing"] = true,
     ["ActionBars.skinMenus"] = true,
     ["ActionBars.totemTimers"] = true,

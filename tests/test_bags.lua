@@ -4510,7 +4510,8 @@ local function bankWorld()
         CanDepositMoney = function() return true end,
         CanWithdrawMoney = function() return true end,
         AutoDepositItemsIntoBank = function(t) bank.calls.deposit = t end,
-        DoesBankTypeSupportAutoDeposit = function(t) return t == 0 end,
+        DoesBankTypeSupportAutoDeposit = function(t) return t == 0 or t == 2 end,
+        FetchViewableBankTypes = function() return { 0, 2 } end,
     }
     -- The game's purchase button (BankPanelPurchaseTabButtonMixin:OnClick in
     -- BankFrameTemplates.lua). Its own code shows the CONFIRM_BUY_BANK_TAB pop-up
@@ -4535,9 +4536,9 @@ local function bankWorld()
     function frame:GetActiveBankType()
         return self.BankPanel:IsShown() and self.BankPanel:GetActiveBankType() or nil
     end
-    -- Forever's own OnShow (BankFrameMixin in Camelot/BankFrame.lua): the first tab
-    -- costs 0, and SetTab's PurchaseFirstSlot buys it, as the game's code does. A
-    -- frame under a hidden parent gets no OnShow, so it never gets that.
+    -- The game's OnShow (BankFrameMixin): the first tab costs 0, and SetTab's
+    -- PurchaseFirstSlot buys it. A frame under a hidden parent gets no OnShow,
+    -- so it never gets that.
     frame:SetScript("OnShow", function(self)
         panel:Show()
         panel.bankType = 0
@@ -4998,18 +4999,27 @@ T.test("bags: junk you've just looted is sold too", function()
     _G.C_NewItems = nil
 end)
 
-T.test("bank: deposit reagents only where the bank takes it", function()
+T.test("bank: auto-deposit on both banks; Include reagents only on the account bank", function()
     local ns = bankLogin()
     local f = ns.bank
+    local cvars = { bankAutoDepositReagents = false }
+    _G.GetCVarBool = function(name) return cvars[name] == true end
+    _G.SetCVar = function(name, value) cvars[name] = value == true or value == "1" end
     stub.FireEvent("BANKFRAME_OPENED")
     stub.RunTimers()
     T.truthy(f.depositButton:IsShown(), "the character bank takes it")
+    T.falsy(f.includeReagents:IsShown(), "no Include reagents on the character bank")
     for _, t in ipairs(f.bankTabs) do if t.bankType == 2 then t:GetScript("OnClick")(t) end end
-    T.falsy(f.depositButton:IsShown(), "the account bank doesn't here")
+    T.truthy(f.depositButton:IsShown(), "the account bank takes it too")
+    T.truthy(f.includeReagents:IsShown(), "Include reagents on the account bank")
+    T.falsy(f.includeReagents.on, "off until the CVar says so")
+    f.includeReagents:GetScript("OnClick")(f.includeReagents)
+    T.truthy(f.includeReagents.on, "switch on")
+    T.eq(cvars.bankAutoDepositReagents, true, "flips the game's CVar")
 end)
 
 -- Buying a tab. C_Bank.PurchaseBankTab is restricted (HasRestrictions). The
--- game's CONFIRM_BUY_BANK_TAB pop-up (Camelot/BankFrame.lua) calls it with its
+-- game's CONFIRM_BUY_BANK_TAB pop-up (BankFrame.lua) calls it with its
 -- data.bankType. Shown from addon code, that data is tainted and the game blocks
 -- the call ("the game blocked PurchaseBankTab()"). A secure macro button's /run
 -- counts as the game running it from a click.

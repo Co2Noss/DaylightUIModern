@@ -33,13 +33,16 @@ local Book = {}
 ns.Window = Book
 
 Book.NAME = "DaylightUIBook"
-Book.SIZE = { spells = { 600, 600 }, talents = { 720, 563 }, training = { 600, 600 } }
+-- Talents is wider on retail (class + spec trees side by side).
+Book.SIZE = { spells = { 600, 600 }, talents = { 960, 640 }, training = { 600, 600 } }
 Book.TOP = -104   -- fallback when there's no game frame to read: the game's center panel spot
 
 -- Fallback class icons from the core media, used when the UnitFrames module
 -- isn't loaded to report the chosen icon style.
 Book.ICONS = { WARRIOR = "warrior.tga", PALADIN = "paladin.tga", HUNTER = "hunter.tga", ROGUE = "rogue.tga",
-    PRIEST = "priest.tga", SHAMAN = "shaman.tga", MAGE = "mage.tga", WARLOCK = "warlock.tga", DRUID = "druid.tga" }
+    PRIEST = "priest.tga", DEATHKNIGHT = "deathknight.tga", SHAMAN = "shaman.tga", MAGE = "mage.tga",
+    WARLOCK = "warlock.tga", MONK = "monk.tga", DRUID = "druid.tga", DEMONHUNTER = "demonhunter.tga",
+    EVOKER = "evoker.tga" }
 
 function ns.Setting(key) return ns.module and ns.module.db and ns.module.db[key] end
 

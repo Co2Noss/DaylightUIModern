@@ -1266,12 +1266,12 @@ DUI.RegisterEvent("PLAYER_DEAD", function()
     end)
 end)
 
--- Recast glow. On WoW Forever an aura cast again before it runs out loses the time
--- it had left (a damage over time spell loses its remaining ticks), so the moment to
--- cast it again is when that cast would land just as the old one ends. Your own
--- casts stay plain in a fight, so it's worked out from them and the clock alone:
--- when you're free (your current cast or channel, then the global cooldown) plus the
--- spell's cast time, against the end a read or your cast's clock gave the holder.
+-- Recast glow. When an aura cast again before it runs out loses the time it had
+-- left (a damage over time spell loses its remaining ticks), the moment to cast it
+-- again is when that cast would land just as the old one ends. Your own casts stay
+-- plain in a fight, so it's worked out from them and the clock alone: when you're
+-- free (your current cast or channel, then the global cooldown) plus the spell's
+-- cast time, against the end a read or your cast's clock gave the holder.
 A.GCD = 1.5
 local castEnd, castSpell, gcdEnd, gcdLen = 0, nil, 0, A.GCD
 local offGcd = {}      -- [spell id] = true for a spell seen to start no global cooldown

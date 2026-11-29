@@ -26,8 +26,8 @@ ns.CdmEffects = Fx
 -- inactiveFlash: the empty bar ("Show missing buffs") pulses while the buff is down.
 -- missing: "Show when missing", the spell keeps its spot (grayed icon, empty bar)
 -- while its buff is down. missingGlow (missingGlowColor) makes it glow then.
--- upGlow (upGlowColor): glows while its buff is up. WoW Forever fires no proc
--- alerts, so for something like Clearcasting the buff landing is the proc.
+-- upGlow (upGlowColor): glows while its buff is up. Proc alerts also drive the
+-- separate `glow` option (SPELL_ACTIVATION_OVERLAY_GLOW_*).
 -- clipGlow (clipGlowColor): glows while it's up and the next cast of it would land
 -- just as it runs out (CdmAuras.ClipDue), the moment to cast it again.
 -- hideActive: hidden while its buff is up (by alpha, so the gap stays).
@@ -58,13 +58,14 @@ Fx.FORMS = {
               { key = "Bear", name = "Bear Form", spells = { 5487, 9634 } },
               { key = "Cat", name = "Cat Form", spells = { 768 } },
               { key = "Aquatic", name = "Aquatic Form", spells = { 1066 } },
-              { key = "Travel", name = "Travel Form", spells = { 783 } },
+              { key = "Travel", name = "Travel Form", spells = { 783, 210053 } },
               { key = "Moonkin", name = "Moonkin Form", spells = { 24858 } } },
     WARRIOR = { { key = "Battle", name = "Battle Stance", spells = { 2457 }, lit = true },
                 { key = "Defensive", name = "Defensive Stance", spells = { 71 }, lit = true },
                 { key = "Berserker", name = "Berserker Stance", spells = { 2458 }, lit = true } },
     ROGUE = { { key = "Unstealthed", name = "Out of Stealth", none = true },
-              { key = "Stealth", name = "Stealth", spells = { 1784, 1785, 1786, 1787 }, stealth = true } },
+              -- 1784 = Stealth; 115191 = Subterfuge Stealth (retail)
+              { key = "Stealth", name = "Stealth", spells = { 1784, 1785, 1786, 1787, 115191 }, stealth = true } },
 }
 Fx.FORM_KEYS = {}
 local formBySpell = {}
@@ -528,7 +529,7 @@ local function wantsGlow(item)
     local buff = buffGlow(b, down[item], due[item])
     if buff then return buff end
     -- Usable: Revenge after a block, Overpower after a dodge, Execute under 20%.
-    -- WoW Forever fires no spell alerts, so this stands in for the proc.
+    -- Clients without spell alerts (or spells the game never alerts) use this.
     if Fx.Get(b, "usableGlow") == true and usable[item] == true and cdState[item] ~= true then
         return "usableGlowColor"
     end
@@ -913,7 +914,8 @@ end
 function Fx.SpellOf(item)
     local info = item.cooldownInfo
     if type(info) == "table" then
-        local id = clean(info.overrideSpellID) or clean(info.spellID)
+        -- Same order as the game / CdmOwn.SpellOf (spellID can be nil on 12.1 slots).
+        local id = clean(info.overrideTooltipSpellID) or clean(info.overrideSpellID) or clean(info.spellID)
         if type(id) == "number" then return id end
     end
     if type(item.GetSpellID) == "function" then
@@ -1059,35 +1061,44 @@ local function readAlert(item)
     if was ~= (alerts[item] == true) then tell("CooldownProc", item, nil, not was) end
 end
 
--- Overpower on Forever: a dodge by your target opens a 5 s window, kept as a
--- hidden buff on you that can't be read in a fight. The game only answers
--- "usable" in Battle Stance, so outside it Overpower never lit up for a warrior
--- who'd swap stances to use it. Outside Battle Stance, the target's dodge
--- (UNIT_COMBAT's action stays plain) opens the window here. It can't tell whose
--- attack was dodged, so in Battle Stance the game's own answer stands.
+-- Overpower (Forever / clients without spell alerts): a dodge by your target
+-- opens a 5 s window, kept as a hidden buff that can't be read in a fight. The
+-- game only answers "usable" in Battle Stance, so outside it Overpower never lit
+-- up for a warrior who'd swap stances to use it. Outside Battle Stance, the
+-- target's dodge opens the window here. On retail Midnight, real spell alerts
+-- (ActionButtonSpellAlertManager / SPELL_ACTIVATION_OVERLAY_GLOW_*) cover this;
+-- the dodge shim stays off so a missed stance id can't false-glow every dodge.
 Fx.OVERPOWER = { [7384] = true, [7887] = true, [11584] = true, [11585] = true }
 Fx.OVERPOWER_WINDOW = 5
 local dodgedAt = nil
 
+local function overpowerShim()
+    local m = _G.ActionButtonSpellAlertManager
+    return not (type(m) == "table" and type(m.HasAlert) == "function")
+end
+
 local function overpowerOpen(sid)
+    if not overpowerShim() then return false end
     return Fx.OVERPOWER[sid] == true and dodgedAt ~= nil and formNow ~= "Battle"
         and GetTime() - dodgedAt < Fx.OVERPOWER_WINDOW
 end
 
 local dodges = CreateFrame("Frame")
-dodges:RegisterUnitEvent("UNIT_COMBAT", "target")
-dodges:RegisterEvent("PLAYER_TARGET_CHANGED")
-dodges:SetScript("OnEvent", function(_, event, _, action)
-    if event == "PLAYER_TARGET_CHANGED" then
-        if dodgedAt then dodgedAt = nil; Fx.Soon(false) end
-        return
-    end
-    if secret(action) or action ~= "DODGE" then return end
-    dodgedAt = GetTime()
-    Fx.Soon(false)
-    -- Nothing else says when the window ends.
-    C_Timer.After(Fx.OVERPOWER_WINDOW + 0.05, function() Fx.Soon(false) end)
-end)
+if overpowerShim() then
+    dodges:RegisterUnitEvent("UNIT_COMBAT", "target")
+    dodges:RegisterEvent("PLAYER_TARGET_CHANGED")
+    dodges:SetScript("OnEvent", function(_, event, _, action)
+        if event == "PLAYER_TARGET_CHANGED" then
+            if dodgedAt then dodgedAt = nil; Fx.Soon(false) end
+            return
+        end
+        if secret(action) or action ~= "DODGE" then return end
+        dodgedAt = GetTime()
+        Fx.Soon(false)
+        -- Nothing else says when the window ends.
+        C_Timer.After(Fx.OVERPOWER_WINDOW + 0.05, function() Fx.Soon(false) end)
+    end)
+end
 
 -- Castable now, per the game (plain in combat too). A secret or missing answer
 -- keeps the last one, so "When not usable" never hides or darkens a spell when

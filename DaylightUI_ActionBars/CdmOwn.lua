@@ -10,7 +10,15 @@ local L = DUI.L
 local Own = {}
 ns.CdmOwn = Own
 
-local AURA = { TrackedBuff = true, TrackedBar = true }
+-- Buff-side Cooldown Viewer categories (12.1 added GroupBuff, SpecAgnosticTracked,
+-- EquipSlotTracked). Cooldown-side Essential / Utility / SpecAgnosticEssential /
+-- EquipSlotEssential stay aura = false.
+local AURA = {
+    TrackedBuff = true, TrackedBar = true,
+    GroupBuff = true, SpecAgnosticTracked = true, EquipSlotTracked = true,
+}
+-- Same order as the game (CooldownViewerItemData.lua GetSpellID).
+local SPELL_KEYS = { "overrideTooltipSpellID", "overrideSpellID", "spellID" }
 local frames = {}   -- [id] = frame
 local holds = {}    -- [id .. kind] = placeholder frame
 
@@ -195,7 +203,7 @@ end
 -- drawn one way before its first cast and another way after.
 function Own.HasCooldown(sid)
     if not sid then return false end
-    local get = _G.GetSpellBaseCooldown or (C_Spell and C_Spell.GetSpellBaseCooldown)
+    local get = (C_Spell and C_Spell.GetSpellBaseCooldown) or _G.GetSpellBaseCooldown
     if type(get) == "function" then
         local ok, ms = pcall(get, sid)
         if ok and type(ms) == "number" and not isSecret(ms) and ms > 1500 then return true end
@@ -255,7 +263,12 @@ function Own.SpellOf(id)
     local C = ns.CdmCustom
     if C and C.Is(id) then return C.SpellOf(id) end
     local info = infoOf(id)
-    return info and plainNumber(info.spellID)
+    if not info then return nil end
+    -- Same order as the game / Own.Look (spellID can be nil on 12.1 equip slots).
+    for _, key in ipairs(SPELL_KEYS) do
+        local sid = plainNumber(info[key])
+        if sid then return sid end
+    end
 end
 
 -- A cooldown with a buff or debuff the game's icon doesn't show. Either the game
@@ -554,8 +567,6 @@ local CATEGORY = {
     [1711] = { icon = "Interface/ICONS/Warlock_ Healthstone", title = "COOLDOWN_VIEWER_TOOLTIP_POTION_HEALTHSTONE_TITLE", fallback = L["Healthstone"] },
     [2566] = { icon = "Interface/ICONS/Warlock_ Bloodstone", title = "COOLDOWN_VIEWER_TOOLTIP_POTION_DEMONIC_HEALTHSTONE_TITLE", fallback = L["Demonic Healthstone"] },
 }
-
-local SPELL_KEYS = { "overrideTooltipSpellID", "overrideSpellID", "spellID" }
 
 -- A cooldown's name and icon (either may be nil): its spell, else the item in its
 -- equipment slot (trinkets), else its spell category's (potions).

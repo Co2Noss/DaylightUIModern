@@ -38,7 +38,8 @@ local Data = ns.CdmData
 
 Switch.FORMAT = 5          -- what the game writes; 4 has the same shape
 Switch.MAX_LAYOUTS = 5     -- CooldownViewerLayoutManagerMixin:GetMaxLayoutsForType
-Switch.ROWS = { 2, 3 }     -- Enum.CooldownViewerCategory TrackedBuff, TrackedBar
+-- Buff-side rows (incl. 12.1 GroupBuff / SpecAgnosticTracked / EquipSlotTracked).
+Switch.ROWS = { 2, 3, 4, 6, 8 }
 local HIDE_BY_DEFAULT = 2  -- Enum.CooldownSetSpellFlags.HideByDefault
 local GAME_DEFAULT = 0     -- the layout manager's DEFAULT_LAYOUT_ID
 
