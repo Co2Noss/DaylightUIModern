@@ -4,7 +4,8 @@
 -- the game's own balloon is only faded out while that frame stands in for it.
 -- Addons can't touch bubbles inside instances, so those are left alone.
 
-local _, ns = ...
+local _, priv = ...
+local ns = (type(priv) == "table" and priv.ModuleNS) and priv.ModuleNS("Chat") or priv
 local DUI = DaylightUI
 local Style = DUI.Style
 local Motion = DUI.Motion

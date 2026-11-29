@@ -8,7 +8,8 @@
 -- trigger a layout: their slots stay put and empty so nothing slides under the
 -- cursor (Layout.Holds). The next open lays it out.
 
-local _, ns = ...
+local _, priv = ...
+local ns = (type(priv) == "table" and priv.ModuleNS) and priv.ModuleNS("Bags") or priv
 local DUI = DaylightUI
 local L = DUI.L
 

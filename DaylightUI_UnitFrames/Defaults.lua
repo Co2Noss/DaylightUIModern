@@ -1,8 +1,8 @@
 -- Default settings for the unit frames module. Sizes are in UI units;
 -- borders are drawn by the core in physical pixels on top of these.
 
-local _, ns = ...
-
+local _, priv = ...
+local ns = (type(priv) == "table" and priv.ModuleNS) and priv.ModuleNS("UnitFrames") or priv
 -- Where pieces sit (spots, grow, nudge) comes from the core, shared with the nameplates.
 ns.Spots = DaylightUI.Spots
 

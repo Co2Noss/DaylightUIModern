@@ -5,7 +5,8 @@
 -- One host per window id, created on first use and kept. A removed window's
 -- host fades out and never draws again (ids are never reused).
 
-local _, ns = ...
+local _, priv = ...
+local ns = (type(priv) == "table" and priv.ModuleNS) and priv.ModuleNS("InfoPanel") or priv
 local DUI = DaylightUI
 local Style, Pixel = DUI.Style, DUI.Pixel
 local Windows_KINDS = { meter = true, threat = true, summary = true }

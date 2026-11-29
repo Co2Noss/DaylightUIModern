@@ -3,7 +3,8 @@
 -- rows read and write that proc's own settings (Alerts.lua). General holds the
 -- rest of what applies to every alert.
 
-local _, ns = ...
+local _, priv = ...
+local ns = (type(priv) == "table" and priv.ModuleNS) and priv.ModuleNS("Procs") or priv
 local DUI = DaylightUI
 
 local Options = {}

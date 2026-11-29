@@ -3,7 +3,8 @@
 -- the game's interruptible flag says "can be interrupted" for many casts that
 -- can't be (Melt Ore, for one), so nothing here reads it.
 
-local _, ns = ...
+local _, priv = ...
+local ns = (type(priv) == "table" and priv.ModuleNS) and priv.ModuleNS("Nameplates") or priv
 local DUI = DaylightUI
 local Style, Pixel = DUI.Style, DUI.Pixel
 

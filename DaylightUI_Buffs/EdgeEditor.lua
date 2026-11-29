@@ -6,7 +6,8 @@
 -- button, Escape, a second click on the same square, or with the options
 -- window.
 
-local _, BL = ...
+local _, priv = ...
+local BL = (type(priv) == "table" and priv.ModuleNS) and priv.ModuleNS("Buffs") or priv
 local DUI = DaylightUI
 local L = DUI.L
 

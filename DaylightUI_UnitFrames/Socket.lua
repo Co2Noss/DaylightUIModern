@@ -7,7 +7,8 @@
 -- portrait itself, and its frame is left with a plain whole end.
 -- Nothing here is protected or runs per frame: it is laid out with the frame.
 
-local _, ns = ...
+local _, priv = ...
+local ns = (type(priv) == "table" and priv.ModuleNS) and priv.ModuleNS("UnitFrames") or priv
 local DUI = DaylightUI
 local Style = DUI.Style
 local Pixel = DUI.Pixel

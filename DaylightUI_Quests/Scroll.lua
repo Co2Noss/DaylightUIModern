@@ -4,7 +4,8 @@
 -- glides (bar.Wheel, FAST). In combat the list doesn't scroll while item buttons
 -- are showing, since they can't follow.
 
-local _, ns = ...
+local _, priv = ...
+local ns = (type(priv) == "table" and priv.ModuleNS) and priv.ModuleNS("Quests") or priv
 local DUI = DaylightUI
 
 local Scroll = {}

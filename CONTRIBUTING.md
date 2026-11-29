@@ -20,8 +20,9 @@ usually won't work.
 
    This makes junctions in `Interface\AddOns` for the core and every module. Pass
    `-Game "D:\path\to\_retail_"` if the game isn't in the default place, or
-   `-Game "...\_ptr_"` for PTR. The AddOns folder must be named `DaylightUI`
-   (matching `DaylightUI.toc`); a rename like `DaylightUI Modern` will not load.
+   `-Game "...\_ptr_"` for PTR. Only one junction is created (`DaylightUI`);
+   modules are embedded in `DaylightUI.toc`. The folder must be named
+   `DaylightUI` (matching `DaylightUI.toc`).
 3. `/reload` in game picks up every change, new files included.
 
 ## Tests
@@ -87,7 +88,7 @@ they don't exist until login.
 
 - The core (`DaylightUI/`) holds the shared pieces: `Style.lua`, `Motion.lua`, `Options/`,
   the window kit in `Windows/`, and the newer windows (`Book/`, `Character/`, `Npc/`, ...).
-- Each `DaylightUI_<Name>` folder is its own addon and can be switched off on its own.
+- Each `DaylightUI_<Name>` folder is an embedded module (loaded from `DaylightUI.toc`); the setup guide can still switch modules off per character.
 - `API.md` is the public API for plugin authors.
 
 ## Open issue: nameplates that disappear

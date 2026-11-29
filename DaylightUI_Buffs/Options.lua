@@ -3,7 +3,8 @@
 -- consolidate, hide, order, delete), assigning a buff by name, and the history
 -- of reassignments.
 
-local _, BL = ...
+local _, priv = ...
+local BL = (type(priv) == "table" and priv.ModuleNS) and priv.ModuleNS("Buffs") or priv
 local DUI = DaylightUI
 local L = DUI.L
 

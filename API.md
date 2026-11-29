@@ -22,7 +22,7 @@ I'm writing a World of Warcraft addon for WoW: Midnight retail (Interface 120105
 modern client (Midnight 12.x rules): secret values in combat and under addon restrictions, C_* namespaces.
 It builds on the Daylight UI addon, through DaylightUI.API. Rules:
 - Use the calls in Daylight UI's API.md (I'll paste it) first. Don't invent DaylightUI calls.
-- You may read any of Daylight UI's files (the DaylightUI folder and every DaylightUI_ module
+- You may read any of Daylight UI's files (the DaylightUI folder and every embedded DaylightUI_ module
   folder) to understand how it works and find the function to Paint over or hook. Never copy its
   code, art or text into my addon: write the code yourself, in your own words.
 - Make windows and controls with API.Skin, API.Text, API.Button, API.Close, API.Switch, API.Input,

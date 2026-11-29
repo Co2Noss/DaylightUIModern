@@ -14,7 +14,8 @@
 -- aura button and everything on it lock whenever auras are secret, so it is only
 -- re-laid out through DUI.AfterRestrictions.
 
-local _, ns = ...
+local _, priv = ...
+local ns = (type(priv) == "table" and priv.ModuleNS) and priv.ModuleNS("ActionBars") or priv
 local DUI = DaylightUI
 local secret = DUI.IsSecret
 local Style, Pixel = DUI.Style, DUI.Pixel

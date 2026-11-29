@@ -4,7 +4,8 @@
 -- Rows are ordinary option items (W.CompactRow) that read and write the picked piece
 -- through CdmData's checked setters.
 
-local _, ns = ...
+local _, priv = ...
+local ns = (type(priv) == "table" and priv.ModuleNS) and priv.ModuleNS("ActionBars") or priv
 local DUI = DaylightUI
 local L = DUI.L
 local Data = ns.CdmData

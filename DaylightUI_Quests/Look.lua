@@ -2,7 +2,8 @@
 -- from the settings are used as-is; the game's quest difficulty colors are
 -- softened like every other color in DaylightUI.
 
-local _, ns = ...
+local _, priv = ...
+local ns = (type(priv) == "table" and priv.ModuleNS) and priv.ModuleNS("Quests") or priv
 local DUI = DaylightUI
 local isSecret = DUI.IsSecret
 local Style = DUI.Style

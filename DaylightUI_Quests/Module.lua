@@ -1,6 +1,7 @@
 -- Registers the quest tracker with the DaylightUI core.
 
-local _, ns = ...
+local _, priv = ...
+local ns = (type(priv) == "table" and priv.ModuleNS) and priv.ModuleNS("Quests") or priv
 local isSecret = DaylightUI.IsSecret
 
 DaylightUI:RegisterModule("Quests", {

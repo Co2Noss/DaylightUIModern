@@ -1,8 +1,8 @@
 -- The Auction House options, as data: their own section in the options window.
 -- With DaylightMogul loaded every page is hidden: Mogul owns the Auction House then.
 
-local _, ns = ...
-
+local _, priv = ...
+local ns = (type(priv) == "table" and priv.ModuleNS) and priv.ModuleNS("AuctionHouse") or priv
 local lookRows = DaylightUI.Options.LookRows("frameStyle", nil)
 
 ns.DEFAULTS = {

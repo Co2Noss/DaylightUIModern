@@ -9,7 +9,8 @@
 -- buttons, so right-click moves items between bags and bank (the game's panel
 -- stays hidden here).
 
-local _, ns = ...
+local _, priv = ...
+local ns = (type(priv) == "table" and priv.ModuleNS) and priv.ModuleNS("Bags") or priv
 local DUI = DaylightUI
 local L = DUI.L
 

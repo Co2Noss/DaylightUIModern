@@ -2,7 +2,8 @@
 -- tooltip's own text after every post-call, so lines another addon added after
 -- the game's are there too, with the data line's type where the data has one.
 
-local _, ns = ...
+local _, priv = ...
+local ns = (type(priv) == "table" and priv.ModuleNS) and priv.ModuleNS("Tooltip") or priv
 local DUI = DaylightUI
 local isSecret = DUI.IsSecret
 

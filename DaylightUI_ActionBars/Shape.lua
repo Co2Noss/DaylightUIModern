@@ -6,7 +6,8 @@
 -- instead of overlapping. A data bar along the screen's bottom lifts them all clear
 -- of it (Movers.Above), as it does the chat.
 
-local _, ns = ...
+local _, priv = ...
+local ns = (type(priv) == "table" and priv.ModuleNS) and priv.ModuleNS("ActionBars") or priv
 local DUI = DaylightUI
 
 local Shape = {}

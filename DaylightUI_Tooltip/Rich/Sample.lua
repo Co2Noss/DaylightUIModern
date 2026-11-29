@@ -5,7 +5,8 @@
 -- portrait looks sample: Looks(parent) gives a box with HEIGHT and
 -- Refresh(width).
 
-local _, ns = ...
+local _, priv = ...
+local ns = (type(priv) == "table" and priv.ModuleNS) and priv.ModuleNS("Tooltip") or priv
 local DUI = DaylightUI
 local Style = DUI.Style
 local L = DUI.L

@@ -18,7 +18,8 @@
 -- hooked functions, so they get hooked again.
 -- Widget types added by other addons (Questie's GameTooltipWidget) aren't dressed.
 
-local _, ns = ...
+local _, priv = ...
+local ns = (type(priv) == "table" and priv.ModuleNS) and priv.ModuleNS("Skins") or priv
 local DUI = DaylightUI
 local Style = DUI.Style
 local Engine = ns.Engine

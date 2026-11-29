@@ -3,8 +3,8 @@
 -- and Auction House functions; everything else asks through ns.Items,
 -- ns.Merchant and (later) ns.Scan.
 
-local _, ns = ...
-
+local _, priv = ...
+local ns = (type(priv) == "table" and priv.ModuleNS) and priv.ModuleNS("AuctionHouse") or priv
 ns.Game = ns.Game or {}
 ns.Game.SLICE = 250      -- most replicate rows handled in one frame
 ns.Game.SLICE_MS = 6     -- and at most this many milliseconds of them

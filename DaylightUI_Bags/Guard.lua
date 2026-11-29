@@ -5,7 +5,8 @@
 -- just stops registering for clicks. The mouse still reaches it, so the tooltip
 -- shows and Alt-right-click still opens the unlock menu (OnMouseUp in Items.Dress).
 
-local _, ns = ...
+local _, priv = ...
+local ns = (type(priv) == "table" and priv.ModuleNS) and priv.ModuleNS("Bags") or priv
 local DUI = DaylightUI
 local L = DUI.L
 

@@ -5,8 +5,8 @@
 -- mail or the auction house is open (a stack split to hand over has to stay
 -- split). Bags only, not the keyring or the bank.
 
-local _, ns = ...
-
+local _, priv = ...
+local ns = (type(priv) == "table" and priv.ModuleNS) and priv.ModuleNS("Bags") or priv
 local Stack = {}
 ns.Stack = Stack
 

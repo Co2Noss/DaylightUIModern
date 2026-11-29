@@ -10,7 +10,8 @@
 -- match). So every texture and animation is made inside initializeFrame, and
 -- a later change of look waits for DUI.AfterRestrictions.
 
-local _, ns = ...
+local _, priv = ...
+local ns = (type(priv) == "table" and priv.ModuleNS) and priv.ModuleNS("Procs") or priv
 local DUI = DaylightUI
 local L = DUI.L
 

@@ -13,7 +13,8 @@
 -- BigWigs_Plugins loads on demand. Bar names and icons can be secret in boss
 -- fights, so nothing here reads text or icons, only the bar's plain numbers.
 
-local _, ns = ...
+local _, priv = ...
+local ns = (type(priv) == "table" and priv.ModuleNS) and priv.ModuleNS("Skins") or priv
 local DUI = DaylightUI
 local isSecret = DUI.IsSecret
 local Engine = ns.Engine

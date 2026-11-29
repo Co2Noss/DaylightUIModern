@@ -6,7 +6,8 @@
 -- Never call the button's SetBagID: it sets a secure attribute, and setting that
 -- from addon code taints item use.
 
-local _, ns = ...
+local _, priv = ...
+local ns = (type(priv) == "table" and priv.ModuleNS) and priv.ModuleNS("Bags") or priv
 local DUI = DaylightUI
 local isSecret = DUI.IsSecret
 local Style, Pixel = DUI.Style, DUI.Pixel

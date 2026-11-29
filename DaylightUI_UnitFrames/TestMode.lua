@@ -9,7 +9,8 @@
 -- through alpha (allowed in combat) and the frames return to their units once
 -- combat is over.
 
-local _, ns = ...
+local _, priv = ...
+local ns = (type(priv) == "table" and priv.ModuleNS) and priv.ModuleNS("UnitFrames") or priv
 local DUI = DaylightUI
 local UF, CB = ns.UF, ns.CastBar
 

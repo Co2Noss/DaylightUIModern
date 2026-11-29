@@ -7,7 +7,8 @@
 -- Every piece has made-up content here, so every piece can be grabbed. Nothing
 -- of the game's tooltip is shown or owned.
 
-local _, ns = ...
+local _, priv = ...
+local ns = (type(priv) == "table" and priv.ModuleNS) and priv.ModuleNS("Tooltip") or priv
 local DUI = DaylightUI
 local Style = DUI.Style
 local L = DUI.L

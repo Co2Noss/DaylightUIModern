@@ -2,7 +2,8 @@
 -- they get parked under a hidden frame once at load. Nothing is destroyed and
 -- nothing is hooked. If the game re-parents one later, it gets parked again.
 
-local _, ns = ...
+local _, priv = ...
+local ns = (type(priv) == "table" and priv.ModuleNS) and priv.ModuleNS("UnitFrames") or priv
 local DUI = DaylightUI
 
 local Blizzard = {}

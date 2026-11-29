@@ -9,7 +9,8 @@
 -- or while a flare is up, a light poll every 0.2 s catches what changes a
 -- moment after the events. Nothing runs between fights with nothing up.
 
-local _, ns = ...
+local _, priv = ...
+local ns = (type(priv) == "table" and priv.ModuleNS) and priv.ModuleNS("Procs") or priv
 local DUI = DaylightUI
 local isSecret = DUI.IsSecret
 

@@ -2,7 +2,8 @@
 -- custom item: rename, reorder, edit a custom group's search, delete any group
 -- except Other and Empty, plus a row to add one or restore a deleted built-in.
 
-local _, ns = ...
+local _, priv = ...
+local ns = (type(priv) == "table" and priv.ModuleNS) and priv.ModuleNS("Bags") or priv
 local DUI = DaylightUI
 local L = DUI.L
 

@@ -1,7 +1,7 @@
 -- Registers the Auction House with the DaylightUI core.
 
-local _, ns = ...
-
+local _, priv = ...
+local ns = (type(priv) == "table" and priv.ModuleNS) and priv.ModuleNS("AuctionHouse") or priv
 DaylightUI:RegisterModule("AuctionHouse", {
     -- What each file defines. If a file goes missing after an update, the module
     -- turns itself off with one line in chat (tests/test_guards.lua checks this list).

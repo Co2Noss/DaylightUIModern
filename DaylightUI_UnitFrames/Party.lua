@@ -6,7 +6,8 @@
 -- them (hideSelf off). They hide in a raid, where the raid frames show everyone
 -- (and in a party too, when "Use raid frames in a party" is on).
 
-local _, ns = ...
+local _, priv = ...
+local ns = (type(priv) == "table" and priv.ModuleNS) and priv.ModuleNS("UnitFrames") or priv
 local DUI = DaylightUI
 
 local Party = {}

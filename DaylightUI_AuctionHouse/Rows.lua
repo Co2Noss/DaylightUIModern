@@ -7,8 +7,8 @@
 --   ns.Rows.Add(set, key, base, unit, qty)   -- set.list: the rows, in the order first seen
 --   ns.Rows.Records(set.list) -> records, bases   -- what ns.Store.Record gets
 
-local _, ns = ...
-
+local _, priv = ...
+local ns = (type(priv) == "table" and priv.ModuleNS) and priv.ModuleNS("AuctionHouse") or priv
 local Rows = {}
 ns.Rows = Rows
 

@@ -10,7 +10,8 @@
 -- Nothing is ever anchored to a container (the client refuses that once it holds
 -- aura groups); the containers are anchored to the plate's bar or its marks.
 
-local _, ns = ...
+local _, priv = ...
+local ns = (type(priv) == "table" and priv.ModuleNS) and priv.ModuleNS("Nameplates") or priv
 local DUI = DaylightUI
 local Style, Pixel = DUI.Style, DUI.Pixel
 

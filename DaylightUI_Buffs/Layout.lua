@@ -9,8 +9,8 @@
 -- Offsets follow the client's convention: measured from the anchor point,
 -- x positive to the right, y positive upward.
 
-local _, BL = ...
-
+local _, priv = ...
+local BL = (type(priv) == "table" and priv.ModuleNS) and priv.ModuleNS("Buffs") or priv
 local Layout = {}
 BL.Layout = Layout
 

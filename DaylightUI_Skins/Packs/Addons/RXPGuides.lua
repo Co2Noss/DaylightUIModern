@@ -10,7 +10,8 @@
 -- Its theme resets the backdrops (RXPFrame:UpdateVisuals) and scroll bar art
 -- (RXPFrame.UpdateScrollBar).
 
-local _, ns = ...
+local _, priv = ...
+local ns = (type(priv) == "table" and priv.ModuleNS) and priv.ModuleNS("Skins") or priv
 local DUI = DaylightUI
 local Engine = ns.Engine
 

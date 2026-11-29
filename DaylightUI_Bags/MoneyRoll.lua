@@ -2,7 +2,8 @@
 -- Window.UpdateFooter has already printed the new amount, puts the old number
 -- back and tweens it. A hidden window and the bank's deposit figure just set it.
 
-local _, ns = ...
+local _, priv = ...
+local ns = (type(priv) == "table" and priv.ModuleNS) and priv.ModuleNS("Bags") or priv
 local DUI = DaylightUI
 
 local MoneyRoll = {}

@@ -1,8 +1,8 @@
 -- Auto accept and turn in quests. Only the quest dialog is touched, never the tracker.
 -- Shift, combat and quests that cost money leave the NPC alone.
 
-local _, ns = ...
-
+local _, priv = ...
+local ns = (type(priv) == "table" and priv.ModuleNS) and priv.ModuleNS("QoL") or priv
 local Quests = {}
 ns.Quests = Quests
 ns.features[#ns.features + 1] = Quests

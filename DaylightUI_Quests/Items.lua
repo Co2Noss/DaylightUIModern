@@ -6,7 +6,8 @@
 -- In combat the tracker holds any layout that would move them; cooldowns, range
 -- and alpha still update.
 
-local _, ns = ...
+local _, priv = ...
+local ns = (type(priv) == "table" and priv.ModuleNS) and priv.ModuleNS("Quests") or priv
 local DUI = DaylightUI
 local secret = DUI.IsSecret
 local Style = DUI.Style

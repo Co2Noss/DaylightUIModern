@@ -5,7 +5,8 @@
 -- Textures sit on the item the same way the skin's do, and bookkeeping is in weak
 -- tables.
 
-local _, ns = ...
+local _, priv = ...
+local ns = (type(priv) == "table" and priv.ModuleNS) and priv.ModuleNS("ActionBars") or priv
 local DUI = DaylightUI
 local secret = DUI.IsSecret
 

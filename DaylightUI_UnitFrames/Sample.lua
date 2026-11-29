@@ -2,7 +2,8 @@
 -- and a target side by side so each choice can be seen without test mode.
 -- Plain, non-secure frames, laid out from the current settings on each Refresh.
 
-local _, ns = ...
+local _, priv = ...
+local ns = (type(priv) == "table" and priv.ModuleNS) and priv.ModuleNS("UnitFrames") or priv
 local DUI = DaylightUI
 local isSecret = DUI.IsSecret
 local UF, Pixel = ns.UF, DUI.Pixel

@@ -71,8 +71,8 @@
 -- AuctionHouseFrame.lua 77-129). A click the client blocks gives no result:
 -- it ends "timeout" and is never retried.
 
-local _, ns = ...
-
+local _, priv = ...
+local ns = (type(priv) == "table" and priv.ModuleNS) and priv.ModuleNS("AuctionHouse") or priv
 local Post = {}
 ns.Post = Post
 

@@ -9,7 +9,8 @@
 -- functions: everything is a post-hook, and anything read from a unit is
 -- checked for secret values first.
 
-local _, ns = ...
+local _, priv = ...
+local ns = (type(priv) == "table" and priv.ModuleNS) and priv.ModuleNS("Tooltip") or priv
 local DUI = DaylightUI
 local isSecret = DUI.IsSecret
 local L = DUI.L
@@ -1522,7 +1523,7 @@ Tip.PLUGIN_LINES = {
         line(title, r, g, b, { kind = "section", text = title })
     end,
     -- Value tiles side by side, { { value, caption }, ... } (1.12). Simple:
-    -- one line, "value caption · value caption".
+    -- one line, "value caption ? value caption".
     Tiles = function(list)
         if type(list) ~= "table" then return end
         local tiles, words = {}, {}
@@ -1534,7 +1535,7 @@ Tip.PLUGIN_LINES = {
             end
         end
         if #tiles == 0 then return end
-        line(table.concat(words, L[" · "]), INK.TEXT[1], INK.TEXT[2], INK.TEXT[3], { kind = "tiles", tiles = tiles })
+        line(table.concat(words, L[" ? "]), INK.TEXT[1], INK.TEXT[2], INK.TEXT[3], { kind = "tiles", tiles = tiles })
     end,
 }
 

@@ -1,8 +1,8 @@
 -- The action bars' option pages, as data: the buttons' look and each bar's shape,
 -- both applied live (a shape change re-lays the bars via Bars.LayoutBar).
 
-local _, ns = ...
-
+local _, priv = ...
+local ns = (type(priv) == "table" and priv.ModuleNS) and priv.ModuleNS("ActionBars") or priv
 -- Effects that need General > Appearance > Motion effects on.
 local function motionOff() return DaylightUI:Get("general", "motion") == false end
 

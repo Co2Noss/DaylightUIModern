@@ -8,7 +8,8 @@
 -- gains a child, and each time the drawer opens. The game's own map buttons
 -- stay on the map.
 
-local _, ns = ...
+local _, priv = ...
+local ns = (type(priv) == "table" and priv.ModuleNS) and priv.ModuleNS("InfoPanel") or priv
 local DUI = DaylightUI
 local Style, Motion = DUI.Style, DUI.Motion
 

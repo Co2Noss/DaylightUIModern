@@ -6,7 +6,8 @@
 -- Redrawn every tick in combat so the clock runs. A secret total goes
 -- straight into its text.
 
-local _, ns = ...
+local _, priv = ...
+local ns = (type(priv) == "table" and priv.ModuleNS) and priv.ModuleNS("InfoPanel") or priv
 local DUI = DaylightUI
 local isSecret = DUI.IsSecret
 local L = DUI.L

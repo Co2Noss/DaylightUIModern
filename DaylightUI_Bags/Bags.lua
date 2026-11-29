@@ -6,7 +6,8 @@
 -- Buttons are only created out of combat and never thrown away. A bag that
 -- shrinks hides its extras, one that grows gets more (after combat if needed).
 
-local _, ns = ...
+local _, priv = ...
+local ns = (type(priv) == "table" and priv.ModuleNS) and priv.ModuleNS("Bags") or priv
 local DUI = DaylightUI
 
 local Bags = {}

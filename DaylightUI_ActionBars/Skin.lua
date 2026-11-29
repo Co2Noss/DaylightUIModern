@@ -15,7 +15,8 @@
 -- (Skin.shared). Daylight UI's buttons are painted by Buttons.lua's painters. On the game's
 -- buttons the art is hidden by alpha, never replaced, and nothing is stored on them.
 
-local _, ns = ...
+local _, priv = ...
+local ns = (type(priv) == "table" and priv.ModuleNS) and priv.ModuleNS("ActionBars") or priv
 local DUI = DaylightUI
 local isSecret = DUI.IsSecret
 local Style, Pixel = DUI.Style, DUI.Pixel
@@ -235,7 +236,7 @@ Skin.SHORT_KEYS = {
 }
 
 -- The same in the player's language, using the game's own names for these keys
--- (KEY_NUMPAD5 is "5 du pavé num." in French) and modifiers.
+-- (KEY_NUMPAD5 is "5 du pav� num." in French) and modifiers.
 Skin.LOCAL_KEYS = {
     NUMPADDIVIDE = "N/", NUMPADMULTIPLY = "N*", NUMPADMINUS = "N-", NUMPADPLUS = "N+",
     NUMPADDECIMAL = "N.", NUMPADEQUALS = "N=", MOUSEWHEELUP = "WU", MOUSEWHEELDOWN = "WD", BUTTON3 = "M3",
@@ -419,7 +420,7 @@ function Skin.UpdateKey(btn)
     if raw == parts.rawKey and parts.rawShort == short and parts.keyText ~= nil then return end
     parts.rawKey, parts.rawShort = raw, short
     local text = raw
-    if text == (RANGE_INDICATOR or "●") then
+    if text == (RANGE_INDICATOR or "?") then
         text = ""
     elseif short then
         text = Skin.Shorten(text)

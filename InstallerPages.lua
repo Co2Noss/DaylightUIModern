@@ -644,7 +644,38 @@ function Pages.Character()
     return guid
 end
 
+function Pages.ModuleName(addon)
+    for _, m in ipairs(Pages.MODULES) do
+        if m.addon == addon then return m.name end
+    end
+end
+
+-- True when this DaylightUI_* name is embedded (one AddOns folder), not a
+-- separate addon the client can EnableAddOn/DisableAddOn.
+function Pages.EmbeddedModule(addon)
+    return Pages.ModuleName(addon) ~= nil
+        and not (C_AddOns and C_AddOns.DoesAddOnExist and C_AddOns.DoesAddOnExist(addon))
+end
+
+-- Character preference for an embedded module (nil = on).
+function Pages.EmbeddedOn(addon)
+    local c = DUI.DB and DUI.DB.Character and DUI.DB.Character()
+    if type(c) ~= "table" or type(c.embedded) ~= "table" then return true end
+    return c.embedded[addon] ~= false
+end
+
+function Pages.SetEmbedded(addon, on)
+    local c = DUI.DB and DUI.DB.Character and DUI.DB.Character()
+    if type(c) ~= "table" then return false end
+    c.embedded = c.embedded or {}
+    c.embedded[addon] = on and true or false
+    return true
+end
+
 function Pages.EnabledFor(addon)
+    if Pages.ModuleName(addon) and not (C_AddOns and C_AddOns.DoesAddOnExist and C_AddOns.DoesAddOnExist(addon)) then
+        return Pages.EmbeddedOn(addon)
+    end
     local api = C_AddOns
     local me = Pages.Character()
     if not (api and api.GetAddOnEnableState and me) then return nil end
@@ -655,6 +686,9 @@ end
 
 -- Enabled for this character, or loaded when the game can't say.
 function Pages.AddonOn(addon)
+    if Pages.ModuleName(addon) and not (C_AddOns and C_AddOns.DoesAddOnExist and C_AddOns.DoesAddOnExist(addon)) then
+        return Pages.EmbeddedOn(addon)
+    end
     local on = Pages.EnabledFor(addon)
     if on ~= nil then return on end
     local api = C_AddOns
@@ -662,6 +696,7 @@ function Pages.AddonOn(addon)
 end
 
 function Pages.AddonInstalled(addon)
+    if Pages.ModuleName(addon) then return true end
     local api = C_AddOns
     if api and api.DoesAddOnExist then return api.DoesAddOnExist(addon) == true end
     return Pages.AddonOn(addon)

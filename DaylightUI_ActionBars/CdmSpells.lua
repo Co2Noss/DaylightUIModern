@@ -13,8 +13,8 @@
 -- debuff, passive = a passive whose buff has a spell id of its own.
 -- GROUP: buffs other classes put on you (class = whose).
 
-local _, ns = ...
-
+local _, priv = ...
+local ns = (type(priv) == "table" and priv.ModuleNS) and priv.ModuleNS("ActionBars") or priv
 local S = {
     WARRIOR = {
         { 6673, 5242, 6192, 11549, 11550, 11551, 25289, aura = true }, -- Battle Shout

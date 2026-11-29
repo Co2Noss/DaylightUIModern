@@ -1,7 +1,7 @@
 -- Quest tracker options, as data.
 
-local _, ns = ...
-
+local _, priv = ...
+local ns = (type(priv) == "table" and priv.ModuleNS) and priv.ModuleNS("Quests") or priv
 local function isOn(key) return function(get) return get(key) == true end end
 local function off(key) return function(get) return get(key) ~= true end end
 

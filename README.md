@@ -14,24 +14,24 @@
 
 ---
 
-Daylight UI replaces the unit frames, action bars, nameplates, buffs, chat, bags, tooltips, quest tracker and most of the game's windows with one calm, consistent look. Every part is its own addon, so you can switch off any module and keep the rest. Install it from CurseForge, log in, and click **Install Daylight UI** on the popup. `/dui` opens the options.
+Daylight UI replaces the unit frames, action bars, nameplates, buffs, chat, bags, tooltips, quest tracker and most of the game's windows with one calm, consistent look. It installs as **one addon folder** (`DaylightUI`); modules live inside it and can still be switched off in the setup guide. Install it from CurseForge, log in, and click **Install Daylight UI** on the popup. `/dui` opens the options.
 
-This tree is the **Midnight retail** port (Interface `120105, 120107` — live 12.1.5 and Tuesday's 12.1.7): bags/bank, character sheet, spellbook/talents, and action bars/Cooldown Manager are retargeted for retail. The game's own Cooldown Viewer rows work; Forever-era custom CDM spell lists (ranked seals, classic totems, missing hero classes) still need a retail data regen before those hand-made pieces match modern spells.
+This tree is the **Midnight retail** port (Interface `120105, 120107` — live 12.1.5 and 12.1.7): bags/bank, character sheet, spellbook/talents, and action bars/Cooldown Manager are retargeted for retail. The game's own Cooldown Viewer rows work; Forever-era custom CDM spell lists (ranked seals, classic totems, missing hero classes) still need a retail data regen before those hand-made pieces match modern spells.
 
-| Addon | What it is |
+| Part | What it is |
 |---|---|
-| `DaylightUI` | The core. Every module needs it. Also the options, the setup guide, and the restyled character, spellbook, NPC, profession, mail, group finder and social windows |
-| `DaylightUI_UnitFrames` | Player, target, focus, pet, party and raid frames, cast bars, swing timers, click-casting |
-| `DaylightUI_ActionBars` | Action bars and the Cooldown Manager |
-| `DaylightUI_Nameplates` | Enemy and friendly nameplates |
-| `DaylightUI_Buffs` | Grouped buffs and debuffs |
-| `DaylightUI_InfoPanel` | XP bar, damage and threat meters, minimap |
-| `DaylightUI_Quests` | Quest tracker and journal |
-| `DaylightUI_Chat` | Chat window |
-| `DaylightUI_Bags` | Bags and bank |
-| `DaylightUI_Tooltip` | Tooltips |
-| `DaylightUI_Skins` | The game's other windows and the world map |
-| `DaylightUI_QoL` | Small quality-of-life helpers |
+| Core | Options, setup guide, and restyled character, spellbook, NPC, profession, mail, group finder and social windows |
+| Unit Frames | Player, target, focus, pet, party and raid frames, cast bars, swing timers, click-casting |
+| Action Bars | Action bars and the Cooldown Manager |
+| Nameplates | Enemy and friendly nameplates |
+| Buffs | Grouped buffs and debuffs |
+| Info Panel | XP bar, damage and threat meters, minimap |
+| Quests | Quest tracker and journal |
+| Chat | Chat window |
+| Bags | Bags and bank |
+| Tooltip | Tooltips |
+| Skins | The game's other windows and the world map |
+| QoL | Small quality-of-life helpers |
 
 Making a plugin? [`API.md`](API.md) covers how to match the look and build on Daylight UI's frames.
 

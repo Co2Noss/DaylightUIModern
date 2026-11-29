@@ -4,7 +4,8 @@
 -- Replaces the game's zone text. Its four strings stay at alpha 0 while this is
 -- on; the game only fades their parent frames, so one SetAlpha holds.
 
-local _, ns = ...
+local _, priv = ...
+local ns = (type(priv) == "table" and priv.ModuleNS) and priv.ModuleNS("QoL") or priv
 local DUI = DaylightUI
 local secret = DUI.IsSecret
 local L = DUI.L

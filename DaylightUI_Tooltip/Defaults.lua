@@ -1,7 +1,7 @@
 -- Default settings for the tooltips.
 
-local _, ns = ...
-
+local _, priv = ...
+local ns = (type(priv) == "table" and priv.ModuleNS) and priv.ModuleNS("Tooltip") or priv
 -- Bar texture and fonts picked separately for this area (Media.RegisterArea):
 -- the health bar, the tooltip text, and the titles and small text, which
 -- follow the tooltip font until given their own.

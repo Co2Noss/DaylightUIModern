@@ -5,7 +5,8 @@
 -- group's settings are on its container, and then kept. Switching back only
 -- changes counts. Settings live at <frame>.auras.<group>.
 
-local _, ns = ...
+local _, priv = ...
+local ns = (type(priv) == "table" and priv.ModuleNS) and priv.ModuleNS("UnitFrames") or priv
 local DUI = DaylightUI
 local Style, Pixel = DUI.Style, DUI.Pixel
 

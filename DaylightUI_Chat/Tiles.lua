@@ -16,7 +16,8 @@
 -- * Everything is parented to the panel and floats away with it, but a new
 --   whisper's tiles still fade in for a while (Tiles.Peek).
 
-local _, ns = ...
+local _, priv = ...
+local ns = (type(priv) == "table" and priv.ModuleNS) and priv.ModuleNS("Chat") or priv
 local DUI = DaylightUI
 local isSecret = DUI.IsSecret
 local Style, Pixel = DUI.Style, DUI.Pixel

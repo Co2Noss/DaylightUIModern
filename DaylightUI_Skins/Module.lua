@@ -1,7 +1,7 @@
 -- Registers the window skins with the DaylightUI core.
 
-local _, ns = ...
-
+local _, priv = ...
+local ns = (type(priv) == "table" and priv.ModuleNS) and priv.ModuleNS("Skins") or priv
 DaylightUI:RegisterModule("Skins", {
     -- The module's parts, so a file missing after an update disables the
     -- module with one line in chat instead of erroring.

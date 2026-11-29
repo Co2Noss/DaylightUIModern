@@ -1,7 +1,7 @@
 -- The window skins' options page: one switch per pack.
 
-local _, ns = ...
-
+local _, priv = ...
+local ns = (type(priv) == "table" and priv.ModuleNS) and priv.ModuleNS("Skins") or priv
 local lookRows = DaylightUI.Options.LookRows("frameStyle", nil)
 
 -- One switch per addon that has a skin (Packs/Addons), shown only while that

@@ -3,7 +3,8 @@
 -- button at the end of the filter row sends every match there, one at a time,
 -- the same way a right-click would. Selling asks for a second click.
 
-local _, ns = ...
+local _, priv = ...
+local ns = (type(priv) == "table" and priv.ModuleNS) and priv.ModuleNS("Bags") or priv
 local DUI = DaylightUI
 local L = DUI.L
 

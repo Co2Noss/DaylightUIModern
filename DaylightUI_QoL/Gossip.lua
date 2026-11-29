@@ -2,8 +2,8 @@
 -- (vendor, flight master, banker, trainer...), press it. Shift, combat, quests,
 -- several buttons and plain chat buttons leave the dialogue alone.
 
-local _, ns = ...
-
+local _, priv = ...
+local ns = (type(priv) == "table" and priv.ModuleNS) and priv.ModuleNS("QoL") or priv
 local Gossip = {}
 ns.Gossip = Gossip
 ns.features[#ns.features + 1] = Gossip

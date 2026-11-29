@@ -3,7 +3,8 @@
 -- group member is, item level and target, their health and power, and a
 -- friendly player's buffs out of combat.
 
-local _, ns = ...
+local _, priv = ...
+local ns = (type(priv) == "table" and priv.ModuleNS) and priv.ModuleNS("Tooltip") or priv
 local DUI = DaylightUI
 local Style = DUI.Style
 local isSecret = DUI.IsSecret

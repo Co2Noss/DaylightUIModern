@@ -8,7 +8,8 @@
 -- one frame over the screen with pooled textures and one OnUpdate, which stops
 -- as soon as the last orb, spark and ring are gone.
 
-local _, ns = ...
+local _, priv = ...
+local ns = (type(priv) == "table" and priv.ModuleNS) and priv.ModuleNS("InfoPanel") or priv
 local DUI = DaylightUI
 local Style = DUI.Style
 

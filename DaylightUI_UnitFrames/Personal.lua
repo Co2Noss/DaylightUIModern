@@ -12,7 +12,8 @@
 -- which stops once the camera settles. Not clickable and not protected, so it
 -- moves, shows and fades in combat like any other addon frame.
 
-local _, ns = ...
+local _, priv = ...
+local ns = (type(priv) == "table" and priv.ModuleNS) and priv.ModuleNS("UnitFrames") or priv
 local DUI = DaylightUI
 local Style, Pixel, Motion = DUI.Style, DUI.Pixel, DUI.Motion
 

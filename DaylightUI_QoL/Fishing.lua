@@ -13,7 +13,8 @@
 -- one and the next click casts. Bait is found by the number after "Fishing" in
 -- its tooltip, so new baits work too. IsUsableItem says which ones your skill allows.
 
-local _, ns = ...
+local _, priv = ...
+local ns = (type(priv) == "table" and priv.ModuleNS) and priv.ModuleNS("QoL") or priv
 local DUI = DaylightUI
 local secret = DUI.IsSecret
 

@@ -6,7 +6,8 @@
 -- that doesn't exist yet stays empty until it does. Attribute changes are
 -- batched for Broker.WAIT seconds since some objects update many times a second.
 
-local _, ns = ...
+local _, priv = ...
+local ns = (type(priv) == "table" and priv.ModuleNS) and priv.ModuleNS("InfoPanel") or priv
 local DUI = DaylightUI
 local isSecret = DUI.IsSecret
 local L = DUI.L

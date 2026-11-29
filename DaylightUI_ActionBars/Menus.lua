@@ -10,7 +10,8 @@
 -- Nothing is stored on the buttons and none of their methods are hooked. The game's
 -- art is followed through global post-hooks and script hooks. Done out of combat.
 
-local _, ns = ...
+local _, priv = ...
+local ns = (type(priv) == "table" and priv.ModuleNS) and priv.ModuleNS("ActionBars") or priv
 local DUI = DaylightUI
 local Style = DUI.Style
 

@@ -9,7 +9,8 @@
 -- Also repaints the game's own quest lines on mobs and items in the addon's text
 -- colors (GT.PaintQuestLines), always, even with the Tooltip module off.
 
-local _, ns = ...
+local _, priv = ...
+local ns = (type(priv) == "table" and priv.ModuleNS) and priv.ModuleNS("Quests") or priv
 local DUI = DaylightUI
 local isSecret = DUI.IsSecret
 local Style, L = DUI.Style, DUI.L

@@ -1,7 +1,7 @@
 -- The quality-of-life helpers' defaults. Each feature adds its own keys.
 
-local _, ns = ...
-
+local _, priv = ...
+local ns = (type(priv) == "table" and priv.ModuleNS) and priv.ModuleNS("QoL") or priv
 ns.features = {}
 
 -- CVars a QoL switch takes over. The player's own value is saved per account

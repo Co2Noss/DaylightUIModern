@@ -10,7 +10,8 @@
 -- that hold secure buttons (collections, professions) can't move in a fight,
 -- so those wait for it to end.
 
-local _, ns = ...
+local _, priv = ...
+local ns = (type(priv) == "table" and priv.ModuleNS) and priv.ModuleNS("Skins") or priv
 local DUI = DaylightUI
 
 local Move = {}

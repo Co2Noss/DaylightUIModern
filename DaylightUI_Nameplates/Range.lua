@@ -2,7 +2,8 @@
 -- (rangeFade, to rangeAlpha). The fade itself is Plate.Dim's, so it eases and
 -- stacks with "Fade other plates"; this file only keeps p.outOfRange current.
 
-local _, ns = ...
+local _, priv = ...
+local ns = (type(priv) == "table" and priv.ModuleNS) and priv.ModuleNS("Nameplates") or priv
 local DUI = DaylightUI
 
 local Range = {}

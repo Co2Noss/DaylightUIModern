@@ -19,7 +19,8 @@
 --
 -- A client without the swing API gets no bars and registers nothing.
 
-local _, ns = ...
+local _, priv = ...
+local ns = (type(priv) == "table" and priv.ModuleNS) and priv.ModuleNS("UnitFrames") or priv
 local DUI = DaylightUI
 local isSecret = DUI.IsSecret
 local Style, Pixel = DUI.Style, DUI.Pixel

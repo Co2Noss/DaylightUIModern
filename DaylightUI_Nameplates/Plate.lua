@@ -8,7 +8,8 @@
 -- Anything read from a unit may be secret on this client, so values go straight
 -- into bars and text (which accept them) and are only compared when plain.
 
-local _, ns = ...
+local _, priv = ...
+local ns = (type(priv) == "table" and priv.ModuleNS) and priv.ModuleNS("Nameplates") or priv
 local DUI = DaylightUI
 local Style, Pixel = DUI.Style, DUI.Pixel
 

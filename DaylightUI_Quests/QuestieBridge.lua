@@ -16,7 +16,8 @@
 --   first unfinished objective (Public/GetQuestObjectiveIconForUnit.lua,
 --   Modules/QuestieNameplate.lua:315; Questie.icons in Questie.lua:230).
 
-local _, ns = ...
+local _, priv = ...
+local ns = (type(priv) == "table" and priv.ModuleNS) and priv.ModuleNS("Quests") or priv
 local isSecret = DaylightUI.IsSecret
 
 local Bridge = {

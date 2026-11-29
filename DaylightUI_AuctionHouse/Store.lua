@@ -10,8 +10,8 @@
 -- ruleset key nothing is stored. Reads never make entries.
 -- Store fires nothing: ns.Scan tells the rest once per batch.
 
-local _, ns = ...
-
+local _, priv = ...
+local ns = (type(priv) == "table" and priv.ModuleNS) and priv.ModuleNS("AuctionHouse") or priv
 local Store = {}
 ns.Store = Store
 

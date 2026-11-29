@@ -13,7 +13,8 @@
 -- the dock, and leaving hides it again. On the second panel it's held in that
 -- panel's place instead (Tabs.HoldLog).
 
-local _, ns = ...
+local _, priv = ...
+local ns = (type(priv) == "table" and priv.ModuleNS) and priv.ModuleNS("Chat") or priv
 local DUI = DaylightUI
 local secret = DUI.IsSecret
 local L = DUI.L

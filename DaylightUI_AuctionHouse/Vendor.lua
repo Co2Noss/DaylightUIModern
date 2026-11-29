@@ -4,8 +4,8 @@
 -- profit needs these. Copper per unit, account-wide (vendors charge every
 -- character the same); items that cost anything but gold are skipped.
 
-local _, ns = ...
-
+local _, priv = ...
+local ns = (type(priv) == "table" and priv.ModuleNS) and priv.ModuleNS("AuctionHouse") or priv
 local Vendor = {}
 ns.Vendor = Vendor
 

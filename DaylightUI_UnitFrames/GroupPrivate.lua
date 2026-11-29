@@ -4,7 +4,8 @@
 -- the unit and size. Slot anchors follow the button's unit, size and shown
 -- state, and can only change out of combat.
 
-local _, ns = ...
+local _, priv = ...
+local ns = (type(priv) == "table" and priv.ModuleNS) and priv.ModuleNS("UnitFrames") or priv
 local DUI = DaylightUI
 
 local GPA = {}

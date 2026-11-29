@@ -4,7 +4,8 @@
 -- and from the tooltip's update, before anything is drawn, so lines other
 -- addons add after ours are in it.
 
-local _, ns = ...
+local _, priv = ...
+local ns = (type(priv) == "table" and priv.ModuleNS) and priv.ModuleNS("Tooltip") or priv
 local DUI = DaylightUI
 local Style = DUI.Style
 local isSecret = DUI.IsSecret

@@ -4,7 +4,8 @@
 -- (XP.REP_HOLD), unless the separate reputation bar is on. The game's own
 -- tracking bars are hidden. The separate reputation bar is at the bottom.
 
-local _, ns = ...
+local _, priv = ...
+local ns = (type(priv) == "table" and priv.ModuleNS) and priv.ModuleNS("InfoPanel") or priv
 local DUI = DaylightUI
 local secret = DUI.IsSecret
 local Style, Pixel = DUI.Style, DUI.Pixel

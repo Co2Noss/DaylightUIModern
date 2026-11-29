@@ -4,7 +4,8 @@
 -- buttons. The client's aura containers fill them (Auras.DISPEL_FILTER, or
 -- HARMFUL), so no aura is read and they work in combat.
 
-local _, ns = ...
+local _, priv = ...
+local ns = (type(priv) == "table" and priv.ModuleNS) and priv.ModuleNS("UnitFrames") or priv
 local DUI = DaylightUI
 local isSecret = DUI.IsSecret
 local UF, Style, Pixel = ns.UF, DUI.Style, DUI.Pixel

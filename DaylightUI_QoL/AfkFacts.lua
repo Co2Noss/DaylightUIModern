@@ -2,7 +2,8 @@
 -- Each fact reads the game only when drawn, always out of combat. A fact whose
 -- data is secret or missing is skipped.
 
-local _, ns = ...
+local _, priv = ...
+local ns = (type(priv) == "table" and priv.ModuleNS) and priv.ModuleNS("QoL") or priv
 local DUI = DaylightUI
 local secret = DUI.IsSecret
 local L = DUI.L

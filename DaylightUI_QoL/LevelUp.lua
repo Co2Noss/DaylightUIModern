@@ -3,7 +3,8 @@
 -- Replaces the game's level-up toast by setting the toast manager to alpha 0
 -- while it shows one (no hook, no Hide). It takes no clicks, so it works in combat.
 
-local _, ns = ...
+local _, priv = ...
+local ns = (type(priv) == "table" and priv.ModuleNS) and priv.ModuleNS("QoL") or priv
 local DUI = DaylightUI
 local secret = DUI.IsSecret
 local L = DUI.L

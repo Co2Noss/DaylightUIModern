@@ -5,7 +5,8 @@
 -- Bindings are stored per character (ClickCast.lua), not in the settings, so
 -- the list is a custom item that redraws when they change.
 
-local _, ns = ...
+local _, priv = ...
+local ns = (type(priv) == "table" and priv.ModuleNS) and priv.ModuleNS("UnitFrames") or priv
 local DUI = DaylightUI
 local L = DUI.L
 local CC, B = ns.ClickCast, ns.ClickBinder

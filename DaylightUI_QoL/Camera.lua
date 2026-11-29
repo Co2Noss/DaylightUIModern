@@ -4,7 +4,8 @@
 -- only done when the options page opens, never at login: a player who never
 -- opens it keeps their game setting untouched.
 
-local _, ns = ...
+local _, priv = ...
+local ns = (type(priv) == "table" and priv.ModuleNS) and priv.ModuleNS("QoL") or priv
 local DUI = DaylightUI
 
 local Camera = {}

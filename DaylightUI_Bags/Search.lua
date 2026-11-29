@@ -15,7 +15,8 @@
 -- Replaces the game's name search. Each slot's result goes to the button's own
 -- SetMatchesSearch so the game's dimming shows.
 
-local _, ns = ...
+local _, priv = ...
+local ns = (type(priv) == "table" and priv.ModuleNS) and priv.ModuleNS("Bags") or priv
 local L = DaylightUI.L
 
 local Search = {}
@@ -165,7 +166,7 @@ local NEVER = function() return false end
 Search.FIELDS = { q = "quality", quality = "quality", ilvl = "itemLevel", level = "itemLevel" }
 
 -- Search words in the player's language. A translation gives the same words in
--- the same order, one word each; "a/b" lets either spelling work (pociÃ³n/pocion).
+-- the same order, one word each; "a/b" lets either spelling work (poción/pocion).
 -- The English list is written twice so the translation key stays a plain string.
 -- English keyword -> the player's first spelling, for the tooltip (itself if none).
 Search.WORD = setmetatable({}, { __index = function(_, k) return k end })

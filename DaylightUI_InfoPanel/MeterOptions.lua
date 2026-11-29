@@ -4,7 +4,8 @@
 -- that window's settings (Windows.Path). Rows that don't apply to the window's
 -- kind are hidden and locked, so Reset never writes them into the wrong window.
 
-local _, ns = ...
+local _, priv = ...
+local ns = (type(priv) == "table" and priv.ModuleNS) and priv.ModuleNS("InfoPanel") or priv
 local DUI = DaylightUI
 local L = DUI.L
 
@@ -219,8 +220,8 @@ local function updateLine(line, e, i, own)
     line.icon:SetTexture(ns.Meter.ICON(iconOf(e)))
     line.icon:SetVertexColor(Style.Accent())
     line.name.SetLabel(Windows().Name(e))
-    local state = e.cfg.enabled == false and (" Â· " .. L["Off"]) or ""
-    line.sub:SetText(whatOf(e) .. " Â· " .. whereOf(e) .. state)
+    local state = e.cfg.enabled == false and (" · " .. L["Off"]) or ""
+    line.sub:SetText(whatOf(e) .. " · " .. whereOf(e) .. state)
     line.delete:SetShown(not e.builtin)
     line.move:SetShown(not e.builtin)
     if not e.builtin then

@@ -8,8 +8,8 @@
 -- (a deal, a trap) barely moves it; a price that changed for good takes over
 -- within a week or two.
 
-local _, ns = ...
-
+local _, priv = ...
+local ns = (type(priv) == "table" and priv.ModuleNS) and priv.ModuleNS("AuctionHouse") or priv
 local Market = {}
 ns.Market = Market
 

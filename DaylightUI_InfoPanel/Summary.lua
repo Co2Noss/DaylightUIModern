@@ -5,7 +5,8 @@
 -- GUID, which must be plain. So rows are only rebuilt out of combat; during a
 -- fight the last rows stay with a note saying so.
 
-local _, ns = ...
+local _, priv = ...
+local ns = (type(priv) == "table" and priv.ModuleNS) and priv.ModuleNS("InfoPanel") or priv
 local DUI = DaylightUI
 local isSecret = DUI.IsSecret
 local L = DUI.L

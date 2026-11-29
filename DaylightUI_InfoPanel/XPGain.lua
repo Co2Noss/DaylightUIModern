@@ -5,7 +5,8 @@
 -- the gained piece. Reputation at the cap gets the same minus the level up and
 -- the orbs. A secret value skips the effects and is set directly.
 
-local _, ns = ...
+local _, priv = ...
+local ns = (type(priv) == "table" and priv.ModuleNS) and priv.ModuleNS("InfoPanel") or priv
 local DUI = DaylightUI
 local secret = DUI.IsSecret
 local Style = DUI.Style

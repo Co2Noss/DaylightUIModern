@@ -19,7 +19,8 @@
 -- PrettyTooltip draws (DUI.PrettyAside). Nothing here reads game data, only the
 -- plain numbers it painted.
 
-local _, ns = ...
+local _, priv = ...
+local ns = (type(priv) == "table" and priv.ModuleNS) and priv.ModuleNS("Skins") or priv
 local DUI = DaylightUI
 local isSecret = DUI.IsSecret
 local Engine = ns.Engine

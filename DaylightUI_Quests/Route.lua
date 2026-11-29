@@ -9,7 +9,8 @@
 -- it's restored on release. Smart routing (pinning the nearest mob still needed)
 -- was dropped: in play it felt the same as this pin.
 
-local _, ns = ...
+local _, priv = ...
+local ns = (type(priv) == "table" and priv.ModuleNS) and priv.ModuleNS("Quests") or priv
 local DUI = DaylightUI
 
 local Route = {

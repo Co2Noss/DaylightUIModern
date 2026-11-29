@@ -1,7 +1,7 @@
 -- Default settings for the info panel. Sizes are in UI units.
 
-local _, ns = ...
-
+local _, priv = ...
+local ns = (type(priv) == "table" and priv.ModuleNS) and priv.ModuleNS("InfoPanel") or priv
 -- The XP bar and the meters can pick their own bar texture and font.
 ns.MEDIA_BARS = { "xp", "meter" }
 ns.MEDIA_FONTS = { "xp", "meter" }

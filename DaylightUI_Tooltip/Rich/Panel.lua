@@ -14,7 +14,8 @@
 -- The panel then shows only its frame (Chrome): shell, top light and corner
 -- cut around the game's own lines, sized by the game.
 
-local _, ns = ...
+local _, priv = ...
+local ns = (type(priv) == "table" and priv.ModuleNS) and priv.ModuleNS("Tooltip") or priv
 local DUI = DaylightUI
 local Style = DUI.Style
 local isSecret = DUI.IsSecret

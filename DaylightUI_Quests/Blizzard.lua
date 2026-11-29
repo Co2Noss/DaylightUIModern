@@ -10,7 +10,8 @@
 -- re-lay out the right-side frames from addon code. What's left goes to alpha 0
 -- and stops taking the mouse.
 
-local _, ns = ...
+local _, priv = ...
+local ns = (type(priv) == "table" and priv.ModuleNS) and priv.ModuleNS("Quests") or priv
 local DUI = DaylightUI
 
 local B = {}

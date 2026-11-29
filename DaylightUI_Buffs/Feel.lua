@@ -3,7 +3,8 @@
 -- time left, so it works in combat when the buttons are locked. Buffs and
 -- debuffs also slide in as they land and lift away as they leave.
 
-local _, BL = ...
+local _, priv = ...
+local BL = (type(priv) == "table" and priv.ModuleNS) and priv.ModuleNS("Buffs") or priv
 local DUI = DaylightUI
 local isSecret = DUI.IsSecret
 local Style, Motion = DUI.Style, DUI.Motion

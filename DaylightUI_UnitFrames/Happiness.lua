@@ -11,7 +11,8 @@
 -- mirrors the game's own indicator: mood, damage, loyalty gain or loss, and
 -- diet. Hunter pets only. The character window's pet page keeps the game's face.
 
-local _, ns = ...
+local _, priv = ...
+local ns = (type(priv) == "table" and priv.ModuleNS) and priv.ModuleNS("UnitFrames") or priv
 local DUI = DaylightUI
 local Style, Pixel = DUI.Style, DUI.Pixel
 

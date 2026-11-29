@@ -2,7 +2,8 @@
 -- one ring and a robe, at different points of a roll, with a group of seven.
 -- No game calls beyond item names; nothing here can roll on anything.
 
-local _, ns = ...
+local _, priv = ...
+local ns = (type(priv) == "table" and priv.ModuleNS) and priv.ModuleNS("Skins") or priv
 local DUI = DaylightUI
 local L = DUI.L
 

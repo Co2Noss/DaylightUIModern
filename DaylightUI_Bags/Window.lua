@@ -4,7 +4,8 @@
 -- tools. Also the module's wiring: building, settings, and keeping each window
 -- filled and laid out as the bags change.
 
-local _, ns = ...
+local _, priv = ...
+local ns = (type(priv) == "table" and priv.ModuleNS) and priv.ModuleNS("Bags") or priv
 local DUI = DaylightUI
 local L = DUI.L
 local Style, Pixel = DUI.Style, DUI.Pixel
@@ -1157,7 +1158,7 @@ function Window.SetPortrait(f, file, l, r, t, b)
     f.portraitRim:SetShown(on)
 end
 
--- The sub line under the title. The bag reads "<name> Â· 12 of 32 free", the bank
+-- The sub line under the title. The bag reads "<name> · 12 of 32 free", the bank
 -- "12 of 32 free" (the number in the accent, warn or bad colors when low); the
 -- viewer paints its own through spec.updateSub.
 function Window.UpdateSub(f)
@@ -1173,7 +1174,7 @@ function Window.UpdateSub(f)
     local name = bag and DUI.UnitName("player", "player")
     -- A name can be secret in combat; it is only shown when it is plain text.
     if type(name) == "string" and not (issecretvalue and issecretvalue(name)) then
-        f.sub:SetText(string.format(L["%s Â· %s of %d free"], name, count, total))
+        f.sub:SetText(string.format(L["%s · %s of %d free"], name, count, total))
     else
         f.sub:SetText(string.format(L["%s of %d free"], count, total))
     end
@@ -1241,7 +1242,7 @@ function Window.UpdateSell(f)
     local total = 0
     for _, item in ipairs(list) do total = total + item.value end
     if #list > 0 then
-        f.sellJunk.SetLabel(string.format(L["Sell junk Â· %s"], DUI.Widgets.Money(total, { color = false })))
+        f.sellJunk.SetLabel(string.format(L["Sell junk · %s"], DUI.Widgets.Money(total, { color = false })))
     end
     DUI.Widgets.EaseShown(f.sellJunk, #list > 0)
 end

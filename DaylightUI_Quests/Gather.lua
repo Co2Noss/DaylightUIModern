@@ -9,8 +9,8 @@
 -- (FindNearbyNode skips the ones switched off in its filter). Its spots are
 -- uiMapID coordinates in 0-1, the same the map and the arrow use.
 
-local _, ns = ...
-
+local _, priv = ...
+local ns = (type(priv) == "table" and priv.ModuleNS) and priv.ModuleNS("Quests") or priv
 local Gather = {
     KEEP = 1.3,     -- a picked node stays picked until this many times the range away
 }

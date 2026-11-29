@@ -55,7 +55,12 @@ local function offOurs(c, me)
         for _, s in ipairs(c.settings) do DUI:Set(s[1], s[2], false) end
     else
         local mod = pages().Module(c.module)
-        if mod then api.DisableAddOn(mod.addon, me) end
+        if not mod then return end
+        if not (api.DoesAddOnExist and api.DoesAddOnExist(mod.addon)) then
+            pages().SetEmbedded(mod.addon, false)
+        else
+            api.DisableAddOn(mod.addon, me)
+        end
     end
 end
 

@@ -8,7 +8,8 @@
 -- next spell picked goes there), and "Unhook it" on the card is the way out. Every
 -- change writes the saved layout (CdmData) and the live layout follows at once.
 
-local _, ns = ...
+local _, priv = ...
+local ns = (type(priv) == "table" and priv.ModuleNS) and priv.ModuleNS("ActionBars") or priv
 local DUI = DaylightUI
 local isSecret = DUI.IsSecret
 local L = DUI.L

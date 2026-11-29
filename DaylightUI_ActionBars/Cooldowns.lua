@@ -4,7 +4,8 @@
 -- sizes, spells and Edit Mode settings are untouched, and their own art is only
 -- hidden by alpha.
 
-local _, ns = ...
+local _, priv = ...
+local ns = (type(priv) == "table" and priv.ModuleNS) and priv.ModuleNS("ActionBars") or priv
 local DUI = DaylightUI
 local isSecret = DUI.IsSecret
 local L = DUI.L

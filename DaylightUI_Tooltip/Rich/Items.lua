@@ -9,7 +9,8 @@
 -- player's language), so another addon's lines after them land in the card
 -- too, after a rule.
 
-local _, ns = ...
+local _, priv = ...
+local ns = (type(priv) == "table" and priv.ModuleNS) and priv.ModuleNS("Tooltip") or priv
 local DUI = DaylightUI
 local Style = DUI.Style
 local isSecret = DUI.IsSecret
@@ -592,7 +593,7 @@ function Items.Card(p, tip, data, n, lines, light, fade, compare)
             tags[#tags + 1] = Items.Tag(info.kind, info.kindColor)
             tags[#tags + 1] = Items.Tag(info.sub, info.subColor)
         else
-            local what = info.sub and info.sub ~= info.kind and string.format(L["%s Â· %s"], info.kind, info.sub)
+            local what = info.sub and info.sub ~= info.kind and string.format(L["%s · %s"], info.kind, info.sub)
                 or info.kind
             tags[#tags + 1] = Items.Tag(what, info.kindColor)
         end
@@ -711,7 +712,7 @@ function Items.Build(p, tip, data, n, lines, light, fade)
     if type(label) ~= "string" or label == "" then label = EQUIPPED or L["Equipped"] end
     -- With a weapon in each hand, which hand this one is in.
     local hand = ns.Tooltip.HandWord(ns.Tooltip.hands[tip])
-    if hand then label = string.format(L["%s Â· %s"], label, hand) end
+    if hand then label = string.format(L["%s · %s"], label, hand) end
     local own = ns.Rich.Own(data, n)
     local chips, skip = Items.Changes(lines, own + 1, n)
     return Items.Card(p, tip, data, n, lines, light, fade, { label = label, chips = chips, skip = skip })

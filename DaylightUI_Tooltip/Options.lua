@@ -1,7 +1,7 @@
 -- The tooltips' options page.
 
-local _, ns = ...
-
+local _, priv = ...
+local ns = (type(priv) == "table" and priv.ModuleNS) and priv.ModuleNS("Tooltip") or priv
 local lookRows = DaylightUI.Options.LookRows("frameStyle")
 
 local function notRich(get) return get("style") ~= "rich" end

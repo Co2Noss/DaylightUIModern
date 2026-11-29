@@ -9,7 +9,8 @@
 -- remaining text and header, using the game's own methods like its
 -- ProcessChatType does. Plain English names are left to the game.
 
-local _, ns = ...
+local _, priv = ...
+local ns = (type(priv) == "table" and priv.ModuleNS) and priv.ModuleNS("Chat") or priv
 local secret = DaylightUI.IsSecret
 
 local Tell = {}

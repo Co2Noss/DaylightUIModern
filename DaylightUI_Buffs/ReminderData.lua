@@ -4,7 +4,8 @@
 -- classic ones; a buff is matched by the client's own name for its ids, so
 -- another rank, another caster's copy or another language still counts.
 
-local _, BL = ...
+local _, priv = ...
+local BL = (type(priv) == "table" and priv.ModuleNS) and priv.ModuleNS("Buffs") or priv
 local DUI = DaylightUI
 local L = DUI.L
 

@@ -8,7 +8,8 @@
 -- chains = {} }). Positions are px from screen center in UIParent units, y up. A box
 -- is { x = left, y = top, w, h }.
 
-local _, ns = ...
+local _, priv = ...
+local ns = (type(priv) == "table" and priv.ModuleNS) and priv.ModuleNS("ActionBars") or priv
 local DUI = DaylightUI
 local isSecret = DUI.IsSecret
 

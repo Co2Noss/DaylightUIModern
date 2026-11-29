@@ -1,6 +1,7 @@
 -- Registers Proc Alerts with the DaylightUI core.
 
-local _, ns = ...
+local _, priv = ...
+local ns = (type(priv) == "table" and priv.ModuleNS) and priv.ModuleNS("Procs") or priv
 local DUI = DaylightUI
 
 DUI:RegisterModule("Procs", {

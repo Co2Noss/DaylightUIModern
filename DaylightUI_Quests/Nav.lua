@@ -17,7 +17,8 @@
 -- DistanceText, IconBorder) to alpha 0. The game sets the frame's alpha every
 -- frame but never the pieces'. No hook. Restored when this marker is off.
 
-local _, ns = ...
+local _, priv = ...
+local ns = (type(priv) == "table" and priv.ModuleNS) and priv.ModuleNS("Quests") or priv
 local DUI = DaylightUI
 local secret = DUI.IsSecret
 local Style, Motion = DUI.Style, DUI.Motion

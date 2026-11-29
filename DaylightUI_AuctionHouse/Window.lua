@@ -18,7 +18,8 @@
 -- (the setting "enabled"), and a link on the game's window brings this one
 -- back. With DaylightMogul loaded none of this is built: Mogul owns the AH.
 
-local _, ns = ...
+local _, priv = ...
+local ns = (type(priv) == "table" and priv.ModuleNS) and priv.ModuleNS("AuctionHouse") or priv
 local DUI = DaylightUI
 local L = ns.L
 local Win = DUI.Win

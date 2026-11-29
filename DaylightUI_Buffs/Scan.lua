@@ -2,7 +2,8 @@
 -- has no category for, with the caster's class as a suggestion; /dui buffs auras
 -- dumps the player's own auras raw for troubleshooting.
 
-local _, BL = ...
+local _, priv = ...
+local BL = (type(priv) == "table" and priv.ModuleNS) and priv.ModuleNS("Buffs") or priv
 local L = DaylightUI.L
 
 local Scan = {}

@@ -1,7 +1,7 @@
 -- Default settings for the bag.
 
-local _, ns = ...
-
+local _, priv = ...
+local ns = (type(priv) == "table" and priv.ModuleNS) and priv.ModuleNS("Bags") or priv
 ns.DEFAULTS = {
     enabled = true,         -- replace the default bags (needs a reload)
     columns = 10,           -- slots per row

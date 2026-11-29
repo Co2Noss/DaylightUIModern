@@ -1,7 +1,7 @@
 -- Registers the quality-of-life helpers with the DaylightUI core.
 
-local _, ns = ...
-
+local _, priv = ...
+local ns = (type(priv) == "table" and priv.ModuleNS) and priv.ModuleNS("QoL") or priv
 -- Each feature file adds itself here with an Enable() and a Refresh().
 ns.features = ns.features or {}
 

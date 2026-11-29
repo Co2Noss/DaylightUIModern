@@ -1,6 +1,7 @@
 -- Registers the buff and debuff bars with the DaylightUI core.
 
-local _, BL = ...
+local _, priv = ...
+local BL = (type(priv) == "table" and priv.ModuleNS) and priv.ModuleNS("Buffs") or priv
 local DUI = DaylightUI
 
 -- "settings.debuff.iconSize" -> "iconSize", "debuff".

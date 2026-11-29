@@ -7,7 +7,8 @@ local function lastNames(element)
     return DaylightUI.NameStyleOption(element, "on this frame")
 end
 
-local _, ns = ...
+local _, priv = ...
+local ns = (type(priv) == "table" and priv.ModuleNS) and priv.ModuleNS("UnitFrames") or priv
 local UF = ns.UF
 
 -- disabled() helpers. get reads another setting on the same page.

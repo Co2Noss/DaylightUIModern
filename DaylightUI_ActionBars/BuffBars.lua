@@ -2,7 +2,8 @@
 -- in one of their bar blocks (CdmRows): a small square icon plus a thin bar, sized
 -- by the block. Bars in no block stay the game's, sized in Edit Mode.
 
-local _, ns = ...
+local _, priv = ...
+local ns = (type(priv) == "table" and priv.ModuleNS) and priv.ModuleNS("ActionBars") or priv
 local DUI = DaylightUI
 local isSecret = DUI.IsSecret
 local Pixel = DUI.Pixel

@@ -5,7 +5,8 @@
 -- priced number counting up, then it glides away. A scan that stops or can't
 -- start says why here, in one line.
 
-local _, ns = ...
+local _, priv = ...
+local ns = (type(priv) == "table" and priv.ModuleNS) and priv.ModuleNS("AuctionHouse") or priv
 local DUI = DaylightUI
 local L = ns.L
 local Win = DUI.Win

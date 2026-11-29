@@ -28,7 +28,8 @@
 -- it dropped, and Daylight UI keeps the game's icon out of sight anyway. Its old
 -- row is remembered, so it goes back there if Daylight UI stops laying things out.
 
-local _, ns = ...
+local _, priv = ...
+local ns = (type(priv) == "table" and priv.ModuleNS) and priv.ModuleNS("ActionBars") or priv
 local DUI = DaylightUI
 
 local Switch = {}

@@ -5,7 +5,8 @@
 -- filters can be rebuilt from ids alone - including in combat, when the
 -- names can no longer be read.
 
-local _, BL = ...
+local _, priv = ...
+local BL = (type(priv) == "table" and priv.ModuleNS) and priv.ModuleNS("Buffs") or priv
 local DUI = DaylightUI
 
 local Spells = {}

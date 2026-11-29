@@ -8,7 +8,8 @@
 -- the addon's, so someone else's is never lifted. The guild chat sound (none by default)
 -- picks from the same sounds and listens the same way.
 
-local _, ns = ...
+local _, priv = ...
+local ns = (type(priv) == "table" and priv.ModuleNS) and priv.ModuleNS("Chat") or priv
 local DUI = DaylightUI
 local isSecret = DUI.IsSecret
 

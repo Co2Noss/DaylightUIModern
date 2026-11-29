@@ -4,7 +4,8 @@
 -- see Paging.lua). Keybinds don't hit these directly; they press the game's hidden
 -- twins (Keys.lua).
 
-local _, ns = ...
+local _, priv = ...
+local ns = (type(priv) == "table" and priv.ModuleNS) and priv.ModuleNS("ActionBars") or priv
 local DUI = DaylightUI
 
 local Buttons = {}

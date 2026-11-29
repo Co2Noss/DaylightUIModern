@@ -5,7 +5,8 @@
 -- and oils (ReminderSelf.lua reads the weapons). Out of a fight and outside
 -- PvP only.
 
-local _, BL = ...
+local _, priv = ...
+local BL = (type(priv) == "table" and priv.ModuleNS) and priv.ModuleNS("Buffs") or priv
 local DUI = DaylightUI
 local L = DUI.L
 

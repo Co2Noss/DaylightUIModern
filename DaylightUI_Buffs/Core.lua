@@ -4,7 +4,8 @@
 -- the shape the rest of these files expect: settings (with a debuff
 -- sub-table), categories, categoryOrder, overrides, learned, spells, history.
 
-local _, BL = ...
+local _, priv = ...
+local BL = (type(priv) == "table" and priv.ModuleNS) and priv.ModuleNS("Buffs") or priv
 local DUI = DaylightUI
 local isSecret = DUI.IsSecret
 

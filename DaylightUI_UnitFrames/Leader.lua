@@ -19,7 +19,8 @@
 -- they're plain buttons that dim then (the game's manager calls the same
 -- functions from plain buttons).
 
-local _, ns = ...
+local _, priv = ...
+local ns = (type(priv) == "table" and priv.ModuleNS) and priv.ModuleNS("UnitFrames") or priv
 local DUI = DaylightUI
 local Style, Motion, W = DUI.Style, DUI.Motion, DUI.Widgets
 local L = DUI.L

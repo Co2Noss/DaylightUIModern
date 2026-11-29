@@ -4,7 +4,8 @@
 -- Opened from a small Copy link shown while hovering the chat, or /dui copy.
 -- Lines are only read (History.Read), never changed.
 
-local _, ns = ...
+local _, priv = ...
+local ns = (type(priv) == "table" and priv.ModuleNS) and priv.ModuleNS("Chat") or priv
 local DUI = DaylightUI
 local L = DUI.L
 local Style = DUI.Style

@@ -6,7 +6,8 @@
 -- go straight into the bar (SetMinMaxValues/SetValue accept secrets) and are
 -- never read or compared. Power events are only registered while the bar shows.
 
-local _, ns = ...
+local _, priv = ...
+local ns = (type(priv) == "table" and priv.ModuleNS) and priv.ModuleNS("Nameplates") or priv
 local DUI = DaylightUI
 local Style = DUI.Style
 

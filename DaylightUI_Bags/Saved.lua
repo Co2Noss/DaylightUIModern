@@ -13,7 +13,8 @@
 -- Items.FreeAt and Bags.Size read those from here, so layout, groups and search
 -- work on a saved copy the same as on live bags.
 
-local _, ns = ...
+local _, priv = ...
+local ns = (type(priv) == "table" and priv.ModuleNS) and priv.ModuleNS("Bags") or priv
 local DUI = DaylightUI
 local L = DUI.L
 
@@ -242,7 +243,7 @@ local function bagCount(id)
     return bagCounts[id] or 0
 end
 
--- "Bags 12 Â· Bank 40", the words in the label color and the numbers left to
+-- "Bags 12 · Bank 40", the words in the label color and the numbers left to
 -- the row's own color.
 local function where(bags, bank)
     local lab = DUI.Win.Parts.Hex(DUI.Style.INK.LABEL)
@@ -251,7 +252,7 @@ local function where(bags, bank)
     if bank > 0 then parts[#parts + 1] = { L["Bank"], bank } end
     local out = ""
     for i, p in ipairs(parts) do
-        out = out .. lab .. (i > 1 and " Â· " or "") .. p[1] .. "|r " .. p[2]
+        out = out .. lab .. (i > 1 and " · " or "") .. p[1] .. "|r " .. p[2]
     end
     return out
 end

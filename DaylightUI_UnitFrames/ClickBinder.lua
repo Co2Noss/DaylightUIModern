@@ -12,7 +12,8 @@
 -- game's own spellbook micro button (B.Opener). Closing the book ends the
 -- mode, and if it was started from the options page, the page comes back.
 
-local _, ns = ...
+local _, priv = ...
+local ns = (type(priv) == "table" and priv.ModuleNS) and priv.ModuleNS("UnitFrames") or priv
 local DUI = DaylightUI
 local L = DUI.L
 

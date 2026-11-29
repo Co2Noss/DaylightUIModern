@@ -4,7 +4,8 @@
 -- for whatever the history lacks). The winner always comes from the game; the
 -- order players are listed in is only for showing.
 
-local _, ns = ...
+local _, priv = ...
+local ns = (type(priv) == "table" and priv.ModuleNS) and priv.ModuleNS("Skins") or priv
 local DUI = DaylightUI
 
 local RollData = {

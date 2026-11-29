@@ -6,7 +6,8 @@
 -- is measured: once it shows a secret health, every text on it measures
 -- secret too, so its pieces hold each other by their points.
 
-local _, ns = ...
+local _, priv = ...
+local ns = (type(priv) == "table" and priv.ModuleNS) and priv.ModuleNS("Tooltip") or priv
 local DUI = DaylightUI
 local Style = DUI.Style
 local isSecret = DUI.IsSecret

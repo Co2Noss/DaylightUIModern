@@ -7,7 +7,8 @@
 -- a buff or debuff anyone's cast counts for (its own button says, A.WatchShown).
 -- Any other buff with no item of the game's is drawn and nothing more.
 
-local _, ns = ...
+local _, priv = ...
+local ns = (type(priv) == "table" and priv.ModuleNS) and priv.ModuleNS("ActionBars") or priv
 local DUI = DaylightUI
 local isSecret = DUI.IsSecret
 local Style, Skin, Pixel, Motion = DUI.Style, ns.Skin, DUI.Pixel, DUI.Motion

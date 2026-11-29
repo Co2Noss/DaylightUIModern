@@ -7,7 +7,8 @@
 -- creation and login, and stripped back to the differences at logout, so a
 -- template change reaches every window that wasn't edited.
 
-local _, ns = ...
+local _, priv = ...
+local ns = (type(priv) == "table" and priv.ModuleNS) and priv.ModuleNS("InfoPanel") or priv
 local DUI = DaylightUI
 local L = DUI.L
 

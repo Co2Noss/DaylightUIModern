@@ -1,7 +1,7 @@
 -- Registers the action bars with the DaylightUI core (Daylight UI's own bars, Bars.lua).
 
-local _, ns = ...
-
+local _, priv = ...
+local ns = (type(priv) == "table" and priv.ModuleNS) and priv.ModuleNS("ActionBars") or priv
 DaylightUI:RegisterModule("ActionBars", {
     -- What its files define, so a file missing after an update turns the
     -- module off with one line in chat (tests/test_guards.lua keeps it right).

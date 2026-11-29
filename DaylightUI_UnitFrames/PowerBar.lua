@@ -11,7 +11,8 @@
 -- f.altMana, f.cost, f.costHolder) point at that bar's pieces, so every update
 -- and sample finds the live one.
 
-local _, ns = ...
+local _, priv = ...
+local ns = (type(priv) == "table" and priv.ModuleNS) and priv.ModuleNS("UnitFrames") or priv
 local DUI = DaylightUI
 local Style, Pixel = DUI.Style, DUI.Pixel
 

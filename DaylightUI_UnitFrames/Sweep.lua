@@ -3,7 +3,8 @@
 -- quickly. Each step is applied over the stock settings without touching the
 -- player's own (Group.sweep). Close, combat or a reload restores them.
 
-local _, ns = ...
+local _, priv = ...
+local ns = (type(priv) == "table" and priv.ModuleNS) and priv.ModuleNS("UnitFrames") or priv
 local DUI = DaylightUI
 local L = DUI.L
 

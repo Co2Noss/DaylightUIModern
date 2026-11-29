@@ -4,7 +4,8 @@
 -- Rank and icon only use plain values (row index, specIconID, classFilename).
 -- Name and amount may be secret and go straight into their text.
 
-local _, ns = ...
+local _, priv = ...
+local ns = (type(priv) == "table" and priv.ModuleNS) and priv.ModuleNS("InfoPanel") or priv
 local DUI = DaylightUI
 local isSecret = DUI.IsSecret
 local Style, Pixel = DUI.Style, DUI.Pixel

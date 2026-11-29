@@ -4,7 +4,8 @@
 -- another order (%2$s). Most lines start with the drop's Loot History id, which
 -- tells two copies of the same item apart.
 
-local _, ns = ...
+local _, priv = ...
+local ns = (type(priv) == "table" and priv.ModuleNS) and priv.ModuleNS("Skins") or priv
 local DUI = DaylightUI
 
 local RollChat = {}

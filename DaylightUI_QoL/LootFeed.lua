@@ -10,7 +10,8 @@
 -- lockdown, but a secret one is skipped anyway. Money shows on PLAYER_MONEY while
 -- looting; the later chat line only adds what that missed (a group split).
 
-local _, ns = ...
+local _, priv = ...
+local ns = (type(priv) == "table" and priv.ModuleNS) and priv.ModuleNS("QoL") or priv
 local DUI = DaylightUI
 local secret = DUI.IsSecret
 local L = DUI.L

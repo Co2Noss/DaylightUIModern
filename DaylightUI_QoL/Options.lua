@@ -1,7 +1,7 @@
 -- The quality-of-life options page, as data. Each feature adds its own group.
 
-local _, ns = ...
-
+local _, priv = ...
+local ns = (type(priv) == "table" and priv.ModuleNS) and priv.ModuleNS("QoL") or priv
 -- Its top end is the client's own limit, read whenever the slider is drawn or
 -- refreshed (Camera.lua), so a slider drawn by a search or in a fight catches up.
 ns.CAMERA_SLIDER = setmetatable({ type = "slider", key = "cameraZoom", label = "Max camera distance",

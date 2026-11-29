@@ -5,7 +5,8 @@
 -- the name centered on the bar. Any value read from a unit may be secret, and
 -- secrets only ever go into widget setters that accept them.
 
-local _, ns = ...
+local _, priv = ...
+local ns = (type(priv) == "table" and priv.ModuleNS) and priv.ModuleNS("UnitFrames") or priv
 local DUI = DaylightUI
 local Style, Pixel = DUI.Style, DUI.Pixel
 

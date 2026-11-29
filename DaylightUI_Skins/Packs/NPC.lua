@@ -4,7 +4,8 @@
 -- own, so with those switched off the game's stay exactly as the game draws
 -- them.
 
-local _, ns = ...
+local _, priv = ...
+local ns = (type(priv) == "table" and priv.ModuleNS) and priv.ModuleNS("Skins") or priv
 local Engine = ns.Engine
 
 

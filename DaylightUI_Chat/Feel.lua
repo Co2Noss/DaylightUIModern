@@ -14,7 +14,8 @@
 -- * The panel border lights up while the resize grip is dragged.
 -- * Floating, each new line fades in (alpha only, on the game's line).
 
-local _, ns = ...
+local _, priv = ...
+local ns = (type(priv) == "table" and priv.ModuleNS) and priv.ModuleNS("Chat") or priv
 local DUI = DaylightUI
 local secret = DUI.IsSecret
 local Style, Pixel = DUI.Style, DUI.Pixel

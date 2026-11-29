@@ -23,7 +23,8 @@
 -- Saved account-wide in DaylightUIAuctionDB: `recent` (the last searches and
 -- categories, newest first) and `favorites` (itemIDs).
 
-local _, ns = ...
+local _, priv = ...
+local ns = (type(priv) == "table" and priv.ModuleNS) and priv.ModuleNS("AuctionHouse") or priv
 local DUI = DaylightUI
 local L = ns.L
 local Win = DUI.Win

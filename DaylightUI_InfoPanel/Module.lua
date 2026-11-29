@@ -1,7 +1,7 @@
 -- Registers the info panel with the DaylightUI core.
 
-local _, ns = ...
-
+local _, priv = ...
+local ns = (type(priv) == "table" and priv.ModuleNS) and priv.ModuleNS("InfoPanel") or priv
 DaylightUI:RegisterModule("InfoPanel", {
     -- Every part the files define. If one is missing after an update, the
     -- module turns itself off with a single line in chat.

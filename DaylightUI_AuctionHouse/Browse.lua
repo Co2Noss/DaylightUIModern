@@ -42,8 +42,8 @@
 -- in hand; ns.Browse.Pending() counts those running or waiting. They wait here,
 -- not in ns.AH, so a drop (the "AHDrop" ns.AH.Drop fires) ends them too.
 
-local _, ns = ...
-
+local _, priv = ...
+local ns = (type(priv) == "table" and priv.ModuleNS) and priv.ModuleNS("AuctionHouse") or priv
 local Browse = {}
 ns.Browse = Browse
 

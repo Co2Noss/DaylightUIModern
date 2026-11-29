@@ -1,7 +1,7 @@
 -- Hide tutorial pop-ups: turns off the game's new-player tips.
 
-local _, ns = ...
-
+local _, priv = ...
+local ns = (type(priv) == "table" and priv.ModuleNS) and priv.ModuleNS("QoL") or priv
 local Tutorials = {}
 ns.Tutorials = Tutorials
 ns.features[#ns.features + 1] = Tutorials

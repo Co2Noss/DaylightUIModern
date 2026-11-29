@@ -3,7 +3,8 @@
 -- conversation on the right (Thread.lua). Opened from "Whispers" in the tab row,
 -- a conversation card's "All", or /dui whispers.
 
-local _, ns = ...
+local _, priv = ...
+local ns = (type(priv) == "table" and priv.ModuleNS) and priv.ModuleNS("Chat") or priv
 local DUI = DaylightUI
 local Style = DUI.Style
 local L = DUI.L

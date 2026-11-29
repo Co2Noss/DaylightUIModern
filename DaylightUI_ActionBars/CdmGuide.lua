@@ -6,7 +6,8 @@
 -- way the bags' stop waits for the bags. It opens by itself the first time
 -- the editor opens on an account with no layout yet; /cdm tour shows it again.
 
-local _, ns = ...
+local _, priv = ...
+local ns = (type(priv) == "table" and priv.ModuleNS) and priv.ModuleNS("ActionBars") or priv
 local DUI = DaylightUI
 local L = DUI.L
 

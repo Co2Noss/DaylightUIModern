@@ -8,7 +8,8 @@
 -- carries a unit addons may not touch turns everything on it forbidden for good,
 -- so an addon frame left on it would be unusable from then on.
 
-local _, ns = ...
+local _, priv = ...
+local ns = (type(priv) == "table" and priv.ModuleNS) and priv.ModuleNS("Nameplates") or priv
 local DUI = DaylightUI
 local isSecret = DUI.IsSecret
 local Report = DUI.PlateReport

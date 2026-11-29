@@ -7,7 +7,8 @@
 -- Never in combat, never with General's Motion off, and never when anything
 -- on it is secret (its spots can't be read then): it just goes, as before.
 
-local _, ns = ...
+local _, priv = ...
+local ns = (type(priv) == "table" and priv.ModuleNS) and priv.ModuleNS("Tooltip") or priv
 local DUI = DaylightUI
 local Style = DUI.Style
 local isSecret = DUI.IsSecret

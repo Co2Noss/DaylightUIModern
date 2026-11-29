@@ -8,7 +8,8 @@
 -- or another bag slot); anything else is left to the game. So is a plain bag at
 -- least as big as the old one: the game swaps it and carries the items over.
 
-local _, ns = ...
+local _, priv = ...
+local ns = (type(priv) == "table" and priv.ModuleNS) and priv.ModuleNS("Bags") or priv
 local DUI = DaylightUI
 local L = DUI.L
 

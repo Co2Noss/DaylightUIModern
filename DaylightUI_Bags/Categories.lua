@@ -13,7 +13,8 @@
 -- (key -> true), pins (item ID -> key), removedGroups (built-in key -> true,
 -- see Cat.Delete), recentMinutes.
 
-local _, ns = ...
+local _, priv = ...
+local ns = (type(priv) == "table" and priv.ModuleNS) and priv.ModuleNS("Bags") or priv
 local DUI = DaylightUI
 local L = DUI.L
 

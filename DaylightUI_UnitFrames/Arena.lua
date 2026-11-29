@@ -6,7 +6,8 @@
 -- unit and the game's unit watch, so it shows while the carrier exists and
 -- clicks target them even in combat. Right-click sets focus, like the game's.
 
-local _, ns = ...
+local _, priv = ...
+local ns = (type(priv) == "table" and priv.ModuleNS) and priv.ModuleNS("UnitFrames") or priv
 local DUI = DaylightUI
 local UF = ns.UF
 

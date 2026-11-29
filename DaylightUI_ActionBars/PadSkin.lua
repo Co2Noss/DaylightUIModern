@@ -8,7 +8,8 @@
 -- GamepadActionBarStyleUtil, a plain table of functions that all of that passes
 -- through (allowed in tests/guards_allow.lua).
 
-local _, ns = ...
+local _, priv = ...
+local ns = (type(priv) == "table" and priv.ModuleNS) and priv.ModuleNS("ActionBars") or priv
 local DUI = DaylightUI
 
 local PadSkin = {}

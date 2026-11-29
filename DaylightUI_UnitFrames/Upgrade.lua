@@ -5,7 +5,8 @@
 -- one done) and handles full and sparse tables alike, since a saved profile
 -- only keeps what differs from the defaults.
 
-local _, ns = ...
+local _, priv = ...
+local ns = (type(priv) == "table" and priv.ModuleNS) and priv.ModuleNS("UnitFrames") or priv
 local DUI = DaylightUI
 
 ns.UPGRADE_STEPS = {}

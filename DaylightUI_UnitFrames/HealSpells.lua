@@ -27,8 +27,8 @@
 --                Blessings; one family holds both single and group versions).
 --                Shown from any caster (HELPFUL) and counts down its last minute.
 
-local _, ns = ...
-
+local _, priv = ...
+local ns = (type(priv) == "table" and priv.ModuleNS) and priv.ModuleNS("UnitFrames") or priv
 local HealSpells = {}
 ns.HealSpells = HealSpells
 

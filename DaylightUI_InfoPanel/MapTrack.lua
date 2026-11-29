@@ -4,7 +4,8 @@
 -- and the game turns them off at every login. Daylight UI sets them from the
 -- minimap page's switches after each loading screen and whenever those change.
 
-local _, ns = ...
+local _, priv = ...
+local ns = (type(priv) == "table" and priv.ModuleNS) and priv.ModuleNS("InfoPanel") or priv
 local DUI = DaylightUI
 
 local Track = {}

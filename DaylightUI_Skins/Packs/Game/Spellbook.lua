@@ -2,7 +2,8 @@
 -- who pick it over Daylight UI's (Win.Swap), and for the times Daylight UI's lends
 -- it out (an inspected tree, the spec tab). Never walked while Daylight UI's covers it.
 
-local _, ns = ...
+local _, priv = ...
+local ns = (type(priv) == "table" and priv.ModuleNS) and priv.ModuleNS("Skins") or priv
 local Engine = ns.Engine
 
 local function covered()

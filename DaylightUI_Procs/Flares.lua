@@ -5,7 +5,8 @@
 -- animation with an animation group, so nothing runs Lua every frame while it
 -- just sits there.
 
-local _, ns = ...
+local _, priv = ...
+local ns = (type(priv) == "table" and priv.ModuleNS) and priv.ModuleNS("Procs") or priv
 local DUI = DaylightUI
 local L = DUI.L
 local Style, Motion = DUI.Style, DUI.Motion

@@ -8,6 +8,18 @@ _G.DaylightUI = DUI
 
 DUI.ADDON_NAME = ADDON_NAME
 
+-- Private tables for embedded DaylightUI_* modules (one AddOns folder). Each
+-- module file calls ModuleNS("ActionBars") instead of using a separate addon ns.
+DUI._moduleNS = DUI._moduleNS or {}
+function DUI.ModuleNS(key)
+    local t = DUI._moduleNS[key]
+    if not t then
+        t = {}
+        DUI._moduleNS[key] = t
+    end
+    return t
+end
+
 -- What the core files define. If one is missing at login (an update caught
 -- halfway) a single line is printed. tests/test_guards.lua keeps this in sync.
 DUI.CORE_PARTS = { "DB", "Pixel", "Style", "Tips", "GameFonts", "DamageText", "Motion", "Sound", "Pad", "Media", "Health", "Weapons", "Threat", "Interrupt", "Spots", "Dots", "PrivateAuras", "Taint", "BugReport", "PlateReport", "Gradients", "BarFx", "Movers",
@@ -826,6 +838,17 @@ end
 
 function DUI.EnableModule(mod)
     if mod.enabled then return end
+    -- Embedded suite (no separate DaylightUI_* addon): character.embedded == false skips.
+    local P = DUI.InstallerPages
+    if P and P.MODULES and P.EmbeddedOn then
+        for _, m in ipairs(P.MODULES) do
+            if m.name == mod.name then
+                local separate = C_AddOns and C_AddOns.DoesAddOnExist and C_AddOns.DoesAddOnExist(m.addon)
+                if not separate and not P.EmbeddedOn(m.addon) then return end
+                break
+            end
+        end
+    end
     if mod.ns and mod.parts then
         local missing = DUI.MissingParts(mod.ns, mod.parts)
         if #missing > 0 then return restartLine(mod.label or mod.name, missing) end

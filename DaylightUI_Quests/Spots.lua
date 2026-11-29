@@ -10,8 +10,8 @@
 -- A quest's objectives line up with the log's by type and order: the k-th
 -- "monster" line in the log is the k-th creature objective, and so on.
 
-local _, ns = ...
-
+local _, priv = ...
+local ns = (type(priv) == "table" and priv.ModuleNS) and priv.ModuleNS("Quests") or priv
 local Spots = {
     CONTRACT = 1,
     -- QuestieDB's objective groups (QuestDB.objectives): creature, object, item,

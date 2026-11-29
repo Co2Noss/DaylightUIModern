@@ -4,7 +4,8 @@
 -- ("quest:123"), never where it is, so a block keeps its frame while it moves.
 -- Pure: text heights come from measure().
 
-local _, ns = ...
+local _, priv = ...
+local ns = (type(priv) == "table" and priv.ModuleNS) and priv.ModuleNS("Quests") or priv
 local secret = DaylightUI.IsSecret
 local L = DaylightUI.L
 

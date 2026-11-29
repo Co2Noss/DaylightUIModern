@@ -25,7 +25,8 @@
 -- * Floating, fading, the resize grip, history and Copy come from Chat.lua, with
 --   the box's message list in place of the game's window.
 
-local _, ns = ...
+local _, priv = ...
+local ns = (type(priv) == "table" and priv.ModuleNS) and priv.ModuleNS("Chat") or priv
 local DUI = DaylightUI
 local secret = DUI.IsSecret
 local Style = DUI.Style
@@ -259,7 +260,7 @@ end
 local function noteText(n)
     local L = DUI.L
     local words = n == 1 and L["1 spam line hidden"] or string.format(L["%d spam lines hidden"], n)
-    return DUI.Win.Parts.Hex(Style.INK.LABEL) .. words .. " Â· |r"
+    return DUI.Win.Parts.Hex(Style.INK.LABEL) .. words .. " · |r"
         .. DUI.Win.Parts.Hex({ Style.Accent() }) .. "|H" .. ns.Extras.LINK .. ":spam:all|h" .. L["show"] .. "|h|r"
 end
 

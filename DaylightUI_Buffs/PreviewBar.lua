@@ -3,7 +3,8 @@
 -- the client uses for the live bar, so the categorized look can be judged
 -- without a raid. The live bar is hidden underneath while it shows.
 
-local _, BL = ...
+local _, priv = ...
+local BL = (type(priv) == "table" and priv.ModuleNS) and priv.ModuleNS("Buffs") or priv
 local DUI = DaylightUI
 local L = DUI.L
 

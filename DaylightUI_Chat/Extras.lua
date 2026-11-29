@@ -10,7 +10,8 @@
 -- * Group finding: role words in "LF2M need a healer" lines get the game's role
 --   icon, and "whisper" and "invite" links are added after the line.
 
-local _, ns = ...
+local _, priv = ...
+local ns = (type(priv) == "table" and priv.ModuleNS) and priv.ModuleNS("Chat") or priv
 local DUI = DaylightUI
 local isSecret = DUI.IsSecret
 local Style = DUI.Style

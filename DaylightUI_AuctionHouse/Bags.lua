@@ -20,8 +20,8 @@
 -- on the first ask after BAG_UPDATE_DELAYED (the game's "the bags settled"),
 -- never on the event itself: nothing runs while nobody is looking.
 
-local _, ns = ...
-
+local _, priv = ...
+local ns = (type(priv) == "table" and priv.ModuleNS) and priv.ModuleNS("AuctionHouse") or priv
 local Bags = {}
 ns.Bags = Bags
 

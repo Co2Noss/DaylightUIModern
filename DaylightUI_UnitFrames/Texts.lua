@@ -9,7 +9,8 @@
 -- secrets are never compared. A part whose answer is secret (AFK under chat
 -- lockdown, the raid group under restrictions) shows nothing.
 
-local _, ns = ...
+local _, priv = ...
+local ns = (type(priv) == "table" and priv.ModuleNS) and priv.ModuleNS("UnitFrames") or priv
 local DUI = DaylightUI
 local Style, Spots = DUI.Style, ns.Spots
 local INK = Style.INK

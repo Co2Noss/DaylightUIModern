@@ -2,7 +2,8 @@
 -- slides out from beside the whisper tiles (Tiles.lua). Clicking a tile toggles
 -- it, Escape tucks it away, "All" opens the hub (Hub.lua).
 
-local _, ns = ...
+local _, priv = ...
+local ns = (type(priv) == "table" and priv.ModuleNS) and priv.ModuleNS("Chat") or priv
 local DUI = DaylightUI
 local Style = DUI.Style
 local L = DUI.L

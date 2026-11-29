@@ -2,7 +2,8 @@
 -- holding only what differs from that proc's default, so a default changed in
 -- a later version reaches everyone who never touched it.
 
-local _, ns = ...
+local _, priv = ...
+local ns = (type(priv) == "table" and priv.ModuleNS) and priv.ModuleNS("Procs") or priv
 local DUI = DaylightUI
 local Style = DUI.Style
 

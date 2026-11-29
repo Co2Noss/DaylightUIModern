@@ -7,7 +7,8 @@
 -- "Name-Realm" from another. Only plain values are kept; a secret name or
 -- level (enemies in a PvP match) is skipped.
 
-local _, ns = ...
+local _, priv = ...
+local ns = (type(priv) == "table" and priv.ModuleNS) and priv.ModuleNS("Chat") or priv
 local DUI = DaylightUI
 local secret = DUI.IsSecret
 

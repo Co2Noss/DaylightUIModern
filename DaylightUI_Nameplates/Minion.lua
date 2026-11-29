@@ -4,7 +4,8 @@
 -- In battlegrounds the game hides a minion's name and type, so there every minion
 -- gets the badge with a game-drawn portrait and an enemy-colored ring.
 
-local _, ns = ...
+local _, priv = ...
+local ns = (type(priv) == "table" and priv.ModuleNS) and priv.ModuleNS("Nameplates") or priv
 local DUI = DaylightUI
 local Style = DUI.Style
 

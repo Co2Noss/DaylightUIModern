@@ -8,7 +8,8 @@
 -- off it just shows. A style change (Daylight, Ribbon) uses the same arrival so
 -- the new shape doesn't jump in (Units.lua, ns.Refresh).
 
-local _, ns = ...
+local _, priv = ...
+local ns = (type(priv) == "table" and priv.ModuleNS) and priv.ModuleNS("UnitFrames") or priv
 local DUI = DaylightUI
 local Motion = DUI.Motion
 local Style = DUI.Style

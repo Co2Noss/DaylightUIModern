@@ -2,7 +2,8 @@
 -- proc it watches, by class. Spell ids are lowest rank first; the highest rank
 -- the player knows is the one read.
 
-local _, ns = ...
+local _, priv = ...
+local ns = (type(priv) == "table" and priv.ModuleNS) and priv.ModuleNS("Procs") or priv
 local DUI = DaylightUI
 local L = DUI.L
 

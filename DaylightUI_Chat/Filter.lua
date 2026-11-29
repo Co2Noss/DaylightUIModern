@@ -10,7 +10,8 @@
 -- back to the old name.
 -- Opened from a tab's right-click "Channels" and for each new tab.
 
-local _, ns = ...
+local _, priv = ...
+local ns = (type(priv) == "table" and priv.ModuleNS) and priv.ModuleNS("Chat") or priv
 local DUI = DaylightUI
 local Style = DUI.Style
 local L = DUI.L

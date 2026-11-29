@@ -4,8 +4,8 @@
 -- addon switched off it's never set, and the profession window shows no
 -- profit. "AuctionPricesChanged" tells the rest when prices move.
 
-local _, ns = ...
-
+local _, priv = ...
+local ns = (type(priv) == "table" and priv.ModuleNS) and priv.ModuleNS("AuctionHouse") or priv
 local Bridge = {}
 ns.Bridge = Bridge
 

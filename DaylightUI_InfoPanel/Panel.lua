@@ -6,7 +6,8 @@
 -- bottom or up over its top (Panel.Side). A tab on that edge toggles it, its
 -- group/combat options can hide it, and it can be detached into its own window.
 
-local _, ns = ...
+local _, priv = ...
+local ns = (type(priv) == "table" and priv.ModuleNS) and priv.ModuleNS("InfoPanel") or priv
 local DUI = DaylightUI
 local Style, Pixel = DUI.Style, DUI.Pixel
 

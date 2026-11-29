@@ -11,7 +11,8 @@
 -- While the game blocks addon chat (boss fights, Mythic+), recall pauses and
 -- says so once.
 
-local _, ns = ...
+local _, priv = ...
+local ns = (type(priv) == "table" and priv.ModuleNS) and priv.ModuleNS("Chat") or priv
 local secret = DaylightUI.IsSecret
 
 local Recall = {}

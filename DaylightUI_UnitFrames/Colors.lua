@@ -17,7 +17,8 @@
 -- white or the unit's color.
 -- The text formats and the health gradient come from the core (Health.lua).
 
-local _, ns = ...
+local _, priv = ...
+local ns = (type(priv) == "table" and priv.ModuleNS) and priv.ModuleNS("UnitFrames") or priv
 local DUI = DaylightUI
 local Style, Health = DUI.Style, DUI.Health
 local UF = ns.UF

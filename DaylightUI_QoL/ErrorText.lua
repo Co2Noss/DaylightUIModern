@@ -8,7 +8,8 @@
 -- their own handling. The rest is drawn here with the sound the game would have
 -- played. Lines added another way (SYSMSG, other addons) stay the game's.
 
-local _, ns = ...
+local _, priv = ...
+local ns = (type(priv) == "table" and priv.ModuleNS) and priv.ModuleNS("QoL") or priv
 local DUI = DaylightUI
 local secret = DUI.IsSecret
 local L = DUI.L

@@ -5,7 +5,8 @@
 -- (Hide.Movers). If never moved it stays where Edit Mode put it, unless its
 -- <key>Corner setting (used by the presets' micro menu) starts it in the bottom-right.
 
-local _, ns = ...
+local _, priv = ...
+local ns = (type(priv) == "table" and priv.ModuleNS) and priv.ModuleNS("ActionBars") or priv
 local DUI = DaylightUI
 
 local Hide = {}

@@ -13,7 +13,8 @@
 -- in the clicked row's slot (SetMultiCastSpell), opened by a secure snippet so
 -- it works in a fight.
 
-local _, ns = ...
+local _, priv = ...
+local ns = (type(priv) == "table" and priv.ModuleNS) and priv.ModuleNS("ActionBars") or priv
 local DUI = DaylightUI
 
 local Sets = {}

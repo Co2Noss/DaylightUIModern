@@ -27,8 +27,8 @@
 -- counted: scanning again wouldn't help). The AH closing part way throws
 -- everything away: half a scan prices nothing.
 
-local _, ns = ...
-
+local _, priv = ...
+local ns = (type(priv) == "table" and priv.ModuleNS) and priv.ModuleNS("AuctionHouse") or priv
 local Replicate = {}
 ns.Replicate = Replicate
 

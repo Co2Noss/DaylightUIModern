@@ -1,7 +1,8 @@
 -- Collections pack: collections, achievements, the dungeon journal and the
 -- dressing room. Each is Engine.Window plus whatever is unique to it.
 
-local _, ns = ...
+local _, priv = ...
+local ns = (type(priv) == "table" and priv.ModuleNS) and priv.ModuleNS("Skins") or priv
 local DUI = DaylightUI
 local isSecret = DUI.IsSecret
 local Engine = ns.Engine

@@ -13,7 +13,8 @@
 -- facing (GetPlayerFacing: 0 = north, increasing counterclockwise, same as
 -- SetRotation).
 
-local _, ns = ...
+local _, priv = ...
+local ns = (type(priv) == "table" and priv.ModuleNS) and priv.ModuleNS("Quests") or priv
 local DUI = DaylightUI
 local secret = DUI.IsSecret
 local Style, Motion = DUI.Style, DUI.Motion

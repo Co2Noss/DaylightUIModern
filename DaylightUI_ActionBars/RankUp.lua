@@ -5,7 +5,8 @@
 -- only (placing an action is protected), and never while something is on the
 -- cursor. Controlled by the `rankUp` setting (on by default).
 
-local _, ns = ...
+local _, priv = ...
+local ns = (type(priv) == "table" and priv.ModuleNS) and priv.ModuleNS("ActionBars") or priv
 local DUI = DaylightUI
 
 local RU = {}

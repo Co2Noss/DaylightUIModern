@@ -7,7 +7,8 @@
 -- centered on the top edge (or middle, or bottom; settings.timePos) and the
 -- count in the bottom-right corner, all in DaylightUI's font.
 
-local _, BL = ...
+local _, priv = ...
+local BL = (type(priv) == "table" and priv.ModuleNS) and priv.ModuleNS("Buffs") or priv
 local DUI = DaylightUI
 local L = DUI.L
 local Style, Pixel = DUI.Style, DUI.Pixel

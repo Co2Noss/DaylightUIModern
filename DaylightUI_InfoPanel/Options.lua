@@ -1,7 +1,7 @@
 -- Info panel options, one tab per page.
 
-local _, ns = ...
-
+local _, priv = ...
+local ns = (type(priv) == "table" and priv.ModuleNS) and priv.ModuleNS("InfoPanel") or priv
 local function off(key) return function(get) return get(key) ~= true end end
 -- The separate reputation bar takes the experience bar's texture and font.
 local function noBars(get) return get("xp.enabled") ~= true and get("rep.enabled") ~= true end

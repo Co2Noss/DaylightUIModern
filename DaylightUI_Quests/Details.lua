@@ -4,7 +4,8 @@
 -- that an addon click would taint. Click the card, press Escape or pick Quest
 -- details again to close it.
 
-local _, ns = ...
+local _, priv = ...
+local ns = (type(priv) == "table" and priv.ModuleNS) and priv.ModuleNS("Quests") or priv
 local DUI = DaylightUI
 local isSecret = DUI.IsSecret
 local L = DUI.L

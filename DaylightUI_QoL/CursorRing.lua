@@ -10,7 +10,8 @@
 --
 -- The OnUpdate only runs while the ring is shown. The frame takes no mouse input.
 
-local _, ns = ...
+local _, priv = ...
+local ns = (type(priv) == "table" and priv.ModuleNS) and priv.ModuleNS("QoL") or priv
 local DUI = DaylightUI
 local secret = DUI.IsSecret
 local Style, Motion = DUI.Style, DUI.Motion

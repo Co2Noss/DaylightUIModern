@@ -7,7 +7,8 @@
 -- are lines with a Battle.net name, which can't be shown again after a reload.
 -- The combat log keeps its own history.
 
-local _, ns = ...
+local _, priv = ...
+local ns = (type(priv) == "table" and priv.ModuleNS) and priv.ModuleNS("Chat") or priv
 local DUI = DaylightUI
 local secret = DUI.IsSecret
 local L = DUI.L

@@ -1,7 +1,7 @@
 -- The chat options page, as data.
 
-local _, ns = ...
-
+local _, priv = ...
+local ns = (type(priv) == "table" and priv.ModuleNS) and priv.ModuleNS("Chat") or priv
 local matching = function(get) return get("matchInfo") == true end
 -- Classic is also what shows with the game's controller UI on (Box.On).
 local classicStyle = function(get) return get("style") == "classic" or DaylightUI.Pad.On() end

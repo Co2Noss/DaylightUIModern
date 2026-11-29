@@ -7,7 +7,8 @@
 -- reads. Every button is set up by the same builder as the other frames, the
 -- first time it gets a member.
 
-local _, ns = ...
+local _, priv = ...
+local ns = (type(priv) == "table" and priv.ModuleNS) and priv.ModuleNS("UnitFrames") or priv
 local DUI = DaylightUI
 local UF, Style, Pixel = ns.UF, DUI.Style, DUI.Pixel
 local GP = ns.GroupParts

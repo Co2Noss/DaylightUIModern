@@ -16,7 +16,8 @@
 -- way (the game's two rows left a tall header and cut off the quest journal's
 -- search). It never sets the window size in that case.
 
-local _, ns = ...
+local _, priv = ...
+local ns = (type(priv) == "table" and priv.ModuleNS) and priv.ModuleNS("Skins") or priv
 local DUI = DaylightUI
 
 local MapMove = {}

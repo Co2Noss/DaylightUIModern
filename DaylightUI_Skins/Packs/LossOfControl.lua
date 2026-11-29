@@ -13,7 +13,8 @@
 -- This is fight information: it shows the instant the game's does, with FAST
 -- motion that starts immediately.
 
-local _, ns = ...
+local _, priv = ...
+local ns = (type(priv) == "table" and priv.ModuleNS) and priv.ModuleNS("Skins") or priv
 local DUI = DaylightUI
 local Engine = ns.Engine
 local Style, Pixel, Motion = DUI.Style, DUI.Pixel, DUI.Motion

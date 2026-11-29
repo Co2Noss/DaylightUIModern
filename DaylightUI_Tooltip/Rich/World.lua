@@ -8,7 +8,8 @@
 -- creature is the fight pill (Rich.Build); with its lines secret (a dungeon)
 -- its card comes from the unit alone.
 
-local _, ns = ...
+local _, priv = ...
+local ns = (type(priv) == "table" and priv.ModuleNS) and priv.ModuleNS("Tooltip") or priv
 local DUI = DaylightUI
 local Style = DUI.Style
 local isSecret = DUI.IsSecret
@@ -294,7 +295,7 @@ function World.ReadMob(lines, own, level)
             r.tags[#r.tags + 1] = { t, World.Ink(line.hasLC and line.lc or nil) }
             r.taken[i] = true
         elseif levelAt and i < levelAt and t and not line.right then
-            r.sub = r.sub and (r.sub .. L[" Â· "] .. t) or t
+            r.sub = r.sub and (r.sub .. L[" · "] .. t) or t
             r.taken[i] = true
         elseif (line.left or line.right) and not ns.Rich.QuestLine(lines, i, own) then
             r.facts[#r.facts + 1] = i

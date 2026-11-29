@@ -10,7 +10,8 @@
 -- inside one special bag (only its own item type fits), and bags the player
 -- told the game to skip during cleanup are skipped here too.
 
-local _, ns = ...
+local _, priv = ...
+local ns = (type(priv) == "table" and priv.ModuleNS) and priv.ModuleNS("Bags") or priv
 local DUI = DaylightUI
 local L = DUI.L
 

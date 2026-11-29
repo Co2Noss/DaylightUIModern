@@ -1,7 +1,7 @@
 -- Faster looting: when auto loot applies, grab every slot at once.
 
-local _, ns = ...
-
+local _, priv = ...
+local ns = (type(priv) == "table" and priv.ModuleNS) and priv.ModuleNS("QoL") or priv
 local Loot = {}
 ns.Loot = Loot
 ns.features[#ns.features + 1] = Loot

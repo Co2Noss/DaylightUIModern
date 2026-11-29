@@ -10,7 +10,8 @@
 -- and level table are only read. A map change is noticed from the game's
 -- "MapCanvas.MapSet" callback.
 
-local _, ns = ...
+local _, priv = ...
+local ns = (type(priv) == "table" and priv.ModuleNS) and priv.ModuleNS("Skins") or priv
 local DUI = DaylightUI
 
 local Reveal = {}

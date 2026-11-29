@@ -4,7 +4,8 @@
 -- a finished objective's sheen) only plays on its own line. Frames are pooled per
 -- kind; a freed frame releases all its lines so it comes back clean for another key.
 
-local _, ns = ...
+local _, priv = ...
+local ns = (type(priv) == "table" and priv.ModuleNS) and priv.ModuleNS("Quests") or priv
 local DUI = DaylightUI
 local Style = DUI.Style
 local Layout, Look = ns.Layout, ns.Look

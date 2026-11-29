@@ -1149,25 +1149,30 @@ local function applyExtras()
 end
 
 -- Turns modules (and clashing addons) on or off for this character where
--- something changed. True if anything did.
+-- something changed. True if anything did. Embedded suite modules (one
+-- AddOns folder) use character.embedded instead of EnableAddOn/DisableAddOn.
 local function applyModules(flow)
     local api = C_AddOns
-    if not (api and api.EnableAddOn and api.DisableAddOn) then return false end
     local P = DUI.InstallerPages
     local me = P.Character()
-    if not me then return false end
     local changed = false
     for _, m in ipairs(P.MODULES) do
         local want = flow.modules[m.addon]
         if want ~= nil and want ~= P.AddonOn(m.addon) then
-            if want then api.EnableAddOn(m.addon, me) else api.DisableAddOn(m.addon, me) end
-            changed = true
+            if not (C_AddOns and C_AddOns.DoesAddOnExist and C_AddOns.DoesAddOnExist(m.addon)) then
+                if P.SetEmbedded(m.addon, want) then changed = true end
+            elseif me and api and api.EnableAddOn and api.DisableAddOn then
+                if want then api.EnableAddOn(m.addon, me) else api.DisableAddOn(m.addon, me) end
+                changed = true
+            end
         end
     end
-    for _, c in ipairs(P.Clashes()) do
-        if P.ClashWhole(c) and Installer.ClashTakesOver(c) and P.AddonOn(c.addon) then
-            api.DisableAddOn(c.addon, me)
-            changed = true
+    if me and api and api.DisableAddOn then
+        for _, c in ipairs(P.Clashes()) do
+            if P.ClashWhole(c) and Installer.ClashTakesOver(c) and P.AddonOn(c.addon) then
+                api.DisableAddOn(c.addon, me)
+                changed = true
+            end
         end
     end
     return changed

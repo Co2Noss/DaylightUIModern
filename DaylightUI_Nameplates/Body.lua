@@ -8,7 +8,8 @@
 -- the rounded corners are quarter discs. Only the bar fill keeps a mask, for its
 -- angled moving edge (Style.AngleFill), and one more when its left end is angled.
 
-local _, ns = ...
+local _, priv = ...
+local ns = (type(priv) == "table" and priv.ModuleNS) and priv.ModuleNS("Nameplates") or priv
 local DUI = DaylightUI
 local Style, Pixel = DUI.Style, DUI.Pixel
 

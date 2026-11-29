@@ -3,7 +3,8 @@
 -- The game re-anchors these frames during its layout passes, so each one is
 -- put back the frame after (see pin).
 
-local _, ns = ...
+local _, priv = ...
+local ns = (type(priv) == "table" and priv.ModuleNS) and priv.ModuleNS("InfoPanel") or priv
 local DUI = DaylightUI
 local isSecret = DUI.IsSecret
 local L = DUI.L

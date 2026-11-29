@@ -1,7 +1,7 @@
 -- Default settings for the window skins: which packs are on.
 
-local _, ns = ...
-
+local _, priv = ...
+local ns = (type(priv) == "table" and priv.ModuleNS) and priv.ModuleNS("Skins") or priv
 ns.DEFAULTS = {
     packs = { npc = true, social = true, collections = true, system = true },
     frameStyle = DaylightUI.Style.LookDefaults(), -- borders, shadows and background, or General's (Style.LookOf)

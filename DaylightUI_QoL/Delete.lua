@@ -1,7 +1,7 @@
 -- Fills in "DELETE" when you destroy a good item. The player still presses the button.
 
-local _, ns = ...
-
+local _, priv = ...
+local ns = (type(priv) == "table" and priv.ModuleNS) and priv.ModuleNS("QoL") or priv
 local Delete = {}
 ns.Delete = Delete
 ns.features[#ns.features + 1] = Delete

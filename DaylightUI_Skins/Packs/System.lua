@@ -5,7 +5,8 @@
 -- Deliberately left as the game draws them: the settings panel and the
 -- dungeon-ready dialog.
 
-local _, ns = ...
+local _, priv = ...
+local ns = (type(priv) == "table" and priv.ModuleNS) and priv.ModuleNS("Skins") or priv
 local DUI = DaylightUI
 local isSecret = DUI.IsSecret
 local Engine = ns.Engine
@@ -334,7 +335,7 @@ function LootRoll.Sub(slot, bop)
     local Style, L = DUI.Style, DUI.L
     local Parts = DUI.Win and DUI.Win.Parts
     local bopText = Parts and (Parts.Hex(Style.INK.WARN) .. L["BoP"] .. "|r") or L["BoP"]
-    return slot and (slot .. "  Â·  " .. bopText) or bopText
+    return slot and (slot .. "  ·  " .. bopText) or bopText
 end
 
 -- Timer colors: the accent pair, or the warn color's pair near the end.

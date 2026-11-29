@@ -9,7 +9,8 @@
 -- protected in a fight). With "Raid buffs at the cursor" the raid buffs you
 -- give ride the mouse on plain frames instead, and can't be clicked.
 
-local _, BL = ...
+local _, priv = ...
+local BL = (type(priv) == "table" and priv.ModuleNS) and priv.ModuleNS("Buffs") or priv
 local DUI = DaylightUI
 local L = DUI.L
 local Style, Motion = DUI.Style, DUI.Motion

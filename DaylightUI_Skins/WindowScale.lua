@@ -9,7 +9,8 @@
 -- replaced. Reapplied after the game lays out its panels, since
 -- UpdateUIPanelPositions may shrink a big one to fit the screen.
 
-local _, ns = ...
+local _, priv = ...
+local ns = (type(priv) == "table" and priv.ModuleNS) and priv.ModuleNS("Skins") or priv
 local DUI = DaylightUI
 
 local Scale = {}

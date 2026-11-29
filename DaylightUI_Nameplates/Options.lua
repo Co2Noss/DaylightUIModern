@@ -1,7 +1,7 @@
 -- The nameplates' options, as data: one tab per page.
 
-local _, ns = ...
-
+local _, priv = ...
+local ns = (type(priv) == "table" and priv.ModuleNS) and priv.ModuleNS("Nameplates") or priv
 local function off(key) return function(get) return get(key) ~= true end end
 -- The guild and job lines sit under the name, so they go with it on enemy plates.
 local function namesOff(get) return get("showName") == false end

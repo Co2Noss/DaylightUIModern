@@ -1998,6 +1998,9 @@ end
 
 -- Installed, enabled for this character and not loaded yet.
 local function skinsComing()
+    if skinsReady() then return false end
+    -- Embedded in DaylightUI.toc: skins files share this addon; wait for Login.
+    if DUI._moduleNS and DUI._moduleNS.Skins then return true end
     local api = C_AddOns
     if type(api) ~= "table" then return false end
     if api.IsAddOnLoaded and api.IsAddOnLoaded(SKINS_ADDON) then return false end

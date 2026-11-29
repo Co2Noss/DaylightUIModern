@@ -3,7 +3,8 @@
 -- game's, when a player picks them instead, are in Packs/Game. Each is
 -- Engine.Window plus anything unique to it.
 
-local _, ns = ...
+local _, priv = ...
+local ns = (type(priv) == "table" and priv.ModuleNS) and priv.ModuleNS("Skins") or priv
 local DUI = DaylightUI
 local Engine = ns.Engine
 

@@ -2,7 +2,8 @@
 -- tables. Every value that comes back from the client passes through the
 -- secret guard, so a restricted field is simply absent.
 
-local _, BL = ...
+local _, priv = ...
+local BL = (type(priv) == "table" and priv.ModuleNS) and priv.ModuleNS("Buffs") or priv
 local DUI = DaylightUI
 
 local Auras = {}

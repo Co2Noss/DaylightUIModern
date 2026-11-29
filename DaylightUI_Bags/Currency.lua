@@ -3,7 +3,8 @@
 -- Each one takes the clicks the game's backpack currencies take: a click opens
 -- the Currency page, Shift-click links it while typing, else stops tracking it.
 
-local _, ns = ...
+local _, priv = ...
+local ns = (type(priv) == "table" and priv.ModuleNS) and priv.ModuleNS("Bags") or priv
 local DUI = DaylightUI
 local L = DUI.L
 local Style = DUI.Style

@@ -1,6 +1,8 @@
 -- Auto repair at vendors that can repair. Uses guild funds first when that
 -- option is on and the guild allows it.
-local ADDON, ns = ...
+local _, priv = ...
+local ADDON = "DaylightUI_Bags"
+local ns = (type(priv) == "table" and priv.ModuleNS) and priv.ModuleNS("Bags") or priv
 local DUI = DaylightUI
 local L = DUI.L
 

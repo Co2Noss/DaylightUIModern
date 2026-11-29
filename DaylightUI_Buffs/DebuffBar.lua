@@ -2,7 +2,7 @@
 -- machinery as the buff bar with its own settings scope; no categories.
 -- Its first row sits on the info panel's bottom edge and slides with it.
 
-local _, BL = ...
-
+local _, priv = ...
+local BL = (type(priv) == "table" and priv.ModuleNS) and priv.ModuleNS("Buffs") or priv
 BL.DebuffBar = BL.CreateBar({ scope = "debuff", frameName = "DaylightUIDebuffs", label = "Debuffs", moverKey = "buffs.debuff",
     default = { "TOPRIGHT", BL.DEBUFF_ANCHOR, "TOPRIGHT", 0, 0 } })

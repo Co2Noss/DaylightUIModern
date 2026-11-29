@@ -6,7 +6,8 @@
 -- red. It only fills at max points, so the row reads as full at a glance
 -- without comparing the count.
 
-local _, ns = ...
+local _, priv = ...
+local ns = (type(priv) == "table" and priv.ModuleNS) and priv.ModuleNS("UnitFrames") or priv
 local DUI = DaylightUI
 local Style, Pixel = DUI.Style, DUI.Pixel
 

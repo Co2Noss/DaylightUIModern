@@ -12,7 +12,8 @@
 -- default list entry by entry when the profile loads. Hiding a piece is its
 -- own Show setting, so a hidden piece keeps its place for when it comes back.
 
-local _, ns = ...
+local _, priv = ...
+local ns = (type(priv) == "table" and priv.ModuleNS) and priv.ModuleNS("Tooltip") or priv
 local DUI = DaylightUI
 
 local Layout = {}

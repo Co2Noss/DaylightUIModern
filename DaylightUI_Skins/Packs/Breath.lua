@@ -6,7 +6,8 @@
 -- while it's shown. Its place is the game's Edit Mode (Timer Bars), which unlock mode
 -- writes to (GameMovers.lua, Breath bar), so nothing here moves it.
 
-local _, ns = ...
+local _, priv = ...
+local ns = (type(priv) == "table" and priv.ModuleNS) and priv.ModuleNS("Skins") or priv
 local DUI = DaylightUI
 local Engine = ns.Engine
 local Style, Pixel = DUI.Style, DUI.Pixel

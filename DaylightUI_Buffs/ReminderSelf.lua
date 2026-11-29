@@ -4,7 +4,8 @@
 -- fight and outside PvP only, except the tracking, which is in a fight only.
 -- Absence only: a buff up counts however little time it has left.
 
-local _, BL = ...
+local _, priv = ...
+local BL = (type(priv) == "table" and priv.ModuleNS) and priv.ModuleNS("Buffs") or priv
 local DUI = DaylightUI
 local L = DUI.L
 

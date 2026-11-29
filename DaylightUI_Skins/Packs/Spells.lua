@@ -2,7 +2,8 @@
 -- Engine.Window plus its own art. The spellbook, talents and profession window
 -- have their own Daylight UI windows, so no skin here.
 
-local _, ns = ...
+local _, priv = ...
+local ns = (type(priv) == "table" and priv.ModuleNS) and priv.ModuleNS("Skins") or priv
 local Engine = ns.Engine
 
 

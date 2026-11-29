@@ -9,7 +9,8 @@
 -- The destination comes from a post-hook on the global TakeTaxiNode, or for a
 -- flight started by talking to the flight master, from Flight.TALKED.
 
-local _, ns = ...
+local _, priv = ...
+local ns = (type(priv) == "table" and priv.ModuleNS) and priv.ModuleNS("QoL") or priv
 local DUI = DaylightUI
 local L = DUI.L
 local Style, Motion = DUI.Style, DUI.Motion

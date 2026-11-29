@@ -17,7 +17,8 @@
 -- * Classic style still records whispers for the hub but doesn't count unread.
 -- * Notes: one short note per player, account-wide (DB.Root().whisperNotes).
 
-local _, ns = ...
+local _, priv = ...
+local ns = (type(priv) == "table" and priv.ModuleNS) and priv.ModuleNS("Chat") or priv
 local DUI = DaylightUI
 local secret = DUI.IsSecret
 local L = DUI.L

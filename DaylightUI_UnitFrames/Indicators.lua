@@ -20,7 +20,8 @@
 -- time through a formatter that stays blank until then, so it's correct in
 -- combat.
 
-local _, ns = ...
+local _, priv = ...
+local ns = (type(priv) == "table" and priv.ModuleNS) and priv.ModuleNS("UnitFrames") or priv
 local DUI = DaylightUI
 local Style, Pixel, Gradients = DUI.Style, DUI.Pixel, DUI.Gradients
 

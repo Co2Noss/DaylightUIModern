@@ -18,7 +18,8 @@
 -- The buttons wear the target auras' look (Widgets.lua): the edge is the
 -- category's color on buffs and the dispel type's on debuffs.
 
-local _, BL = ...
+local _, priv = ...
+local BL = (type(priv) == "table" and priv.ModuleNS) and priv.ModuleNS("Buffs") or priv
 local DUI = DaylightUI
 local isSecret = DUI.IsSecret
 local L = DUI.L

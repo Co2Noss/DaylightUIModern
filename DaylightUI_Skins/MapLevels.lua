@@ -9,7 +9,8 @@
 -- below, writes the name again with the range added, colored the way the game's
 -- own label colors it. Nothing else of the map is touched.
 
-local _, ns = ...
+local _, priv = ...
+local ns = (type(priv) == "table" and priv.ModuleNS) and priv.ModuleNS("Skins") or priv
 local DUI = DaylightUI
 
 local Levels = {}

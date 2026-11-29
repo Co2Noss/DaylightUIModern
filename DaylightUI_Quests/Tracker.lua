@@ -7,7 +7,8 @@
 -- turned in, untracked); one that appears because data arrived (login, a loading
 -- screen) just appears.
 
-local _, ns = ...
+local _, priv = ...
+local ns = (type(priv) == "table" and priv.ModuleNS) and priv.ModuleNS("Quests") or priv
 local DUI = DaylightUI
 local isSecret = DUI.IsSecret
 local Style = DUI.Style

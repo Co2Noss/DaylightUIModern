@@ -8,7 +8,8 @@
 -- under the minimap. Moving it in unlock mode saves a new spot; locking writes
 -- the layout and asks for a reload. Only its position and fade are changed.
 
-local _, ns = ...
+local _, priv = ...
+local ns = (type(priv) == "table" and priv.ModuleNS) and priv.ModuleNS("InfoPanel") or priv
 local DUI = DaylightUI
 local EditMode = DUI.EditMode
 

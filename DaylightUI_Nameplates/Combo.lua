@@ -6,7 +6,8 @@
 -- Each pip is a tiny bar spanning (i - 1, i), so it fills once the count reaches
 -- it and a secret count still draws.
 
-local _, ns = ...
+local _, priv = ...
+local ns = (type(priv) == "table" and priv.ModuleNS) and priv.ModuleNS("Nameplates") or priv
 local DUI = DaylightUI
 local isSecret = DUI.IsSecret
 local Style, Pixel = DUI.Style, DUI.Pixel

@@ -4,7 +4,8 @@
 -- by hand, then forms and stances). Each change is also written to the game's hidden
 -- bar 1, so a keybind (which presses its hidden button) casts what Daylight UI's button shows.
 
-local _, ns = ...
+local _, priv = ...
+local ns = (type(priv) == "table" and priv.ModuleNS) and priv.ModuleNS("ActionBars") or priv
 local DUI = DaylightUI
 local isSecret = DUI.IsSecret
 

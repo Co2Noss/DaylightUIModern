@@ -1,7 +1,7 @@
 -- Registers the tooltips with the DaylightUI core.
 
-local _, ns = ...
-
+local _, priv = ...
+local ns = (type(priv) == "table" and priv.ModuleNS) and priv.ModuleNS("Tooltip") or priv
 -- With PrettyTooltip drawing tooltips this module stands down, except for the
 -- health bar its panels borrow (Tip.BarOnly).
 local function off() return DaylightUI.PrettyAside.Draws() end

@@ -3,7 +3,8 @@
 -- game's own selling (using an item while a vendor is open), one item at a time
 -- with a short gap so the vendor never refuses a burst. Stops if the vendor closes.
 
-local _, ns = ...
+local _, priv = ...
+local ns = (type(priv) == "table" and priv.ModuleNS) and priv.ModuleNS("Bags") or priv
 local DUI = DaylightUI
 local isSecret = DUI.IsSecret
 local L = DUI.L

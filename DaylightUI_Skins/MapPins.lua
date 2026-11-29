@@ -13,7 +13,8 @@
 -- game's dungeon entrance level. The map's id, canvas and level table are only
 -- read. Pins keep their on-screen size as the map zooms.
 
-local _, ns = ...
+local _, priv = ...
+local ns = (type(priv) == "table" and priv.ModuleNS) and priv.ModuleNS("Skins") or priv
 local DUI = DaylightUI
 local L = DUI.L
 

@@ -1,7 +1,8 @@
 -- Default settings for the quest tracker. Sizes are in UI units. Colors are
 -- { r, g, b } and already softened (shown as-is).
 
-local _, ns = ...
+local _, priv = ...
+local ns = (type(priv) == "table" and priv.ModuleNS) and priv.ModuleNS("Quests") or priv
 local INK = DaylightUI.Style.INK
 -- copies a text color (Style.INK), since a saved color is written into its own table
 local function ink(c) return { c[1], c[2], c[3] } end

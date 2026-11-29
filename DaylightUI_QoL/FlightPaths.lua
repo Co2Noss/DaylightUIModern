@@ -2,8 +2,8 @@
 -- TaxiPathNode): each direct path's flying time in seconds, at the taxi
 -- speed of 30 yards a second. Keys are the two flight points' node ids.
 
-local _, ns = ...
-
+local _, priv = ...
+local ns = (type(priv) == "table" and priv.ModuleNS) and priv.ModuleNS("QoL") or priv
 ns.FlightPaths = {
     ["2>4"] = 78,
     ["2>5"] = 113,

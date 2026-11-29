@@ -50,8 +50,8 @@
 -- (nothing came back: a click the client blocked looks like this, it gives
 -- Daylight UI no result), "error". A purchase that was sent is never retried.
 
-local _, ns = ...
-
+local _, priv = ...
+local ns = (type(priv) == "table" and priv.ModuleNS) and priv.ModuleNS("AuctionHouse") or priv
 local Buy = {}
 ns.Buy = Buy
 

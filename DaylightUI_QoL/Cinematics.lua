@@ -1,6 +1,7 @@
 -- Skip cinematics: cutscenes and movies end at once, unless Shift is held.
 
-local _, ns = ...
+local _, priv = ...
+local ns = (type(priv) == "table" and priv.ModuleNS) and priv.ModuleNS("QoL") or priv
 local L = DaylightUI.L
 
 local Cinematics = {}

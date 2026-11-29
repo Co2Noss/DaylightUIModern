@@ -18,7 +18,8 @@
 -- nothing on a modified click, the same way the spellbook's cast rows leave
 -- Shift-click to link the spell.
 
-local _, ns = ...
+local _, priv = ...
+local ns = (type(priv) == "table" and priv.ModuleNS) and priv.ModuleNS("Bags") or priv
 local DUI = DaylightUI
 local L = DUI.L
 

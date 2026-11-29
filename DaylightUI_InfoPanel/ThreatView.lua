@@ -6,7 +6,8 @@
 -- shield mark. Against bosses the numbers are secret: drawn as-is, never
 -- compared, and there's no pull line.
 
-local _, ns = ...
+local _, priv = ...
+local ns = (type(priv) == "table" and priv.ModuleNS) and priv.ModuleNS("InfoPanel") or priv
 local DUI = DaylightUI
 local isSecret = DUI.IsSecret
 local L = DUI.L

@@ -12,7 +12,8 @@
 -- the parts showing now, and s.missing: parts showing with none of their
 -- settings on the page (the tests keep it empty).
 
-local _, ns = ...
+local _, priv = ...
+local ns = (type(priv) == "table" and priv.ModuleNS) and priv.ModuleNS("UnitFrames") or priv
 local DUI = DaylightUI
 local UF, Pixel, Auras = ns.UF, DUI.Pixel, ns.Auras
 

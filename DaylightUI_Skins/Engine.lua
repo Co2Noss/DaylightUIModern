@@ -8,7 +8,8 @@
 -- Skins for other addons go in Packs/Addons/<Name>.lua with thirdParty = true,
 -- pack "addons" and a switch registered through Engine.AddonSwitch.
 
-local _, ns = ...
+local _, priv = ...
+local ns = (type(priv) == "table" and priv.ModuleNS) and priv.ModuleNS("Skins") or priv
 local DUI = DaylightUI
 local isSecret = DUI.IsSecret
 local L = DUI.L

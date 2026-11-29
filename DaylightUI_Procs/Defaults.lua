@@ -1,8 +1,8 @@
 -- Default settings for Proc Alerts. Each proc's own look lives in `alerts`,
 -- keyed by proc, holding only what the player changed (Alerts.lua).
 
-local _, ns = ...
-
+local _, priv = ...
+local ns = (type(priv) == "table" and priv.ModuleNS) and priv.ModuleNS("Procs") or priv
 ns.DEFAULTS = {
     enabled = true,  -- the alerts at all
     scale = 1,       -- the size of every alert

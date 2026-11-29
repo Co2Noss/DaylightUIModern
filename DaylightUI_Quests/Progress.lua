@@ -15,7 +15,8 @@
 -- here (DUI.PlayGameMessageSound). The text is the game's own, so every language
 -- reads right; the count is the last "have/need" in the line.
 
-local _, ns = ...
+local _, priv = ...
+local ns = (type(priv) == "table" and priv.ModuleNS) and priv.ModuleNS("Quests") or priv
 local DUI = DaylightUI
 local secret = DUI.IsSecret
 local L = DUI.L

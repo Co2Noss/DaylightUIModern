@@ -17,7 +17,8 @@
 -- end of a save: a scan closed or timed out part way still started the
 -- game's cooldown, and a second ask inside it would only time out.
 
-local _, ns = ...
+local _, priv = ...
+local ns = (type(priv) == "table" and priv.ModuleNS) and priv.ModuleNS("AuctionHouse") or priv
 local L = ns.L
 
 local Scan = {}

@@ -9,7 +9,8 @@
 -- Only lights of its own, on a small frame over each body. Nothing protected
 -- moves and nothing a fight needs waits for them. Motion off disables all of it.
 
-local _, ns = ...
+local _, priv = ...
+local ns = (type(priv) == "table" and priv.ModuleNS) and priv.ModuleNS("UnitFrames") or priv
 local DUI = DaylightUI
 local isSecret = DUI.IsSecret
 local Motion = DUI.Motion

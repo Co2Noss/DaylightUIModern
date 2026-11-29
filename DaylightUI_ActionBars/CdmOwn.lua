@@ -2,7 +2,8 @@
 -- (set to "Not Displayed"). The game builds no item frame for those, so a placed one
 -- gets a Daylight UI frame with a cooldown swipe.
 
-local _, ns = ...
+local _, priv = ...
+local ns = (type(priv) == "table" and priv.ModuleNS) and priv.ModuleNS("ActionBars") or priv
 local DUI = DaylightUI
 local isSecret = DUI.IsSecret
 local L = DUI.L

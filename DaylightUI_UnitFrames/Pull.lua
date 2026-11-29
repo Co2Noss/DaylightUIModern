@@ -10,7 +10,8 @@
 -- secret and can't be timed, so the game's own display shows instead. A
 -- countdown you started is already known (Leader.sent).
 
-local _, ns = ...
+local _, priv = ...
+local ns = (type(priv) == "table" and priv.ModuleNS) and priv.ModuleNS("UnitFrames") or priv
 local DUI = DaylightUI
 local Style, Motion = DUI.Style, DUI.Motion
 local L = DUI.L

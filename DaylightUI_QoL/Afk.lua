@@ -7,7 +7,8 @@
 -- The UI is hidden only through UIParent's alpha, which is allowed in combat and
 -- touches nothing protected. This screen is a UIParent child that ignores its alpha.
 
-local _, ns = ...
+local _, priv = ...
+local ns = (type(priv) == "table" and priv.ModuleNS) and priv.ModuleNS("QoL") or priv
 local DUI = DaylightUI
 local secret = DUI.IsSecret
 local L = DUI.L

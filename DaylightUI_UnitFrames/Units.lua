@@ -3,7 +3,8 @@
 -- in sync with settings and the game. Party and raid are group headers
 -- (Party.lua, Raid.lua). All protected work goes through DaylightUI.AfterCombat.
 
-local _, ns = ...
+local _, priv = ...
+local ns = (type(priv) == "table" and priv.ModuleNS) and priv.ModuleNS("UnitFrames") or priv
 local DUI = DaylightUI
 local isSecret = DUI.IsSecret
 local UF, CB, Auras, Blizzard = ns.UF, ns.CastBar, ns.Auras, ns.Blizzard

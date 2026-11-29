@@ -2,7 +2,8 @@
 -- Numbers are secret in combat and chat refuses them from addon code, so Send
 -- waits for combat to end.
 
-local _, ns = ...
+local _, priv = ...
+local ns = (type(priv) == "table" and priv.ModuleNS) and priv.ModuleNS("InfoPanel") or priv
 local DUI = DaylightUI
 local secret = DUI.IsSecret
 local L = DUI.L
@@ -240,7 +241,7 @@ function Report.Refresh(quiet)
     local what = md and string.format(L["%s: %s"], L[md.name], (m.FightTitle())) or ""
     -- One player's spells: their name first (plain once the fight's over).
     local who = Report.who and Report.who.name
-    if md and type(who) == "string" and not secret(who) then what = string.format(L["%s Â· %s"], who, what) end
+    if md and type(who) == "string" and not secret(who) then what = string.format(L["%s · %s"], who, what) end
     f.what:SetText(what)
     local picked = Report.Channel()
     local x, y = pad, -50

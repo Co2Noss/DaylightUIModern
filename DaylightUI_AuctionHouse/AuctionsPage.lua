@@ -16,7 +16,8 @@
 --   ns.AuctionsPage.Rows() -> every row built, in the list's order
 --   ns.AuctionsPage.StatusOf(row) -> status id, words, ink role
 
-local _, ns = ...
+local _, priv = ...
+local ns = (type(priv) == "table" and priv.ModuleNS) and priv.ModuleNS("AuctionHouse") or priv
 local DUI = DaylightUI
 local L = ns.L
 local Style = DUI.Style

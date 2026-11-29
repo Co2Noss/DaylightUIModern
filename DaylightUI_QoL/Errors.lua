@@ -11,7 +11,8 @@
 -- With errorSound on, a quieted error plays a soft sound instead of the voice
 -- line, at most once per Errors.GAP so mashing a key stays calm.
 
-local _, ns = ...
+local _, priv = ...
+local ns = (type(priv) == "table" and priv.ModuleNS) and priv.ModuleNS("QoL") or priv
 local DUI = DaylightUI
 local isSecret = DUI.IsSecret
 

@@ -7,7 +7,8 @@
 -- addon's taint, so the game's own UpdateShownButtons, reading "statehidden" in a
 -- fight (a slot changing as you loot), had its SetShown on them blocked.
 
-local _, ns = ...
+local _, priv = ...
+local ns = (type(priv) == "table" and priv.ModuleNS) and priv.ModuleNS("ActionBars") or priv
 local DUI = DaylightUI
 
 local Park = {}

@@ -1,7 +1,7 @@
 -- Default settings for the nameplates. Sizes are in the plate's own units.
 
-local _, ns = ...
-
+local _, priv = ...
+local ns = (type(priv) == "table" and priv.ModuleNS) and priv.ModuleNS("Nameplates") or priv
 local INK = DaylightUI.Style.INK
 
 -- Nameplates have their own bar texture and font settings (Media.RegisterArea,

@@ -5,7 +5,8 @@
 -- right away. Only asked after the setup guide is done and out of combat; while
 -- the guide is open, its modules page asks the same question (InstallerSteps.lua).
 
-local _, ns = ...
+local _, priv = ...
+local ns = (type(priv) == "table" and priv.ModuleNS) and priv.ModuleNS("Quests") or priv
 local DUI = DaylightUI
 local L = DUI.L
 local Style = DUI.Style

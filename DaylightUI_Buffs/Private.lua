@@ -5,7 +5,8 @@
 -- take over. Always at full opacity and never part of the debuff fade, since a
 -- boss mechanic must never be faded out.
 
-local _, BL = ...
+local _, priv = ...
+local BL = (type(priv) == "table" and priv.ModuleNS) and priv.ModuleNS("Buffs") or priv
 local DUI = DaylightUI
 
 local Private = {}

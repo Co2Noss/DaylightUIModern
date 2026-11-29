@@ -2,7 +2,8 @@
 -- it with the outline mode off, and a graphics preset turns the outline back
 -- on, so the settings are set again a moment after any graphics change.
 
-local _, ns = ...
+local _, priv = ...
+local ns = (type(priv) == "table" and priv.ModuleNS) and priv.ModuleNS("QoL") or priv
 local DUI = DaylightUI
 
 local Sparkles = {}

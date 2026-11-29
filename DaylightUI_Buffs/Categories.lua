@@ -3,7 +3,8 @@
 -- BL.DB.categoryOrder are the single source of truth and every field on
 -- them can be changed by the player. "other" is the permanent catch-all.
 
-local _, BL = ...
+local _, priv = ...
+local BL = (type(priv) == "table" and priv.ModuleNS) and priv.ModuleNS("Buffs") or priv
 local DUI = DaylightUI
 local L = DUI.L
 

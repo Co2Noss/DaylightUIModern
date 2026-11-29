@@ -5,7 +5,8 @@
 -- full bag first). Hovering a bag shows its tooltip and highlights its slots
 -- (empty ones too) in the accent, dimming the rest. Bank.lua reuses these pieces.
 
-local _, ns = ...
+local _, priv = ...
+local ns = (type(priv) == "table" and priv.ModuleNS) and priv.ModuleNS("Bags") or priv
 local DUI = DaylightUI
 local L = DUI.L
 local Style = DUI.Style

@@ -10,8 +10,8 @@
 -- runtime and never saved, so a newer version applies at once while the
 -- player's own reassignments still win (see Classify.lua).
 
-local _, BL = ...
-
+local _, priv = ...
+local BL = (type(priv) == "table" and priv.ModuleNS) and priv.ModuleNS("Buffs") or priv
 local Data = {}
 BL.Data = Data
 

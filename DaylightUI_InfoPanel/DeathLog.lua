@@ -5,7 +5,8 @@
 -- The game lists events newest first. They are reversed here so they read
 -- in order. A recap that is still secret waits for the fight to end.
 
-local _, ns = ...
+local _, priv = ...
+local ns = (type(priv) == "table" and priv.ModuleNS) and priv.ModuleNS("InfoPanel") or priv
 local DUI = DaylightUI
 local isSecret = DUI.IsSecret
 local L = DUI.L

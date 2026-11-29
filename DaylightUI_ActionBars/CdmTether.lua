@@ -1,6 +1,7 @@
 -- A Cooldown Manager group's lead frame. Positions: UIParent units from screen center, y up.
 
-local _, ns = ...
+local _, priv = ...
+local ns = (type(priv) == "table" and priv.ModuleNS) and priv.ModuleNS("ActionBars") or priv
 local DUI = DaylightUI
 local L = DUI.L
 local isSecret = DUI.IsSecret

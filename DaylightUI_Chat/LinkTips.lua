@@ -5,7 +5,8 @@
 -- which keep taint out: nothing is hooked or written on the chat frames.
 -- Secret links (chat lockdown) are ignored.
 
-local _, ns = ...
+local _, priv = ...
+local ns = (type(priv) == "table" and priv.ModuleNS) and priv.ModuleNS("Chat") or priv
 local secret = DaylightUI.IsSecret
 
 local LinkTips = {}

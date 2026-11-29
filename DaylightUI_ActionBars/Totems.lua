@@ -7,7 +7,8 @@
 -- spot by default, since a shaman has no stance bar. It sits in its own holder
 -- (Totems.KIND, settings db.bars.totem) and gets the buttons' skin.
 
-local _, ns = ...
+local _, priv = ...
+local ns = (type(priv) == "table" and priv.ModuleNS) and priv.ModuleNS("ActionBars") or priv
 local DUI = DaylightUI
 local isSecret = DUI.IsSecret
 

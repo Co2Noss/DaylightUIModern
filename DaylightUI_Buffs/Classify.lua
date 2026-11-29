@@ -5,8 +5,8 @@
 -- several seeds share in this language, the player's own class when it is
 -- one of them; anything learned earlier; Other.
 
-local _, BL = ...
-
+local _, priv = ...
+local BL = (type(priv) == "table" and priv.ModuleNS) and priv.ModuleNS("Buffs") or priv
 local Classify = {}
 BL.Classify = Classify
 

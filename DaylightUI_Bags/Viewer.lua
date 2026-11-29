@@ -9,7 +9,8 @@
 -- Turning viewer.enabled off takes Alts off that menu and stops saving; what's
 -- saved stays for when it's back on.
 
-local _, ns = ...
+local _, priv = ...
+local ns = (type(priv) == "table" and priv.ModuleNS) and priv.ModuleNS("Bags") or priv
 local DUI = DaylightUI
 local L = DUI.L
 

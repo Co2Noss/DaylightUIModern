@@ -8,7 +8,8 @@
 -- re-sorts buttons in combat, so the bars' events follow the unit through
 -- CB.SetUnit, which is allowed in combat. Sample buttons get bars with no unit.
 
-local _, ns = ...
+local _, priv = ...
+local ns = (type(priv) == "table" and priv.ModuleNS) and priv.ModuleNS("UnitFrames") or priv
 local DUI = DaylightUI
 local CB = ns.CastBar
 

@@ -12,7 +12,8 @@
 -- a buff is read then only when the client says every rank of it is plain,
 -- and a buff that can't be read never shows as missing.
 
-local _, BL = ...
+local _, priv = ...
+local BL = (type(priv) == "table" and priv.ModuleNS) and priv.ModuleNS("Buffs") or priv
 local DUI = DaylightUI
 local L = DUI.L
 

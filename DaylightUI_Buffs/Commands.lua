@@ -1,7 +1,8 @@
 -- Commands: /dui buffs ..., and /bl for the same when the standalone
 -- BuffLedger isn't loaded (it owns /bl then).
 
-local _, BL = ...
+local _, priv = ...
+local BL = (type(priv) == "table" and priv.ModuleNS) and priv.ModuleNS("Buffs") or priv
 local DUI = DaylightUI
 local L = DUI.L
 

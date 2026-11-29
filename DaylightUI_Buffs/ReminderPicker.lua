@@ -4,7 +4,8 @@
 -- shared icon ring round the cursor. Scroll over a spell to choose its rank:
 -- up for a higher one, back at the top the pin goes. Never in a fight.
 
-local _, BL = ...
+local _, priv = ...
+local BL = (type(priv) == "table" and priv.ModuleNS) and priv.ModuleNS("Buffs") or priv
 local DUI = DaylightUI
 
 local Picker = {}

@@ -2,7 +2,8 @@
 -- is kept per character and turned back on when the game drops it: after a
 -- logout, a loading screen or dying. Turning it off yourself sticks.
 
-local _, ns = ...
+local _, priv = ...
+local ns = (type(priv) == "table" and priv.ModuleNS) and priv.ModuleNS("QoL") or priv
 local DUI = DaylightUI
 
 local Tracking = {}

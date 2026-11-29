@@ -4,7 +4,8 @@
 -- then role, one header per group). Test mode shows a sample raid of plain,
 -- non-secure tiles.
 
-local _, ns = ...
+local _, priv = ...
+local ns = (type(priv) == "table" and priv.ModuleNS) and priv.ModuleNS("UnitFrames") or priv
 local DUI = DaylightUI
 local isSecret = DUI.IsSecret
 local UF = ns.UF

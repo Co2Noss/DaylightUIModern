@@ -17,7 +17,8 @@
 -- at registration). SetCooldownDuration gets the client's duration object in
 -- combat. Nothing here hooks OPie.
 
-local _, ns = ...
+local _, priv = ...
+local ns = (type(priv) == "table" and priv.ModuleNS) and priv.ModuleNS("Skins") or priv
 local DUI = DaylightUI
 local secret = DUI.IsSecret
 local Engine = ns.Engine

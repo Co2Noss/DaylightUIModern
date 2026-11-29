@@ -8,7 +8,8 @@
 -- under a hidden parent never gets OnShow, so the functions are followed rather
 -- than the frames.
 
-local _, ns = ...
+local _, priv = ...
+local ns = (type(priv) == "table" and priv.ModuleNS) and priv.ModuleNS("Bags") or priv
 local DUI = DaylightUI
 
 local OC = {}

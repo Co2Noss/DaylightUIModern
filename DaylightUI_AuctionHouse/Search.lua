@@ -83,8 +83,8 @@
 -- goes out only after the one before it finished, its last row read. Waiting
 -- for an item's key info runs beside that (it reads no results).
 
-local _, ns = ...
-
+local _, priv = ...
+local ns = (type(priv) == "table" and priv.ModuleNS) and priv.ModuleNS("AuctionHouse") or priv
 local Search = {}
 ns.Search = Search
 

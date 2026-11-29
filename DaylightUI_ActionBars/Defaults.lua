@@ -1,7 +1,7 @@
 -- Default settings for the action bars module.
 
-local _, ns = ...
-
+local _, priv = ...
+local ns = (type(priv) == "table" and priv.ModuleNS) and priv.ModuleNS("ActionBars") or priv
 -- Areas with their own bar texture and font (Media.RegisterArea): the Cooldown
 -- Manager's bars, and one font for all button text.
 ns.MEDIA_BARS = { "cdm" }

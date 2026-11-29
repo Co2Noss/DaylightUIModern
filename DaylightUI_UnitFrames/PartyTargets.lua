@@ -10,7 +10,8 @@
 -- combat, and a member who joins mid-fight gets theirs afterwards. A target's
 -- target sends no unit events, so it's polled like the target of target.
 
-local _, ns = ...
+local _, priv = ...
+local ns = (type(priv) == "table" and priv.ModuleNS) and priv.ModuleNS("UnitFrames") or priv
 local DUI = DaylightUI
 local UF, Pixel = ns.UF, DUI.Pixel
 

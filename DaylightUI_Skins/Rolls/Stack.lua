@@ -4,7 +4,8 @@
 -- can't be switched off without taint, so the window is frames of Daylight UI's
 -- own, fed by the game's events, its Loot History and the chat lines.
 
-local _, ns = ...
+local _, priv = ...
+local ns = (type(priv) == "table" and priv.ModuleNS) and priv.ModuleNS("Skins") or priv
 local DUI = DaylightUI
 local L = DUI.L
 local Engine, Kit = ns.Engine, ns.Kit

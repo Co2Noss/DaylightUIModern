@@ -1,17 +1,15 @@
-# Puts this repo into the game. The repo lives OUTSIDE the game folder
-# (C:\dev\DaylightUI): Battle.net can't update WoW while a dev tool has files
-# open inside it. WoW lists only the folders directly in Interface\AddOns, so
-# this makes junctions there (links that look like folders):
-#     AddOns\DaylightUI          -> <repo>
-#     AddOns\DaylightUI_<Module> -> <repo>\DaylightUI_<Module>   (every module, and _Dev)
+# Puts this repo into the game as one AddOns folder. The repo lives OUTSIDE
+# the game folder: Battle.net can't update WoW while a dev tool has files open
+# inside it. Modules ship inside DaylightUI.toc, so only one junction is needed:
+#     AddOns\DaylightUI -> <repo>
 # Run once per PC, and again after adding a module, from anywhere:
 #
 #     powershell -ExecutionPolicy Bypass -File tools\link_dev.ps1
 #
 # The game folder: -Game, else $env:WOW_RETAIL, else the usual retail install.
 # For PTR, pass -Game '...\_ptr_'. Safe to run again: a right junction is left
-# alone, a stale one is remade. The junctions are outside the repo, so git
-# never sees them. Folder names must match the .toc (DaylightUI, not a rename).
+# alone, a stale one is remade. Old DaylightUI_* junctions from the multi-addon
+# layout are removed. The junctions are outside the repo, so git never sees them.
 
 param([string]$Game = $(if ($env:WOW_RETAIL) { $env:WOW_RETAIL } else { "C:\Program Files (x86)\World of Warcraft\_retail_" }))
 
@@ -45,8 +43,19 @@ function Link($name, $target) {
     Write-Output "Linked: $name -> $target"
 }
 
-Link "DaylightUI" $repo
-Get-ChildItem -LiteralPath $repo -Directory -Filter "DaylightUI_*" | ForEach-Object {
-    if (Test-Path -LiteralPath (Join-Path $_.FullName ($_.Name + ".toc"))) { Link $_.Name $_.FullName }
+function Unlink($name) {
+    $link = Join-Path $addons $name
+    $item = Get-Item -LiteralPath $link -Force -ErrorAction SilentlyContinue
+    if (-not $item) { return }
+    if ($item.LinkType -eq "Junction" -or $item.LinkType -eq "SymbolicLink") {
+        cmd /c rmdir "$link" | Out-Null
+        Write-Output "Removed old link: $name"
+    }
 }
-Write-Output "In game: /reload."
+
+Link "DaylightUI" $repo
+Get-ChildItem -LiteralPath $addons -Force -ErrorAction SilentlyContinue | Where-Object {
+    $_.Name -like "DaylightUI_*" -or $_.Name -eq "DaylightUI Modern"
+} | ForEach-Object { Unlink $_.Name }
+
+Write-Output "In game: enable DaylightUI only, then /reload."

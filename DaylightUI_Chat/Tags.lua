@@ -17,7 +17,8 @@
 --
 -- Every window but the combat log registers the callback once, from Chat.Pass.
 
-local _, ns = ...
+local _, priv = ...
+local ns = (type(priv) == "table" and priv.ModuleNS) and priv.ModuleNS("Chat") or priv
 local secret = DaylightUI.IsSecret
 
 local Tags = {}
@@ -205,7 +206,7 @@ local function built()
     local fmt = _G.CHAT_WHISPER_INFORM_GET
     local pre = type(fmt) == "string" and not secret(fmt) and string.match(fmt, "^(.-)%%s")
     pre = pre and string.gsub(pre, "^%s*(.-)%s*$", "%1")
-    -- A word too long for a tag ("你悄悄地对" on a Chinese client is the whole phrase) is "To".
+    -- A word too long for a tag ("?????" on a Chinese client is the whole phrase) is "To".
     if pre and #(string.gsub(pre, "[\128-\191]", "")) > 4 then pre = nil end
     out.to = (pre and pre ~= "" and pre) or "To"
     return out

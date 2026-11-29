@@ -32,7 +32,8 @@
 -- the windows is the Daylight chat box's read-only AddMessage hook (Box.lua):
 -- with chat style "Daylight" (the default) its own list and tabs replace them.
 
-local _, ns = ...
+local _, priv = ...
+local ns = (type(priv) == "table" and priv.ModuleNS) and priv.ModuleNS("Chat") or priv
 local DUI = DaylightUI
 local secret = DUI.IsSecret
 local Style, Pixel = DUI.Style, DUI.Pixel

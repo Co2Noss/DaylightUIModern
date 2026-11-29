@@ -7,7 +7,8 @@
 -- player's language). In a fight every line is secret: then the card is only
 -- its frame around the game's own lines (Rich.Build).
 
-local _, ns = ...
+local _, priv = ...
+local ns = (type(priv) == "table" and priv.ModuleNS) and priv.ModuleNS("Tooltip") or priv
 local DUI = DaylightUI
 local Style = DUI.Style
 local isSecret = DUI.IsSecret

@@ -16,7 +16,8 @@
 -- Settings: auraLists.<id> = { name, mode = "hide" | "only", spells = "id id id" }.
 -- Each spell is kept by id, every rank its own id.
 
-local _, ns = ...
+local _, priv = ...
+local ns = (type(priv) == "table" and priv.ModuleNS) and priv.ModuleNS("UnitFrames") or priv
 local DUI = DaylightUI
 local isSecret = DUI.IsSecret
 local L = DUI.L

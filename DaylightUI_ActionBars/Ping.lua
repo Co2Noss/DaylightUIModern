@@ -9,7 +9,8 @@
 -- can show before the real cooldown, so "a real one was seen" is remembered until
 -- the ping.
 
-local _, ns = ...
+local _, priv = ...
+local ns = (type(priv) == "table" and priv.ModuleNS) and priv.ModuleNS("ActionBars") or priv
 local DUI = DaylightUI
 local isSecret = DUI.IsSecret
 

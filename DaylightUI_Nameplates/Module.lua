@@ -1,7 +1,7 @@
 -- Registers the nameplates with the DaylightUI core.
 
-local _, ns = ...
-
+local _, priv = ...
+local ns = (type(priv) == "table" and priv.ModuleNS) and priv.ModuleNS("Nameplates") or priv
 DaylightUI:RegisterModule("Nameplates", {
     -- Globals each file defines. If one is missing after an update, the module
     -- turns itself off with one line in chat instead of erroring.

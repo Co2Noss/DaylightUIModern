@@ -6,7 +6,8 @@
 --   ns.Ruleset.Key() -> "US-PvE" | "US-Realm Name" | nil while unknown
 --   ns.On("RulesetChanged", function(key) end)
 
-local _, ns = ...
+local _, priv = ...
+local ns = (type(priv) == "table" and priv.ModuleNS) and priv.ModuleNS("AuctionHouse") or priv
 local DUI = DaylightUI
 
 local Ruleset = {}

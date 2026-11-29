@@ -2,8 +2,8 @@
 -- own buttons, moved into Daylight UI's holders, so their keybinds and updates stay the
 -- game's. This file only places, sizes and shows them.
 
-local _, ns = ...
-
+local _, priv = ...
+local ns = (type(priv) == "table" and priv.ModuleNS) and priv.ModuleNS("ActionBars") or priv
 local Small = {}
 ns.Small = Small
 

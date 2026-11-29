@@ -9,7 +9,8 @@
 -- they go straight into bars and text, and shares and targets are only
 -- computed from plain values.
 
-local _, ns = ...
+local _, priv = ...
+local ns = (type(priv) == "table" and priv.ModuleNS) and priv.ModuleNS("InfoPanel") or priv
 local DUI = DaylightUI
 local isSecret = DUI.IsSecret
 local L = DUI.L
@@ -220,7 +221,7 @@ end
 local function hintText()
     local a = DUI.Win.Parts.Hex({ Style.Accent() })
     local t = DUI.Win.Parts.Hex(Style.INK.TEXT)
-    return string.format(L["%sClick|r%s: details  Â·  |r%sShift-click|r%s: report|r"], a, t, a, t)
+    return string.format(L["%sClick|r%s: details  ·  |r%sShift-click|r%s: report|r"], a, t, a, t)
 end
 
 function Breakdown.Show(bar)
@@ -296,7 +297,7 @@ function Breakdown.Refresh()
     if type(st) == "nil" then st = 0 end
     Breakdown.total:SetText(ns.Meter.Short(st))
     Style.InkText(Breakdown.total, "pop")
-    Breakdown.sub:SetText(string.format(L["%s Â· %s"], DUI.Style.Upper(L[meter.Mode().name]), (meter.FightTitle())))
+    Breakdown.sub:SetText(string.format(L["%s · %s"], DUI.Style.Upper(L[meter.Mode().name]), (meter.FightTitle())))
     Style.InkText(Breakdown.sub, "LABEL")
     local paint = function(bar) meter.Paint(bar, src) end
     local top = 1

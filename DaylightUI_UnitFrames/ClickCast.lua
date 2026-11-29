@@ -13,7 +13,8 @@
 -- in secure code (SecureGroupHeaders.lua, SetupUnitButtonConfiguration).
 -- When Clique is loaded it handles click-casting and this steps aside.
 
-local _, ns = ...
+local _, priv = ...
+local ns = (type(priv) == "table" and priv.ModuleNS) and priv.ModuleNS("UnitFrames") or priv
 local DUI = DaylightUI
 local L = DUI.L
 

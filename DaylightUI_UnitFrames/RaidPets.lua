@@ -13,7 +13,8 @@
 -- raid's holder, hung on it so it follows a move or a growing raid, or on its
 -- own unlock handle.
 
-local _, ns = ...
+local _, priv = ...
+local ns = (type(priv) == "table" and priv.ModuleNS) and priv.ModuleNS("UnitFrames") or priv
 local DUI = DaylightUI
 local UF = ns.UF
 

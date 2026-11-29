@@ -1,7 +1,8 @@
 -- The game's own Mail window, in the Daylight UI look, for players who pick it over
 -- Daylight UI's (Win.Swap). Never walked while Daylight UI's window covers it.
 
-local _, ns = ...
+local _, priv = ...
+local ns = (type(priv) == "table" and priv.ModuleNS) and priv.ModuleNS("Skins") or priv
 local Engine = ns.Engine
 
 local function covered(kind)

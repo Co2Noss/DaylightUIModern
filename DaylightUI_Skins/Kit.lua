@@ -12,7 +12,8 @@
 -- or writes fields on it (state lives in weak tables). Game art is only hidden
 -- by alpha, so the game's own updates can't bring it back.
 
-local _, ns = ...
+local _, priv = ...
+local ns = (type(priv) == "table" and priv.ModuleNS) and priv.ModuleNS("Skins") or priv
 local DUI = DaylightUI
 local isSecret = DUI.IsSecret
 local Style = DUI.Style

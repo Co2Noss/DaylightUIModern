@@ -3,7 +3,8 @@
 -- "s<rank 1 id>", while the game's own pieces use numeric cooldown ids. CdmOwn and
 -- CdmAuras ask this file for the spell, ranks, look and track of these pieces.
 
-local _, ns = ...
+local _, priv = ...
+local ns = (type(priv) == "table" and priv.ModuleNS) and priv.ModuleNS("ActionBars") or priv
 local DUI = DaylightUI
 local L = DUI.L
 local isSecret = DUI.IsSecret

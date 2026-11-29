@@ -7,7 +7,8 @@
 -- (cleared, then every post-call), so each fill adds them again with no memory
 -- of the last one, and nothing here shows, hides or hooks a tooltip.
 
-local _, ns = ...
+local _, priv = ...
+local ns = (type(priv) == "table" and priv.ModuleNS) and priv.ModuleNS("AuctionHouse") or priv
 local DUI = DaylightUI
 local L = ns.L
 

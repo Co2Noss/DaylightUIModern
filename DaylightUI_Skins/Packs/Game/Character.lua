@@ -6,7 +6,8 @@
 -- pages' lists through the shared walk. The currency page is left as the game draws
 -- it, since touching it can break transfers.
 
-local _, ns = ...
+local _, priv = ...
+local ns = (type(priv) == "table" and priv.ModuleNS) and priv.ModuleNS("Skins") or priv
 local Engine = ns.Engine
 
 local function g(name) return _G[name] end

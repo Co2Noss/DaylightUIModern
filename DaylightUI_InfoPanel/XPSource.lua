@@ -10,7 +10,8 @@
 -- the cursor was while it hovered the mob, fading to a default spot as that
 -- sample gets old.
 
-local _, ns = ...
+local _, priv = ...
+local ns = (type(priv) == "table" and priv.ModuleNS) and priv.ModuleNS("InfoPanel") or priv
 local DUI = DaylightUI
 local secret = DUI.IsSecret
 

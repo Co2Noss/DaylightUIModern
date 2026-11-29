@@ -15,7 +15,8 @@
 -- default their own area at the bottom after a line, anywhere the player
 -- drags it, or hidden.
 
-local _, ns = ...
+local _, priv = ...
+local ns = (type(priv) == "table" and priv.ModuleNS) and priv.ModuleNS("Tooltip") or priv
 local DUI = DaylightUI
 local Style = DUI.Style
 local isSecret = DUI.IsSecret

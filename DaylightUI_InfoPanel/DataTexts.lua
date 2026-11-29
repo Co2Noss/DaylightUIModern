@@ -5,7 +5,8 @@
 -- poll, and only while slotted. The strip is parented to the panel so it
 -- fades with it; the panel grows by DataTexts.Room.
 
-local _, ns = ...
+local _, priv = ...
+local ns = (type(priv) == "table" and priv.ModuleNS) and priv.ModuleNS("InfoPanel") or priv
 local DUI = DaylightUI
 local isSecret = DUI.IsSecret
 local L = DUI.L
@@ -1126,7 +1127,7 @@ local function setsClick(_, slot)
         local k = tostring(s.id)
         keys[#keys + 1] = k
         values[k] = DT.SetIcon(s.icon) .. s.name
-        if fight and not s.worn then values[k] = values[k] .. word("  Â·  " .. L["After combat"]) end
+        if fight and not s.worn then values[k] = values[k] .. word("  ·  " .. L["After combat"]) end
     end
     local current = waiting or worn
     DUI.Widgets.OpenMenu(slot, keys, values, current and tostring(current.id) or nil, function(k)
@@ -1174,7 +1175,7 @@ DT.TEXTS = {
             local f, g = value(tostring(DT.ReadFriends())), DT.ReadGuild()
             if not g then return word(L["Friends"] .. " ") .. f, f end
             g = value(tostring(g))
-            return word(L["Friends"] .. " ") .. f .. word("  " .. L["Guild"] .. " ") .. g, f .. word(" Â· ") .. g
+            return word(L["Friends"] .. " ") .. f .. word("  " .. L["Guild"] .. " ") .. g, f .. word(" · ") .. g
         end,
         tip = function()
             friendsTip()
@@ -1214,7 +1215,7 @@ DT.TEXTS = {
         text = function()
             local fps, ms = DT.ReadSystem()
             return value(tostring(fps)) .. word(" fps  ") .. value(tostring(ms)) .. word(" ms"),
-                value(tostring(fps)) .. word(" fps Â· ") .. value(tostring(ms)) .. word(" ms")
+                value(tostring(fps)) .. word(" fps · ") .. value(tostring(ms)) .. word(" ms")
         end,
         tip = function()
             tipTitle(L["Performance"])
@@ -1358,7 +1359,7 @@ DT.TEXTS = {
                 local v = value("-")
                 return word(L["Professions"] .. " ") .. v, v
             end
-            return table.concat(long, "  "), table.concat(short, word(" Â· "))
+            return table.concat(long, "  "), table.concat(short, word(" · "))
         end,
         tip = function()
             tipTitle(L["Professions"])

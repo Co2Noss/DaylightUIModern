@@ -13,7 +13,8 @@
 -- one: the watch would read "playerpet", which isn't a unit, and your pet has
 -- its own frame anyway.
 
-local _, ns = ...
+local _, priv = ...
+local ns = (type(priv) == "table" and priv.ModuleNS) and priv.ModuleNS("UnitFrames") or priv
 local DUI = DaylightUI
 local UF, Pixel = ns.UF, DUI.Pixel
 

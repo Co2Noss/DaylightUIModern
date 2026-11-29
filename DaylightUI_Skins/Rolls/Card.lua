@@ -4,7 +4,8 @@
 -- ticks. Built once per card and filled again on every change: only what
 -- changed moves.
 
-local _, ns = ...
+local _, priv = ...
+local ns = (type(priv) == "table" and priv.ModuleNS) and priv.ModuleNS("Skins") or priv
 local DUI = DaylightUI
 local L = DUI.L
 local Style, Motion, Pixel = DUI.Style, DUI.Motion, DUI.Pixel

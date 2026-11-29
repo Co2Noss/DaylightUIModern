@@ -2,7 +2,8 @@
 -- page against the one the game's own controller would pick (MATCH or
 -- MISMATCH), each bar's state, and the conditions the paging reads.
 
-local _, ns = ...
+local _, priv = ...
+local ns = (type(priv) == "table" and priv.ModuleNS) and priv.ModuleNS("ActionBars") or priv
 local DUI = DaylightUI
 local L = DUI.L
 

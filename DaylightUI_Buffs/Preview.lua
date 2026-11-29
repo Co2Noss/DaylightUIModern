@@ -1,8 +1,8 @@
 -- Preview: /dui buffs test shows a sample of every buff the addon knows about
 -- on the bar, so the layout can be judged without a raid's worth of buffs.
 
-local _, BL = ...
-
+local _, priv = ...
+local BL = (type(priv) == "table" and priv.ModuleNS) and priv.ModuleNS("Buffs") or priv
 local Preview = {}
 BL.Preview = Preview
 

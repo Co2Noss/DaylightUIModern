@@ -1,7 +1,8 @@
 -- The pieces every Auction House file uses: Daylight UI's error reporting and
 -- events, this module's own callbacks, and its saved prices.
 
-local _, ns = ...
+local _, priv = ...
+local ns = (type(priv) == "table" and priv.ModuleNS) and priv.ModuleNS("AuctionHouse") or priv
 local DUI = DaylightUI
 
 ns.SafeCall = DUI.SafeCall

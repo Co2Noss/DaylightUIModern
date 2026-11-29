@@ -3,7 +3,8 @@
 -- and your group), take them off, and make, rename or delete lists. Each aura
 -- row on the frame pages picks which lists it uses (AuraLists.lua).
 
-local _, ns = ...
+local _, priv = ...
+local ns = (type(priv) == "table" and priv.ModuleNS) and priv.ModuleNS("UnitFrames") or priv
 local DUI = DaylightUI
 local L = DUI.L
 local AL = ns.AuraLists

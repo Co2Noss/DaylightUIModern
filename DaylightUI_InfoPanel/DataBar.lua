@@ -6,7 +6,8 @@
 -- frame are untouched. When wide enough to reach the screen corners, it
 -- reserves bottom room so unmoved pieces there shift up (Movers.SetBottomRoom).
 
-local _, ns = ...
+local _, priv = ...
+local ns = (type(priv) == "table" and priv.ModuleNS) and priv.ModuleNS("InfoPanel") or priv
 local DUI = DaylightUI
 local Style, Pixel, Motion = DUI.Style, DUI.Pixel, DUI.Motion
 local DT = ns.DataTexts

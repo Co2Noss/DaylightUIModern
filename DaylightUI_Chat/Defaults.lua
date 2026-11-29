@@ -1,7 +1,7 @@
 -- Default settings for chat.
 
-local _, ns = ...
-
+local _, priv = ...
+local ns = (type(priv) == "table" and priv.ModuleNS) and priv.ModuleNS("Chat") or priv
 -- Chat has its own font setting, used for the chat text and the speech bubbles.
 ns.MEDIA = DaylightUI.Media.RegisterArea("chat", "Chat")
 

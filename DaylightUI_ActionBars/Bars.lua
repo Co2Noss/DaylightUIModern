@@ -7,7 +7,8 @@
 -- fight builds the same way as a login. Bars.Enable lays everything out again at
 -- login once the profile is known.
 
-local _, ns = ...
+local _, priv = ...
+local ns = (type(priv) == "table" and priv.ModuleNS) and priv.ModuleNS("ActionBars") or priv
 local DUI = DaylightUI
 
 local Bars = {}

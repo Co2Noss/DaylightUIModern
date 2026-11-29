@@ -13,7 +13,8 @@
 -- Every read is pcall'd and type-checked, so any change on Spoken's side just
 -- reads as "no voice" and the tracker shows no button.
 
-local _, ns = ...
+local _, priv = ...
+local ns = (type(priv) == "table" and priv.ModuleNS) and priv.ModuleNS("Quests") or priv
 local DUI = DaylightUI
 local L = DUI.L
 

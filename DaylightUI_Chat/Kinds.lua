@@ -8,7 +8,8 @@
 -- have the id. Secret values are never matched; such a line counts as "system"
 -- unless its plain id or event says otherwise.
 
-local _, ns = ...
+local _, priv = ...
+local ns = (type(priv) == "table" and priv.ModuleNS) and priv.ModuleNS("Chat") or priv
 local secret = DaylightUI.IsSecret
 local L = DaylightUI.L
 

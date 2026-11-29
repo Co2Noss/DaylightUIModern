@@ -3,7 +3,8 @@
 -- Gossip, quests and the vendor are here. The trainer is the NPC pack's Beast
 -- Training skin, which the NPC window turns on once the game's trainer shows as itself.
 
-local _, ns = ...
+local _, priv = ...
+local ns = (type(priv) == "table" and priv.ModuleNS) and priv.ModuleNS("Skins") or priv
 local Engine = ns.Engine
 
 local function g(name) return _G[name] end

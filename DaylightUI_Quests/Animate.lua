@@ -3,7 +3,8 @@
 -- moves. A target changed mid-way turns around from the current value. Only
 -- touches the addon's own frames; the tracker supplies placement (Animate.place).
 
-local _, ns = ...
+local _, priv = ...
+local ns = (type(priv) == "table" and priv.ModuleNS) and priv.ModuleNS("Quests") or priv
 local DUI = DaylightUI
 local Motion = DUI.Motion
 

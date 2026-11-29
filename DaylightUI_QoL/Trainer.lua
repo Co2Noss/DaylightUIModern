@@ -1,6 +1,7 @@
 -- Train All button: learn every affordable spell at a class trainer in one click.
 
-local _, ns = ...
+local _, priv = ...
+local ns = (type(priv) == "table" and priv.ModuleNS) and priv.ModuleNS("QoL") or priv
 local isSecret = DaylightUI.IsSecret
 local L = DaylightUI.L
 

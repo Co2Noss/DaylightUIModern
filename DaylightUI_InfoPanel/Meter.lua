@@ -9,7 +9,8 @@
 -- Meter.New builds one meter. ns.Meter is the panel's meter and also holds
 -- what all meters share (modes, rows, colors). Extra windows: MeterWindows.lua.
 
-local _, ns = ...
+local _, priv = ...
+local ns = (type(priv) == "table" and priv.ModuleNS) and priv.ModuleNS("InfoPanel") or priv
 local DUI = DaylightUI
 local L = DUI.L
 local Style = DUI.Style

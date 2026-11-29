@@ -3,7 +3,8 @@
 -- The flare is built the same way as the real one (Flares.lua), on its own
 -- frame, so it never takes a lane or plays a sound.
 
-local _, ns = ...
+local _, priv = ...
+local ns = (type(priv) == "table" and priv.ModuleNS) and priv.ModuleNS("Procs") or priv
 local DUI = DaylightUI
 
 local Sample = {}

@@ -3,7 +3,8 @@
 -- so looks never stack. Keys like perLine and showDispel are only set by the
 -- looks that name them.
 
-local _, ns = ...
+local _, priv = ...
+local ns = (type(priv) == "table" and priv.ModuleNS) and priv.ModuleNS("UnitFrames") or priv
 local DUI = DaylightUI
 
 local Looks = {}

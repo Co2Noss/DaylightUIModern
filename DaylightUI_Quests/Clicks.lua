@@ -7,7 +7,8 @@
 -- window. Only safe game functions are called (C_Map.OpenWorldMap, never the
 -- quest map's own Lua, which taints the map).
 
-local _, ns = ...
+local _, priv = ...
+local ns = (type(priv) == "table" and priv.ModuleNS) and priv.ModuleNS("Quests") or priv
 local DUI = DaylightUI
 local L = DUI.L
 
@@ -305,7 +306,7 @@ function Clicks.QuestTip(q, hints)
         -- Its tag (dungeon, PvP, elite, raid) after the level, in the tag's color, as in the tracker.
         local tag = DUI:Get("Quests", "questTags") ~= false and ns.Look.TagText(look, q.tag) or nil
         local level = ns.Look.Level(q)
-        Tips.Sub(tag and L["Level %s Â· %s"]:format(level, tag) or L["Level %s"]:format(level))
+        Tips.Sub(tag and L["Level %s · %s"]:format(level, tag) or L["Level %s"]:format(level))
         if q.zone and q.zone ~= "" then Tips.Sub(q.zone) end
     end
     local story = full and ns.Details.Text(q)

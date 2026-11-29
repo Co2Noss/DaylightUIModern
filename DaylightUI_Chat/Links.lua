@@ -8,7 +8,8 @@
 -- it returns nothing and the game uses its own. The link uses the game's addon
 -- link type, whose clicks reach addons through EventRegistry "SetItemRef".
 
-local _, ns = ...
+local _, priv = ...
+local ns = (type(priv) == "table" and priv.ModuleNS) and priv.ModuleNS("Chat") or priv
 local DUI = DaylightUI
 local secret = DUI.IsSecret
 local L = DUI.L

@@ -11,7 +11,8 @@
 -- (Journal.Light), never through the map's code. The reverse works too: hovering a
 -- quest on the map (the game's icon or Questie's) lights its row (Journal.MapHover).
 
-local _, ns = ...
+local _, priv = ...
+local ns = (type(priv) == "table" and priv.ModuleNS) and priv.ModuleNS("Quests") or priv
 local DUI = DaylightUI
 local L = DUI.L
 local Style = DUI.Style

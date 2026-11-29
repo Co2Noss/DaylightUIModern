@@ -4,7 +4,8 @@
 -- vehicle bar working as the game does. This file shows the key on Daylight UI's buttons and
 -- gives them the pressed look while a key is down.
 
-local _, ns = ...
+local _, priv = ...
+local ns = (type(priv) == "table" and priv.ModuleNS) and priv.ModuleNS("ActionBars") or priv
 local DUI = DaylightUI
 local isSecret = DUI.IsSecret
 

@@ -58,8 +58,8 @@
 -- guess) never complete ours. A request that timed out with its message out
 -- holds the line (Act too: "busy") until that message's answer, or AH.LATE s.
 
-local _, ns = ...
-
+local _, priv = ...
+local ns = (type(priv) == "table" and priv.ModuleNS) and priv.ModuleNS("AuctionHouse") or priv
 local AH = {}
 ns.AH = AH
 
