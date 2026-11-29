@@ -34,7 +34,7 @@ Talents.HEAD = 38        -- tree header
 Talents.PAD = 8          -- padding around each grid
 Talents.TILE = 0.74      -- tile size as a fraction of the pitch
 Talents.WIDE = 1.2       -- column spacing relative to rows, when there's room
-Talents.MAX_PITCH = 52
+Talents.MAX_PITCH = 68
 Talents.DIM = 0.28       -- alpha for tiles the search doesn't match
 Talents.WAKE_STEP = 0.06 -- delay between tiles when a row wakes
 Talents.RING = 3         -- ring width around a tile
@@ -1035,26 +1035,41 @@ function Talents.Fill(page)
     page.shownBefore = true
 end
 
--- Lay out the trees for a window size: equal shares of the width, with the
--- pitch fitted to the space.
+-- Lay out the trees for a window size. Pitch fits the equal-share column so
+-- nodes stay large; each box then shrinks to its grid and the row is centered,
+-- so retail class+spec trees don't sit in huge empty panels.
 function Talents.Layout(page, data, ww, wh)
     local pw, ph = ww, wh - Win.HEADER - 1
     local n = #data.trees
-    local w = math.floor((pw - 2 * Talents.EDGE - (n - 1) * Talents.GAP) / n)
+    local share = math.floor((pw - 2 * Talents.EDGE - (n - 1) * Talents.GAP) / math.max(n, 1))
     local h = ph - Talents.TOP - Talents.FOOT
-    local pitch, size, px = Talents.Fit(data, w, h)
+    local pitch, size, px = Talents.Fit(data, share, h)
+    local widths, total = {}, 0
+    for i, t in ipairs(data.trees) do
+        local gw = (math.max(t.cols, 1) - 1) * px + size + 2 * Talents.PAD
+        widths[i] = math.max(gw, math.floor(share * 0.55))
+        if widths[i] > share then widths[i] = share end
+        total = total + widths[i]
+    end
+    total = total + (n - 1) * Talents.GAP
+    local x = Talents.EDGE
+    if total < pw - 2 * Talents.EDGE then
+        x = math.floor((pw - total) / 2)
+    end
     for i, t in ipairs(data.trees) do
         local box = page.trees[i]
         if not box then
             box = Talents.MakeTree(page)
             page.trees[i] = box
         end
+        local w = widths[i]
         box:ClearAllPoints()
-        box:SetPoint("TOPLEFT", page, "TOPLEFT", Talents.EDGE + (i - 1) * (w + Talents.GAP), -Talents.TOP)
+        box:SetPoint("TOPLEFT", page, "TOPLEFT", x, -Talents.TOP)
         box:SetSize(w, h)
         box:Show()
         box.index = i
         Talents.FillTree(box, t, pitch, size, data, px)
+        x = x + w + Talents.GAP
     end
     for i = n + 1, #page.trees do page.trees[i]:Hide() end
     page.foot:SetWidth(pw - 2 * Talents.EDGE - 8)

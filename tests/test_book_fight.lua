@@ -289,7 +289,7 @@ T.test("book fight: a fight starting with the list already right reads nothing a
     stub.EnterCombat()
     T.eq(reads, 0)
     stub.LeaveCombat()
-    DaylightUI:Set("Book", "hideLowRanks", false)
+    DaylightUI:Set("Book", "hidePassives", true)
     stub.RunTimers()
     stub.EnterCombat()
     T.eq(reads, 1, "a setting changed while it was shut: read again")

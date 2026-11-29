@@ -988,10 +988,10 @@ function Spells.Fill(page, keep, ease)
     Spells.dirty = nil
     local at = keep and page.stack:Scrolled() or 0
     Spells.descs = {}
-    Spells.data = ns.SpellData.Read(ns.Setting("hideLowRanks") == false)
+    -- Retail has no lower spell ranks; never nest/show them or the Forever switch.
+    Spells.data = ns.SpellData.Read(false)
     layoutChips(page)
-    page.switch:SetShown(Spells.data.anyLow)
-    paintSwitch(page.switch)
+    page.switch:Hide()
     page.passives:SetShown(Spells.data.anyPassive)
     paintSwitch(page.passives)
     placeSwitches(page)

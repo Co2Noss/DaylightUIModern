@@ -34,11 +34,19 @@ function TD.ActiveGroup()
     return type(g) == "number" and g or 1
 end
 
--- Forever dual-spec slots via GetNumSpecGroups. Retail has no second set here
--- (loadouts are separate); without GetCombatConfigIDForSpecGroup, report 1.
+-- Forever dual-spec slots via GetNumSpecGroups. Retail uses named loadouts
+-- instead; even if the Forever APIs still exist, report 1 so Primary/Secondary
+-- tabs stay hidden.
 function TD.NumGroups()
     local S = C_SpecializationInfo
     if not (type(S) == "table" and type(S.GetCombatConfigIDForSpecGroup) == "function") then
+        return 1
+    end
+    -- Retail configs have several treeIDs (class / spec / hero). Forever has one.
+    local C = traits()
+    local id = TD.ConfigID()
+    local info = C and id and call(C.GetConfigInfo, id)
+    if type(info) == "table" and type(info.treeIDs) == "table" and #info.treeIDs > 1 then
         return 1
     end
     local n = call(GetNumSpecGroups)
@@ -46,17 +54,20 @@ function TD.NumGroups()
 end
 
 -- Combat config for a Forever dual-spec set, else the retail active config.
--- nil for a Forever second set that was never activated.
+-- nil for a Forever second set that was never activated. Retail prefers
+-- C_ClassTalents first so a leftover Forever API can't hand us the wrong id.
 function TD.ConfigID(group)
+    if type(C_ClassTalents) == "table" then
+        local id = call(C_ClassTalents.GetActiveConfigID)
+        if type(id) == "number" then
+            if not group or group == TD.ActiveGroup() then return id end
+        end
+    end
     local S = C_SpecializationInfo
     if type(S) == "table" and type(S.GetCombatConfigIDForSpecGroup) == "function" then
         local id = call(S.GetCombatConfigIDForSpecGroup, group or TD.ActiveGroup())
         if type(id) == "number" then return id end
         if group then return nil end
-    end
-    if type(C_ClassTalents) == "table" then
-        local id = call(C_ClassTalents.GetActiveConfigID)
-        if type(id) == "number" then return id end
     end
 end
 
@@ -216,9 +227,14 @@ function TD.Read(configID, opts)
     for _, list in ipairs({ buys, swaps }) do
         for _, id in ipairs(type(list) == "table" and list or {}) do pending[id] = true end
     end
+    local treeIDs = opts.treeID and { opts.treeID } or info.treeIDs
+    -- Forever: one treeID with display groups (Arms/Fury/…). Retail: several
+    -- treeIDs (class/spec/hero). Never apply Forever groups when there is more
+    -- than one treeID — that drew classic three-spec boards on Midnight.
+    local allowGroups = #treeIDs == 1
     local grouped = false
-    for _, treeID in ipairs(opts.treeID and { opts.treeID } or info.treeIDs) do
-        local groups = call(C.GetGroupDisplayInfoByTreeID, treeID)
+    for _, treeID in ipairs(treeIDs) do
+        local groups = allowGroups and call(C.GetGroupDisplayInfoByTreeID, treeID) or nil
         local mine, order = {}, {}
         for _, g in ipairs(type(groups) == "table" and groups or {}) do
             local t = { groupID = g.groupID, name = g.displayName or "", icon = g.icon, order = g.orderIndex or #order, spent = 0, nodes = {} }
@@ -232,6 +248,13 @@ function TD.Read(configID, opts)
             local title, icon
             local ti = call(C.GetTreeInfo, configID, treeID)
             if type(ti) == "table" then title = ti.titleText end
+            -- GetTreeInfo often lacks a title; fall back to the currency/tree name
+            -- the game's ClassTalentFrame header uses.
+            if type(title) ~= "string" or title == "" then
+                local cur = call(C.GetTreeCurrencyInfo, configID, treeID, false)
+                local c0 = type(cur) == "table" and cur[1]
+                if type(c0) == "table" and type(c0.name) == "string" then title = c0.name end
+            end
             whole = { treeID = treeID, name = type(title) == "string" and title or "", icon = icon, spent = 0, nodes = {} }
         end
         for _, id in ipairs(call(C.GetTreeNodes, treeID) or {}) do

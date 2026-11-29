@@ -176,30 +176,11 @@ T.test("book spells: More shown again lands on its new spot, not where an old gl
         "right after the last chip")
 end)
 
-T.test("book spells: Hide lower ranks on lists the top rank only; off, the lower ranks follow it", function()
+T.test("book spells: retail never shows lower ranks or the Forever ranks switch", function()
     local ns = load({ book = BW.MageBook() })
     local page = openBook(ns)
-    T.truthy(page.switch:IsShown())
+    T.falsy(page.switch:IsShown(), "no Hide lower ranks on retail")
     T.deq(names(page), { "Attack", "Fireball Rank 3", "Fire Blast Rank 1" })
-    page.switch:Click()
-    T.deq(names(page), { "Attack", "Fireball Rank 3", "Fireball Rank 2", "Fireball Rank 1", "Fire Blast Rank 1" })
-    T.near(cellOf(page, "Fireball", "Rank 1").icon:GetAlpha(), 1, 0.001, "a lower rank looks like any spell")
-    T.falsy(cellOf(page, "Fireball", "Rank 1").glow:IsShown(), "a lower rank shown for the first time doesn't glow as new")
-    page.switch:Click()
-    T.deq(names(page), { "Attack", "Fireball Rank 3", "Fire Blast Rank 1" })
-end)
-
-T.test("book spells: the Hide lower ranks switch keeps the list where it was scrolled", function()
-    local ns = load({ book = BW.MageBook() })
-    local page = openBook(ns)
-    page.stack.scroll:SetHeight(10)
-    page.stack:ScrollTo(30)
-    local at = page.stack:Scrolled()
-    T.truthy(at > 0, "the fake list scrolls at all")
-    page.switch:Click()
-    T.eq(page.stack:Scrolled(), at, "showing lower ranks doesn't jump back to the top")
-    page.switch:Click()
-    T.eq(page.stack:Scrolled(), at, "nor does hiding them")
 end)
 
 T.test("book spells: two ranks of a spell the game doesn't call low: only the highest is listed", function()
@@ -209,14 +190,11 @@ T.test("book spells: two ranks of a spell the game doesn't call low: only the hi
     local ns = load({ book = book })
     local page = openBook(ns)
     T.deq(names(page), { "Attack", "Fireball Rank 3", "Fire Blast Rank 1", "Blessing of Might Rank 2" })
-    page.switch:Click()
-    T.deq(names(page), { "Attack", "Fireball Rank 3", "Fireball Rank 2", "Fireball Rank 1", "Fire Blast Rank 1",
-        "Blessing of Might Rank 2", "Blessing of Might Rank 1" })
 end)
 
 -- A player's Paladin: the Blessings are a flyout in Retribution, its spells listed
 -- loose highest rank first, with no low-rank flag.
-T.test("book spells: the Paladin's Blessings are listed one by one, lower ranks under the highest", function()
+T.test("book spells: the Paladin's Blessings are listed one by one, only the highest ranks", function()
     local book = BW.MageBook()
     local blessings = { 20217, 19838, 19835, 19740, 19850, 19742 }
     table.insert(book.lines[2].items, { name = "Blessings", flyout = blessings, flyoutID = 2 })
@@ -232,10 +210,6 @@ T.test("book spells: the Paladin's Blessings are listed one by one, lower ranks 
     local page = openBook(ns)
     T.deq(names(page), { "Attack", "Fireball Rank 3", "Fire Blast Rank 1",
         "Blessing of Kings", "Blessing of Might Rank 3", "Blessing of Wisdom Rank 2" })
-    page.switch:Click()
-    T.deq(names(page), { "Attack", "Fireball Rank 3", "Fireball Rank 2", "Fireball Rank 1", "Fire Blast Rank 1",
-        "Blessing of Kings", "Blessing of Might Rank 3", "Blessing of Might Rank 2", "Blessing of Might Rank 1",
-        "Blessing of Wisdom Rank 2", "Blessing of Wisdom Rank 1" })
 end)
 
 -- The mage's Portal flyout: the game's book here shows only its spells, so does ours.
@@ -278,12 +252,12 @@ T.test("book spells: a click on a section's header folds it, remembered per char
 end)
 
 T.test("book spells: search matches names and ranks", function()
-    local ns = load({ book = BW.MageBook() }, { hideLowRanks = false })
+    local ns = load({ book = BW.MageBook() })
     local page = openBook(ns)
     page.search:SetText("fire")
-    T.deq(names(page), { "Fireball Rank 3", "Fireball Rank 2", "Fireball Rank 1", "Fire Blast Rank 1" })
-    page.search:SetText("rank 2")
-    T.deq(names(page), { "Fireball Rank 3", "Fireball Rank 2" }, "the top rank stays as the lower rank's heading")
+    T.deq(names(page), { "Fireball Rank 3", "Fire Blast Rank 1" })
+    page.search:SetText("rank 3")
+    T.deq(names(page), { "Fireball Rank 3" })
     page.search:SetText("nothing like it")
     T.eq(#cells(page), 0)
     T.truthy(page.note:IsShown())

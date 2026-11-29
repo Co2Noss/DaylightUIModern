@@ -33,8 +33,9 @@ local Book = {}
 ns.Window = Book
 
 Book.NAME = "DaylightUIBook"
--- Talents is wider on retail (class + spec trees side by side).
-Book.SIZE = { spells = { 600, 600 }, talents = { 960, 640 }, training = { 600, 600 } }
+-- Talents is wider on retail (class + spec trees side by side). Sized to match
+-- the game's PlayerSpells talents pane so nodes aren't tiny on first open.
+Book.SIZE = { spells = { 600, 600 }, talents = { 1280, 760 }, training = { 600, 600 } }
 Book.TOP = -104   -- fallback when there's no game frame to read: the game's center panel spot
 
 -- Fallback class icons from the core media, used when the UnitFrames module
